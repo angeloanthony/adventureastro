@@ -184,8 +184,12 @@ const showHreflang = available.length > 1;
   <script is:inline>
     (function () {
       var SEL = 'img.ambient-video[data-video-id]';
-      if (!document.querySelector(SEL)) return;
 
+      // NO EARLY EXIT HERE. This script is in <head>, so at parse time <body> does not
+      // exist yet and any `document.querySelector` guard placed at this level matches
+      // nothing and disables the swap on every page -- which is exactly what shipped and
+      // what only a browser caught. The query belongs inside `swap()`, after `load`,
+      // where an empty result is already a zero-iteration loop and costs nothing.
       var swap = function () {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
