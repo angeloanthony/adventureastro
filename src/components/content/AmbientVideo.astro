@@ -12,9 +12,45 @@
 //
 // NO PLAY AFFORDANCE, BY CONSTRUCTION. Nobody clicks a background loop. A decorative
 // element that advertises itself as interactive is a worse defect than the bytes it
-// saves, so there is no button, no `aria-label`, and the container is `aria-hidden`.
+// saves, so there is no button, no `aria-label`, and the element is `aria-hidden`.
 // A useful consequence: this component has NO chrome strings at all, so unlike the
 // facade it carries no Gate 4a surface.
+//
+// IT RENDERS A BARE <img> — NO WRAPPER, NO INLINE GEOMETRY. This is the correction that
+// reading public/styles.css forced, and it is the first V-1 finding that lives in the
+// presentation layer rather than the contract layer.
+//
+// All four ambient containers are the same shape:
+//
+//   .trail-hero-video-bg   .about-hero-video-bg   .cta-video-bg   .moab-video-bg
+//     position:absolute; inset:0; overflow:hidden; z-index:0
+//   ... and each sizes its child to COVER that box:
+//     position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+//     width:177.78vh; height:56.25vw; min-width:100%; min-height:100%
+//
+// Three consequences, each of which would have been a defect:
+//
+//   1. `aspect-ratio` is WRONG here. §2 specifies it as the CLS guarantee, and it is —
+//      for the FACADE, whose slides sit in normal flow. An ambient loop is an absolutely
+//      positioned fill inside a container that already reserves its own box (`.moab-hero`
+//      is `min-height:85vh`). Declaring a 16/9 box here would fight the layout, not
+//      protect it.
+//   2. INLINE STYLES WOULD WIN AND BREAK THE COVER. An inline `width:100%;height:100%;
+//      object-fit:cover` outranks the stylesheet, so the element would letterbox inside
+//      the hero instead of covering it. The container CSS must keep owning geometry.
+//   3. A WRAPPER <div> WOULD BREAK POSITIONING. The CSS positions the child against the
+//      nearest positioned ancestor. An unpositioned wrapper is transparent to that, but
+//      any wrapper is a box that did not exist before and one `position` away from
+//      collapsing the fill to zero height. There is no reason to introduce one.
+//
+// AND THE ONE THAT DOES NOT SHOW UP IN MARKUP AT ALL: two of those four rules carry a
+// CSS `filter` — `.trail-hero-video-bg iframe` is brightness(1.18) contrast(1.03)
+// saturate(1.08), `.cta-video-bg iframe` is brightness(1.4) saturate(1.15) — and both are
+// selected on `iframe`. A poster that is an `<img>` matches neither. Untreated, the home
+// hero and the `/utv/` CTA would render dimmer than today and then visibly shift the
+// moment the script swapped the player in. The selectors are widened to `iframe, img` in
+// the Phase B commit that first renders one; that is a rendered-bytes change and so
+// cannot live in Phase A.
 //
 // IDENTITY IS DECLARED, NOT INFERRED. `data-video-id` is emitted because gate 4m already
 // extracts that form (scripts/gate-4m-media.mjs:146) — the component conforms to the
@@ -37,11 +73,12 @@ interface Props {
   /** Key into AMBIENT_CLIPS. The call site names a clip; it does not name a host. */
   clip: AmbientClipKey;
   /**
-   * Above the fold? Drives `fetchpriority`/`loading` on the poster. This is a property of
-   * the PLACEMENT, not of the clip, which is why it is a prop and not a registry field:
+   * Above the fold? Drives `fetchpriority`/`loading`. This is a property of the
+   * PLACEMENT, not of the clip, which is why it is a prop and not a registry field:
    * `utv-cta` is the same kind of asset as `utv-hero` and sits below the fold.
    */
   priority?: boolean;
+  /** Appended to `ambient-video`. The container's own CSS is what positions this. */
   class?: string;
 }
 
@@ -56,21 +93,18 @@ if (!entry) {
 }
 ---
 
-<div
+{/* width/height carry the intrinsic ratio for the preload scanner; the container's
+    stylesheet rule overrides both for layout, which is the intended division of labour. */}
+<img
   class:list={['ambient-video', className]}
   data-ambient-clip={clip}
   data-video-id={entry.youtubeId}
+  src={entry.poster}
+  alt=""
   aria-hidden="true"
-  style="aspect-ratio:16/9;position:relative;overflow:hidden;"
->
-  <img
-    src={entry.poster}
-    alt=""
-    width="1280"
-    height="720"
-    decoding="async"
-    fetchpriority={priority ? 'high' : 'auto'}
-    loading={priority ? 'eager' : 'lazy'}
-    style="width:100%;height:100%;object-fit:cover;display:block;"
-  />
-</div>
+  width="1280"
+  height="720"
+  decoding="async"
+  fetchpriority={priority ? 'high' : 'auto'}
+  loading={priority ? 'eager' : 'lazy'}
+/>
