@@ -25,6 +25,7 @@
 // B-5a spent a commit removing. §2's invariant stays literally true — one place emits a
 // YouTube embed — and gate 4l still greps for raw `youtube.com/embed` in `src/`.
 import { AMBIENT_CLIPS, type AmbientClipKey } from './ambient-clips';
+import { FACADE_POSTERS } from './facade-posters';
 import { t } from './ui';
 
 // Attribute-escaping, because these functions build markup as text. The component form
@@ -116,17 +117,36 @@ export function renderFacade({ videoId, title, lang = 'en', overlayText, class: 
     // which no gate and no visitor reports.
     throw new Error(`renderFacade: "${videoId}" is not a YouTube video id (11 chars of [A-Za-z0-9_-])`);
   }
-  // `hqdefault`, never `maxresdefault`: maxres does not exist for every upload and YouTube
-  // answers a missing one with a 120x90 grey placeholder rather than a 404 — an invisible
-  // failure that cannot be feature-detected. The homepage hero shipped `maxresdefault`
-  // until this migration (V1-video-facade.md §1.3a).
-  const thumb = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+  // SELF-HOSTED, and no runtime fallback on purpose — see facade-posters.ts for why this
+  // reverses §2's `i.ytimg.com/hqdefault` rule. Throwing rather than hotlinking means a
+  // new placement cannot quietly reintroduce a pre-interaction request to YouTube; the
+  // build stops and someone adds the asset.
+  const thumb = FACADE_POSTERS[videoId];
+  if (!thumb) {
+    throw new Error(
+      `renderFacade: no self-hosted poster registered for "${videoId}". ` +
+        `Add it to src/lib/facade-posters.ts — download i.ytimg.com/vi/${videoId}/maxresdefault.jpg, ` +
+        `check it is a real frame and not the ~2 KB grey placeholder, convert to webp, ` +
+        `commit as public/images/facade-${videoId}.webp.`,
+    );
+  }
   return (
+    // TWO ATTRIBUTES, TWO JOBS, AND THE SECOND ONE IS NOT REDUNDANT.
+    //   data-yt-facade  the behavioural hook the delegated listener selects on
+    //   data-video-id   the identity declaration gate 4m extracts
+    // While the poster was `i.ytimg.com/vi/<id>/`, 4m read the identity off the URL and
+    // the second attribute looked like noise. Self-hosting the poster removed that URL —
+    // and 4m immediately failed the build for TEN videos across 16 pages, because the
+    // facade had quietly stopped saying which video it stood for. Exactly the hole the
+    // ambient form was given `data-video-id` to close, reopened in the facade by the
+    // change that removed its last YouTube dependency. The gate caught it; nothing else
+    // in the suite would have.
     `<button type="button" class="${attr(cls('video-play-overlay', 'yt-facade', className))}"` +
-    ` data-yt-facade="${attr(videoId)}" aria-label="${attr(t('a11y.playVideo', lang, { title }))}">` +
+    ` data-yt-facade="${attr(videoId)}" data-video-id="${attr(videoId)}"` +
+    ` aria-label="${attr(t('a11y.playVideo', lang, { title }))}">` +
     // alt="" is deliberate: the button carries the accessible name, so a described
     // thumbnail would make a screen reader announce the same video twice.
-    `<img class="video-thumbnail" src="${thumb}" alt="" loading="lazy" decoding="async" width="480" height="360">` +
+    `<img class="video-thumbnail" src="${thumb}" alt="" loading="lazy" decoding="async" width="1280" height="720">` +
     `<span class="play-overlay-content">` +
     `<span class="play-icon-circle" aria-hidden="true">&#9654;</span>` +
     (overlayText ? `<span class="play-overlay-text">${attr(overlayText)}</span>` : '') +

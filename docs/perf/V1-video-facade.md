@@ -154,14 +154,59 @@ the caller's — it is a content decision — but the mechanism behind each is t
 `ambient` deliberately renders **no play affordance**; a background loop that advertises
 itself as clickable is a worse defect than the bytes it saves.
 
-**Thumbnails.** `hqdefault.jpg` for `facade`, from `i.ytimg.com`. **Not `maxresdefault`** —
-it is absent for some uploads and YouTube answers with a 120×90 grey placeholder rather than
-a 404, so the failure is invisible and uncatchable client-side. `ambient` posters are
-**self-hosted**, because they are LCP candidates and an LCP element must not depend on a
-third-party host that is not preconnected.
+**Thumbnails.** ~~`hqdefault.jpg` for `facade`, from `i.ytimg.com`~~ — **REVERSED at Phase B
+3/4; both poster kinds are now self-hosted. See §2a.** The original rule and its reasoning
+are kept below because the reasoning was right and the conclusion still followed from it
+until the premise changed.
+
+> Not `maxresdefault` — it is absent for some uploads and YouTube answers with a 120×90
+> grey placeholder rather than a 404, so the failure is invisible and uncatchable
+> client-side. `ambient` posters are self-hosted, because they are LCP candidates and an
+> LCP element must not depend on a third-party host that is not preconnected.
 
 This settles the *poster image* only. It decides nothing about whether the ambient **video**
 stays on YouTube — that is §7.2, and it stays open on purpose.
+
+### 2a. Three media types, not one — a taxonomy the implementation produced
+
+The brief said "videos" throughout. Building it produced **three** things that differ in
+what the repository owns, and naming them separately makes every other rule easier to state:
+
+| # | Type | The asset | Owned by | Loaded |
+|---|---|---|---|---|
+| 1 | **Interactive video** | the upload itself | YouTube | only on activation |
+| 2 | **Ambient loop** | a decorative muted background | poster **ours**, playback YouTube's *for now* (§7.2 open) | poster immediately, player after `load` |
+| 3 | **Facade poster** | the still a click-to-play placement shows | **ours, unconditionally** | immediately |
+
+**Why type 3 reversed §2.** The `hqdefault` rule was reasoning about **hotlinking**, and it
+was correct about hotlinking: a missing `maxresdefault` degrades silently to a grey
+placeholder. That reasoning does not survive the asset being fetched **once, at author
+time** — a missing maxres is then visible immediately, to a human, before anything ships.
+The rule protected against a failure mode self-hosting removes outright.
+
+What it cost was measured on the homepage hero: `hqdefault` is 480×360 **and 4:3**, so
+`object-fit: cover` crops the letterboxing and the usable source is about 480×270 — upscaled
+~2.25× at hero size, visibly softer than the `maxresdefault` the hand-rolled facade had been
+using all along. So the trade was never "hotlink maxres vs hotlink hqdefault"; it was *keep
+depending on YouTube for static images* vs *treat them like the other 203 images in
+`public/images/`*.
+
+**The measured result: facade mode now makes zero requests to any YouTube host before the
+user activates a player** — not a player, not a thumbnail. `/` and `/about/` both report
+`0 youtube player(s), 0 poster(s)` before `load` (§6.3a).
+
+**No runtime fallback, on purpose.** `renderFacade` **throws** for an unregistered id rather
+than hotlinking, so a new placement cannot quietly reintroduce the dependency. All nine
+registered sources were verified as real 1280×720 frames (90–436 KB, not the ~2 KB
+placeholder) before being committed as webp at 56–268 KB.
+
+**And it cost a gate failure that was worth having.** Self-hosting removed the
+`i.ytimg.com/vi/<id>/` URL, which was the facade's *only* carrier of video identity — so
+gate 4m failed the build for **10 videos across 16 pages**. That is the identical hole
+`data-video-id` was added to close for the ambient form, reopened in the facade by the very
+change that removed its last YouTube dependency. The facade now declares `data-video-id`
+alongside its behavioural `data-yt-facade` hook. Nothing else in the suite would have
+noticed.
 
 **No preconnect in `<head>`.** `dns-prefetch` + `preconnect` are injected on first hover or
 focus, per the review. This is the one point where the review's advice is adopted unchanged.
@@ -233,10 +278,21 @@ videos; it cannot prove the code ran or that the pixels landed.
 | # | Family | Embeds | Status |
 |---|---|---:|---|
 | 1 | `/guides/moab-utv-tours/` | 1 | ✔ `a513bc2` + fix `845ad94` · browser review green |
-| 2 | `/` | 5 | — first `facade` caller: 1 ambient + 4 slides, consolidates the §1.3a hand-rolled facade, and adds the click-to-play listener |
-| 3 | `/about/` | 7 | — |
+| 2 | `/` | 5 | ✔ `4cc52cf` · 1 ambient + 4 facade · browser review green |
+| 3 | `/about/` | 7 | ✔ 1 ambient + 6 facade · browser review green |
 | 4 | `/utv/` | 24 | — booking page, last, with the most evidence behind it |
-| — | gate 4l | — | write before the last family, wire when the last raw embed is gone |
+| — | gate 4l | — | ✔ written + differentially tested, **deliberately not wired** |
+
+**Hardcoded embeds remaining in `src/`: 192**, all in `src/page-content/utv.ts` across 21
+distinct videos. That is the number gate 4l drives to zero, and the commit that migrates
+`/utv/` is the one that adds 4l to `gates:src`.
+
+**A structural note the second family forced.** Phase A's `.astro` components reach **one
+family of four**: `/`, `/about/` and `/utv/` are `export const bodyHtml` strings rendered
+through `set:html`, where an Astro component is inert text. §6.4's ascending-embed order put
+the single MDX family first, so this was invisible until 2/4. `src/lib/video-embed.ts` is now
+the single implementation and the `.astro` files are thin wrappers over it — the same shape
+`renderGallery(locale)` already used for the 105-slide gallery.
 
 ---
 
