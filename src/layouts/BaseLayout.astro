@@ -161,6 +161,67 @@ const showHreflang = available.length > 1;
       });
     })();
   </script>
+
+  <!--
+    V-1 Phase B — ambient loop swap-in. ONE delegated script for the whole document, for
+    the reason AmbientVideo.astro states: this project ships zero JS bundles, every script
+    is `is:inline`, so a script inside the component would be duplicated once per instance.
+
+    IT RUNS AFTER `load`, DELIBERATELY. The poster is the LCP element; booting a player
+    before the page has finished loading would hand the metric straight back to the thing
+    V-1 exists to defer. Nothing here is user-visible, so `requestIdleCallback` is the
+    right waiting room and a timeout is the fallback for browsers without it.
+
+    IT HONOURS prefers-reduced-motion, WHICH THE RAW IFRAMES NEVER DID. An autoplaying
+    decorative loop is exactly what that setting is about. Those users keep the poster —
+    a still frame of the same footage — so they lose nothing but the motion they asked
+    not to have.
+
+    THE PLAYER IS aria-hidden AND UNFOCUSABLE. Today's raw iframes are neither: they sit
+    in the tab order and announce an iframe title, which on the moab guide is English in
+    seven locales. A decorative element should be none of those things.
+  -->
+  <script is:inline>
+    (function () {
+      var SEL = 'img.ambient-video[data-video-id]';
+      if (!document.querySelector(SEL)) return;
+
+      var swap = function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        var posters = document.querySelectorAll(SEL);
+        for (var i = 0; i < posters.length; i++) {
+          var img = posters[i];
+          var id = img.getAttribute('data-video-id');
+          if (!id) continue;
+
+          var f = document.createElement('iframe');
+          // Canonical parameter set. The corpus spelled these four different ways across
+          // the four families (`showinfo`, `modestbranding`, a stray `si=`); the component
+          // owning the mechanism is what makes one spelling possible. `playlist=<id>` is
+          // not redundant — `loop=1` is a no-op without it on a single video.
+          f.src = 'https://www.youtube.com/embed/' + id +
+            '?autoplay=1&mute=1&loop=1&playlist=' + id +
+            '&controls=0&rel=0&playsinline=1&enablejsapi=1';
+          f.setAttribute('allow', 'autoplay; encrypted-media');
+          f.setAttribute('frameborder', '0');
+          f.setAttribute('aria-hidden', 'true');
+          f.setAttribute('tabindex', '-1');
+          f.className = img.className;
+
+          if (img.parentNode) img.parentNode.replaceChild(f, img);
+        }
+      };
+
+      var start = function () {
+        if (window.requestIdleCallback) window.requestIdleCallback(swap, { timeout: 3000 });
+        else window.setTimeout(swap, 1200);
+      };
+
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start);
+    })();
+  </script>
 </head>
 <body class={bodyClass}>
   <slot name="body" />

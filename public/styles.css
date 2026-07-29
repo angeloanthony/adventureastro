@@ -836,13 +836,19 @@
 
 /* Hero/CTA video backgrounds */
 .trail-hero-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; }
-.trail-hero-video-bg iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 177.78vh; height: 56.25vw; min-width: 100%; min-height: 100%; pointer-events: none; border: none; filter: brightness(1.18) contrast(1.03) saturate(1.08); }
+/* V-1 Phase B: `iframe, img` so the ambient POSTER and the player the script swaps in
+   are styled identically. The four rules below carry the cover geometry, and two of them
+   carry a `filter` — selected on `iframe` alone, an <img> poster would have rendered
+   dimmer than the player and then visibly jumped at swap-in. Widening the selector is the
+   whole fix; no property changes. Inert for a container that has no <img> yet, which is
+   what lets all four move in one commit while only the moab guide is migrated. */
+.trail-hero-video-bg iframe, .trail-hero-video-bg img { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 177.78vh; height: 56.25vw; min-width: 100%; min-height: 100%; pointer-events: none; border: none; filter: brightness(1.18) contrast(1.03) saturate(1.08); }
 .cta-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; }
-.cta-video-bg iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 177.78vh; height: 56.25vw; min-width: 100%; min-height: 100%; pointer-events: none; border: none; filter: brightness(1.4) saturate(1.15); }
+.cta-video-bg iframe, .cta-video-bg img { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 177.78vh; height: 56.25vw; min-width: 100%; min-height: 100%; pointer-events: none; border: none; filter: brightness(1.4) saturate(1.15); }
 .cta-video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.08); z-index: 1; }
 .trail-cta h3, .trail-cta p, .trail-cta .cta-buttons { position: relative; z-index: 2; }
 .about-hero-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; }
-.about-hero-video-bg iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 177.78vh; height: 56.25vw; min-width: 100%; min-height: 100%; pointer-events: none; border: none; }
+.about-hero-video-bg iframe, .about-hero-video-bg img { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 177.78vh; height: 56.25vw; min-width: 100%; min-height: 100%; pointer-events: none; border: none; }
 .about-hero .about-hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
 
 /* Trail page responsive */
@@ -859,7 +865,7 @@
    ================================================================ */
 .moab-hero { position: relative; min-height: 85vh; display: flex; align-items: center; overflow: hidden; background: linear-gradient(135deg, #87CEEB 0%, #F4A460 50%, #D2691E 100%); }
 .moab-video-bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
-.moab-video-bg iframe { position: absolute; top: 50%; left: 50%; width: 100vw; height: 56.25vw; min-height: 100%; min-width: 177.78vh; transform: translate(-50%,-50%); pointer-events: none; }
+.moab-video-bg iframe, .moab-video-bg img { position: absolute; top: 50%; left: 50%; width: 100vw; height: 56.25vw; min-height: 100%; min-width: 177.78vh; transform: translate(-50%,-50%); pointer-events: none; }
 .moab-hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0.65) 100%), radial-gradient(ellipse at 30% 50%, rgba(212,118,78,0.15) 0%, transparent 60%); }
 .moab-hero-content { position: relative; z-index: 2; max-width: 800px; padding: 140px 40px 80px; margin: 0 auto; text-align: center; }
 .moab-hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(212,118,78,0.9); color: white; padding: 8px 20px; border-radius: 25px; font-family: var(--font-heading); font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; }

@@ -13,6 +13,7 @@
 // article's own `currentId` are derived through parseEntryLocale.
 import { render } from 'astro:content';
 import SpokeLayout from '../../layouts/SpokeLayout.astro';
+import AmbientVideo from '../content/AmbientVideo.astro';
 import { spokeHref, type HubSlug } from '../../lib/hubs';
 import { getLangFromUrl, parseEntryLocale, localizedPath, getAvailableLocales, DEFAULT_LOCALE } from '../../lib/i18n';
 import { t, hubName } from '../../lib/ui';
@@ -55,5 +56,10 @@ const hubLocale = getAvailableLocales(hub).includes(lang) ? lang : DEFAULT_LOCAL
   ogTitle={d.ogTitle}
   ogDescription={d.ogDescription}
 >
-  <Content />
+  {/* V-1 Phase B. Components are injected by NAME rather than imported in each MDX body:
+      one wiring here reaches all 8 locale files of every spoke, where a per-file `import`
+      would be 8 edits per component per article and one more place for the locale axis to
+      drift. This is the single `<Content />` for both the English and the localized route
+      (see the header comment), so the two cannot disagree about what MDX may render. */}
+  <Content components={{ AmbientVideo }} />
 </SpokeLayout>
