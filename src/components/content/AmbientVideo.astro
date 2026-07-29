@@ -66,6 +66,34 @@
 // Until that swap runs, the poster IS the element — which is the point, since it is what
 // the LCP measurement sees.
 //
+// ─── DOM LIFECYCLE IS PART OF THIS COMPONENT'S CONTRACT ───────────────────────────────
+// The markup here and the listener there are one mechanism split across two files, and
+// the split is only safe because of a timing rule that neither file's syntax expresses:
+//
+//   THE ACTIVATING SCRIPT IS `is:inline` IN the document head. IT EXECUTES DURING HEAD PARSING,
+//   BEFORE THIS ELEMENT EXISTS. Nothing it does at top level may assume the DOM.
+//
+// This is not hypothetical. Phase B shipped exactly one line that broke it —
+//
+//   if (!document.querySelector('img.ambient-video[data-video-id]')) return;   // dead on arrival
+//
+// a guard meant to cost nothing on the 612 pages that carry no ambient loop. At head-parse
+// time it matched nothing on ALL 620, the IIFE returned, and the swap never fired anywhere.
+// `astro check`, all nine gates and every structural assertion passed, because the document
+// was perfect and the defect was in WHEN CODE RAN.
+//
+// So, for anyone re-optimizing that listener: any query for this element belongs inside
+// the post-`load` callback, where an empty result is already a zero-iteration loop and a
+// guard buys nothing. The regression is caught by
+// `node scripts/perf/browser-review.mjs [route]` and by nothing else in the repo.
+//
+// (Unrelated trap, found writing this comment and recorded so nobody re-finds it: an
+// arrow written as an HTML-comment opener inside Astro frontmatter breaks the compiler's
+// `Props` extraction. `Astro.props` silently degrades to `any` and the error is reported
+// on the line that indexes AMBIENT_CLIPS, twenty lines from the actual cause. Annotate
+// with plain words. Same failure shape as everything else on this page: correct-looking
+// input, no complaint where the mistake is, a clean-looking answer somewhere else.)
+//
 // This component emits markup and state. It runs nothing.
 import { AMBIENT_CLIPS, type AmbientClipKey } from '../../lib/ambient-clips';
 
