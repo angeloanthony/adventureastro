@@ -94,8 +94,15 @@
 // with plain words. Same failure shape as everything else on this page: correct-looking
 // input, no complaint where the mistake is, a clean-looking answer somewhere else.)
 //
+// THE MARKUP LIVES IN src/lib/video-embed.ts, NOT HERE. This file is a thin wrapper over
+// renderAmbient(). Three of the four page families are `set:html` STRING exports
+// (home.ts, about.ts, utv.ts) and cannot call an Astro component at all, so the authority
+// has to be a function both call styles can reach. See video-embed.ts for why, and for
+// why the dependency points this way rather than the reverse.
+//
 // This component emits markup and state. It runs nothing.
-import { AMBIENT_CLIPS, type AmbientClipKey } from '../../lib/ambient-clips';
+import { renderAmbient } from '../../lib/video-embed';
+import type { AmbientClipKey } from '../../lib/ambient-clips';
 
 interface Props {
   /** Key into AMBIENT_CLIPS. The call site names a clip; it does not name a host. */
@@ -106,33 +113,12 @@ interface Props {
    * `utv-cta` is the same kind of asset as `utv-hero` and sits below the fold.
    */
   priority?: boolean;
-  /** Appended to `ambient-video`. The container's own CSS is what positions this. */
+  /** Appended to `ambient-video`. The container own CSS is what positions this. */
   class?: string;
 }
 
 const { clip, priority = true, class: className } = Astro.props;
-
-const entry = AMBIENT_CLIPS[clip];
-if (!entry) {
-  // Build-time, not runtime. A bad key must not render an empty hero into 8 locales.
-  throw new Error(
-    `AmbientVideo: unknown clip "${clip}" — known clips are ${Object.keys(AMBIENT_CLIPS).join(', ')}`,
-  );
-}
+const html = renderAmbient({ clip, priority, class: className });
 ---
 
-{/* width/height carry the intrinsic ratio for the preload scanner; the container's
-    stylesheet rule overrides both for layout, which is the intended division of labour. */}
-<img
-  class:list={['ambient-video', className]}
-  data-ambient-clip={clip}
-  data-video-id={entry.youtubeId}
-  src={entry.poster}
-  alt=""
-  aria-hidden="true"
-  width="1280"
-  height="720"
-  decoding="async"
-  fetchpriority={priority ? 'high' : 'auto'}
-  loading={priority ? 'eager' : 'lazy'}
-/>
+<Fragment set:html={html} />

@@ -231,6 +231,59 @@ const showHreflang = available.length > 1;
       else window.addEventListener('load', start);
     })();
   </script>
+
+  <!--
+    V-1 Phase B 2/4 — click-to-play facade activation. One delegated listener for every
+    facade on the page, for the same reason the ambient swap is one: an `is:inline` script
+    inside the component would be duplicated once per instance, which on /utv/ means 21
+    copies. Delegation also means a facade added later needs no new script.
+
+    THE SAME LIFECYCLE RULE APPLIES HERE. This runs during head parsing, before <body>
+    exists, so it registers a listener on `document` and queries nothing at this level.
+    The ambient block above documents what happens when that rule is broken.
+
+    ACTIVATION REPLACES THE BUTTON IN PLACE, which is what makes double-activation
+    structurally impossible rather than guarded against: after the swap the button is no
+    longer in the document, so a second click has nothing to match. No `dataset.activated`
+    flag, no removeEventListener.
+
+    FOCUS IS MOVED TO THE PLAYER. The button the user activated ceases to exist, and
+    leaving focus on a removed node sends it to <body> — which silently drops a keyboard
+    user back to the top of the page. The iframe takes tabindex="-1" so it is focusable
+    programmatically without being inserted into the tab order twice.
+  -->
+  <script is:inline>
+    (function () {
+      document.addEventListener('click', function (e) {
+        if (!e.target || !e.target.closest) return;
+        var btn = e.target.closest('button[data-yt-facade]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-yt-facade');
+        if (!id) return;
+
+        // `autoplay=1` is correct here and only here: this is a user-initiated activation,
+        // so it is not autoplay in the sense the policy cares about. `enablejsapi=1` lets
+        // GA4 collect video_start and the 25/50/75/100 progress events natively — they are
+        // GA4-RESERVED NAMES, so nothing in this repo may send them as custom events
+        // (V0-analytics-contract.md).
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube.com/embed/' + id +
+          '?autoplay=1&rel=0&playsinline=1&enablejsapi=1';
+        f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        f.setAttribute('allowfullscreen', '');
+        f.setAttribute('frameborder', '0');
+        f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        f.setAttribute('title', btn.getAttribute('aria-label') || '');
+        f.setAttribute('tabindex', '-1');
+        f.className = 'yt-facade-player';
+
+        var parent = btn.parentNode;
+        if (!parent) return;
+        parent.replaceChild(f, btn);
+        try { f.focus(); } catch (err) { /* focus is a courtesy, not a requirement */ }
+      });
+    })();
+  </script>
 </head>
 <body class={bodyClass}>
   <slot name="body" />

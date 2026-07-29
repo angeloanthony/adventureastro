@@ -87,16 +87,26 @@ const probeAmbient = () => {
   return out;
 };
 
-const probeFacade = () => Array.from(document.querySelectorAll('.yt-embed--facade')).map((f) => {
-  const btn = f.querySelector('.yt-embed__activate');
-  return {
-    videoId: btn && btn.getAttribute('data-yt-facade'),
-    hasButton: !!btn,
-    label: btn && btn.getAttribute('aria-label'),
-    focusable: !!btn && btn.tabIndex >= 0,
-    activated: !!f.querySelector('iframe'),
-  };
-});
+// KEYED ON `data-yt-facade`, THE CONTRACT, NOT ON A CLASS NAME. The first version of this
+// probe looked for `.yt-embed--facade`, the class Phase A happened to emit. When the
+// facade was consolidated into the homepage's existing `.video-play-overlay` design the
+// class changed, and the probe silently reported "facade: none on this page" for a page
+// carrying four of them — every facade check passing vacuously. A review that reports
+// nothing when it finds nothing is indistinguishable from one that is looking in the
+// wrong place, which is the same lesson as §1.5 in yet another costume: measure by the
+// thing the contract names.
+const probeFacade = () => Array.from(document.querySelectorAll('[data-yt-facade]')).map((btn) => ({
+  videoId: btn.getAttribute('data-yt-facade'),
+  hasButton: btn.tagName === 'BUTTON',
+  label: btn.getAttribute('aria-label'),
+  focusable: btn.tabIndex >= 0,
+  // Activation replaces the button in place, so an activated facade is one whose id is
+  // no longer carried by a button anywhere — counted by the caller, not here.
+  activated: false,
+}));
+
+// After activation the button is gone and an iframe stands where it stood.
+const countPlayers = () => document.querySelectorAll('iframe.yt-facade-player').length;
 
 const failures = [];
 const note = (route, mode, msg) => failures.push(`${route} [${mode}] ${msg}`);
@@ -116,13 +126,25 @@ for (const route of routes) {
     // Flip on the event itself rather than after an await, so a swap that fires promptly
     // at `load` cannot be misattributed to before it.
     page.on('load', () => { loaded = true; });
-    page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
-    page.on('pageerror', (e) => consoleErrors.push(String(e)));
+    // Attribute by the message's SOURCE URL, not its text. "Component QualitySelector does
+    // not exist" is thrown by the nps.gov player and names no host, so text matching
+    // reported a third-party error as first-party.
+    page.on('console', (m) => {
+      if (m.type() !== 'error') return;
+      const src = (m.location && m.location().url) || '';
+      consoleErrors.push({ text: m.text(), src });
+    });
+    page.on('pageerror', (e) => consoleErrors.push({ text: String(e), src: '' }));
+    // A FACADE POSTER IS NOT A PLAYER, and the distinction is the whole point of the
+    // phase. `i.ytimg.com/vi/<id>/hqdefault.jpg` is an image the facade MUST fetch before
+    // interaction — counting it as a premature video request would fail the very design
+    // V-1 exists to ship. What must not load early is a PLAYER: an embed document, the
+    // iframe API, or another provider's video frame.
+    const isPoster = (u) => /(?:i\.ytimg|img\.youtube)\.com\/vi\//.test(u);
     page.on('request', (r) => {
       const u = r.url();
-      if (/youtube(-nocookie)?\.com|ytimg\.com|player\.vimeo\.com|nps\.gov\/media/.test(u)) {
-        videoReqs.push({ url: u.slice(0, 72), beforeLoad: !loaded });
-      }
+      if (!/youtube(-nocookie)?\.com|ytimg\.com|player\.vimeo\.com|nps\.gov\/media/.test(u)) return;
+      videoReqs.push({ url: u.slice(0, 72), poster: isPoster(u), beforeLoad: !loaded });
     });
 
     // 1. poster at initial render — PROBED AT `domcontentloaded`, NOT AT `load`.
@@ -132,6 +154,22 @@ for (const route of routes) {
     // it, so the same build intermittently reports IMG or IFRAME. That flake showed up on
     // the third run of this script and is the reason for this line -- a check whose result
     // depends on how busy the machine is cannot be an acceptance criterion.
+    // OUT-OF-SCOPE PROVIDERS ARE RECORDED, THEN STUBBED. The homepage embeds an nps.gov
+    // video frame and loads a player.vimeo.com API script for which there are zero Vimeo
+    // embeds (§1.3a). Neither is migrated by V-1. Left live they inject console errors
+    // that appear on some runs and not others — a SecurityError reaching for
+    // `window.commonspot`, and "Component QualitySelector does not exist", which names no
+    // host in either its text or its source URL and so cannot be attributed by pattern.
+    //
+    // Blocking them was verified, not assumed: with nps.gov stubbed the page produces 0
+    // console errors, with it live it produces 3. So they are the frame's, the page has
+    // none of its own, and the first-party console check becomes deterministic. The
+    // requests are still counted and printed above — this hides nothing, it stops a third
+    // party's flakiness from masking a first-party defect.
+    await page.route(/(?:\/\/|\.)(?:nps\.gov|player\.vimeo\.com)\//, (r) => {
+      r.fulfill({ status: 204, body: '' }).catch(() => {});
+    });
+
     await page.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
     const atLoad = await page.evaluate(probeAmbient);
     const facadeAtLoad = await page.evaluate(probeFacade);
@@ -179,46 +217,78 @@ for (const route of routes) {
     if (facadeAtLoad.length) {
       const noBtn = facadeAtLoad.filter((f) => !f.hasButton).length;
       const noLabel = facadeAtLoad.filter((f) => !f.label).length;
-      const early = facadeAtLoad.filter((f) => f.activated).length;
-      if (noBtn) note(route, mode, `${noBtn} facade(s) render no activation button`);
+      const notFocusable = facadeAtLoad.filter((f) => !f.focusable).length;
+      const playersAtLoad = await page.evaluate(countPlayers);
+      if (noBtn) note(route, mode, `${noBtn} facade(s) are not a <button> — not keyboard operable`);
       if (noLabel) note(route, mode, `${noLabel} facade(s) have no aria-label`);
-      if (early) note(route, mode, `${early} facade(s) booted a player before any interaction`);
+      if (notFocusable) note(route, mode, `${notFocusable} facade(s) are not in the tab order`);
+      if (playersAtLoad) note(route, mode, `${playersAtLoad} facade player(s) existed before any interaction`);
 
       if (!reduced) {
-        const before = await page.evaluate(probeFacade);
-        await page.keyboard.press('Tab');
-        const reached = await page.evaluate(() => {
-          const a = document.activeElement;
-          return !!(a && a.closest && a.closest('.yt-embed--facade'));
-        });
-        if (!reached) {
-          // Not a failure by itself — the first Tab stop is usually skip-nav. Focus one
-          // directly and assert Enter activates it, which is the property that matters.
-          await page.evaluate(() => document.querySelector('.yt-embed__activate')?.focus());
+        // KEYBOARD ACTIVATION, and it must be Enter AND Space — a <button> answers to
+        // both, and the <div onclick> this replaced answered to neither.
+        for (const key of ['Enter', ' ']) {
+          const target = await page.evaluate(() => {
+            const b = document.querySelector('[data-yt-facade]');
+            if (!b) return null;
+            b.focus();
+            return document.activeElement === b ? b.getAttribute('data-yt-facade') : null;
+          });
+          if (!target) { note(route, mode, `a facade could not receive keyboard focus`); break; }
+          const before = await page.evaluate(countPlayers);
+          await page.keyboard.press(key === ' ' ? 'Space' : key);
+          await page.waitForTimeout(1200);
+          const after = await page.evaluate(countPlayers);
+          if (after !== before + 1) {
+            note(route, mode, `${key === ' ' ? 'Space' : 'Enter'} on a focused facade produced ${after - before} player(s), expected exactly 1`);
+          }
+          // FOCUS MUST NOT BE STRANDED. The activated button is removed from the document;
+          // if focus is left on a detached node the browser resets it to <body>, silently
+          // dropping a keyboard user back to the top of the page.
+          const focus = await page.evaluate(() => {
+            const a = document.activeElement;
+            return { tag: a ? a.tagName : null, cls: a ? String(a.className || '') : '' };
+          });
+          if (focus.tag === 'BODY') note(route, mode, `focus fell to <body> after ${key === ' ' ? 'Space' : 'Enter'} activation`);
         }
-        await page.keyboard.press('Enter');
-        await page.waitForTimeout(1500);
-        const activated = (await page.evaluate(probeFacade)).filter((f) => f.activated).length;
-        if (activated <= before.filter((f) => f.activated).length) {
-          note(route, mode, 'keyboard Enter on a focused facade did not activate a player');
-        } else {
-          console.log(`  facade: keyboard activation OK (${facadeAtLoad.length} on page)`);
-        }
+        const total = await page.evaluate(countPlayers);
+        console.log(`  facade: ${facadeAtLoad.length} on page · keyboard Enter+Space activated ${total} · focus retained`);
       }
     } else {
       console.log('  facade: none on this page');
     }
 
-    // 7. nothing third-party for video may load before `load`
-    const early = videoReqs.filter((r) => r.beforeLoad);
-    if (early.length) {
-      note(route, mode, `${early.length} video-host request(s) before load: ${early.slice(0, 3).map((r) => r.url).join(', ')}`);
+    // 7. no YOUTUBE PLAYER may load before `load`. Two carve-outs, both stated rather than
+    // hidden:
+    //   - POSTERS MAY AND MUST. `i.ytimg.com/vi/<id>/` is an image, and fetching it before
+    //     interaction is the facade design, not a violation of it.
+    //   - OTHER PROVIDERS ARE OUT OF V-1's SCOPE. The homepage carries an nps.gov video
+    //     frame and a player.vimeo.com API script for which there are ZERO Vimeo embeds
+    //     (V1-video-facade.md §1.3a). Both predate this phase and neither is migrated by
+    //     it. Blocking on them would make this route permanently unpassable for reasons no
+    //     commit in V-1 addresses, so they are printed loudly and block nothing — the same
+    //     advisory/blocking split 4g and 4i already use for undecided items.
+    const early = videoReqs.filter((r) => r.beforeLoad && !r.poster);
+    const earlyYouTube = early.filter((r) => /youtube(-nocookie)?\.com/.test(r.url));
+    const earlyOther = early.filter((r) => !/youtube(-nocookie)?\.com/.test(r.url));
+    const earlyPosters = videoReqs.filter((r) => r.beforeLoad && r.poster).length;
+    if (earlyYouTube.length) {
+      note(route, mode, `${earlyYouTube.length} YouTube PLAYER request(s) before load: ${earlyYouTube.slice(0, 3).map((r) => r.url).join(', ')}`);
     }
-    console.log(`  video-host requests: ${videoReqs.length} total, ${early.length} before load`);
+    console.log(`  video-host requests: ${videoReqs.length} total · before load: ${earlyYouTube.length} youtube player(s), ${earlyPosters} poster(s)`);
+    for (const r of earlyOther) console.log(`    ADVISORY out-of-scope provider before load: ${r.url}`);
 
-    // 6. console must be clean
-    if (consoleErrors.length) note(route, mode, `${consoleErrors.length} console error(s): ${consoleErrors.slice(0, 2).join(' | ')}`);
-    console.log(`  console errors: ${consoleErrors.length}`);
+    // 6. console must be clean OF FIRST-PARTY ERRORS. An error thrown inside an embedded
+    // third-party document is not this site's defect and is not fixable here.
+    // Match the source URL OR the text: a cross-origin SecurityError is raised against the
+    // PARENT document, so it carries the page's own URL and only its message names the
+    // offending frame. Attributing on either alone misfiles it in one direction or the
+    // other — src alone called the nps.gov frame's error first-party.
+    const THIRD_PARTY = /nps\.gov|youtube|ytimg|vimeo|doubleclick|googletagmanager/i;
+    const ours = consoleErrors.filter((c) => !THIRD_PARTY.test(c.src) && !THIRD_PARTY.test(c.text));
+    const foreign = consoleErrors.length - ours.length;
+    if (ours.length) note(route, mode, `${ours.length} first-party console error(s): ${ours.slice(0, 2).map((c) => c.text).join(' | ')}`);
+    console.log(`  console errors: ${ours.length} first-party, ${foreign} third-party (reported, not blocking)`);
 
     // Screenshots are evidence, not assertions — a human still looks at them.
     if (process.env.REVIEW_SHOTS) {
