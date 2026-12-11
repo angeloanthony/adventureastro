@@ -107,11 +107,25 @@ const aria = `${t('reviews.ratedAria', lang, { value, count })}. ${t('reviews.le
   }
 
   @media (max-width: 768px) {
-    .greview-badge { font-size: 0.82rem; gap: 0.35rem; padding-inline: 0.55rem 0.6rem; }
-    .greview-badge__stars { font-size: 1rem; gap: 0; }
+    .greview-badge { font-size: 0.92rem; gap: 0.4rem; padding-inline: 0.6rem 0.7rem; }
+    .greview-badge__stars { font-size: 1.15rem; gap: 0.03em; }
   }
-  @media (max-width: 360px) {
-    .greview-badge { font-size: 0.74rem; letter-spacing: -0.01em; }
-    .greview-badge__stars { font-size: 0.88rem; }
+  /* Phones: the button takes its own full-width row under the weather strip
+     (Header.astro lets .nav-util wrap at this width), centred, at desktop size. */
+  @media (max-width: 600px) {
+    .greview-badge {
+      flex: 1 0 100%;
+      justify-content: center;
+      font-size: 1rem;
+      gap: 0.5rem;
+      padding-block: 0.5rem;
+      border-inline-start: 0;
+    }
+    .greview-badge__stars { font-size: 1.3rem; gap: 0.06em; }
+  }
+  /* Very small phones: keep the one-line button inside the screen. */
+  @media (max-width: 340px) {
+    .greview-badge { font-size: 0.88rem; gap: 0.4rem; }
+    .greview-badge__stars { font-size: 1.1rem; }
   }
 </style>

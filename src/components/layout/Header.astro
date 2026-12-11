@@ -88,6 +88,10 @@ const bookingHref = nav('booking');
     flex: 1 1 auto;
     min-width: 0;
   }
+  /* Phones: let the review button drop to its own row (see GoogleReviewBadge). */
+  @media (max-width: 600px) {
+    .nav-util { flex-wrap: wrap; }
+  }
 </style>
 
 <script is:inline>
