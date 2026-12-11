@@ -63,11 +63,14 @@ interface Props {
 const { title, description, path, heroImage, breadcrumbs, city, routeSummary, nearestAirport, relatedLinks = [] } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 
+// Resolved once so TypeScript can narrow it: testing the expression and then
+// re-evaluating it inside the object left the second copy typed `string | undefined`.
+const airport = nearestAirport ?? city.nearestAirport;
 const quickFacts = [
   { label: t('city.driveTime', lang), value: t('city.driveTimeValue', lang, { n: city.driveTimeHours }) },
   { label: t('city.distance', lang), value: t('city.distanceValue', lang, { n: city.driveMiles }) },
   { label: t('city.route', lang), value: routeSummary ?? city.routeSummary },
-  ...(nearestAirport ?? city.nearestAirport ? [{ label: t('city.nearestAirport', lang), value: nearestAirport ?? city.nearestAirport }] : []),
+  ...(airport ? [{ label: t('city.nearestAirport', lang), value: airport }] : []),
 ];
 ---
 <BaseLayout>
