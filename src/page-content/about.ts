@@ -25,7 +25,7 @@ export const bodyHtml = `
   <div class="about-hero-content">
     <h1 class="about-hero-title">UTV Tours in Vernal, Utah — Built by Adventure</h1>
     <p class="about-hero-subtitle">Your Gateway to the Uintah Basin's Greatest Adventures</p>
-    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Rated 5.0 from 82 Google reviews — every tour personally guided by Dave &amp; Trudy Wilson</p>
+    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Rated 5.0 from 120 Google reviews — every tour personally guided by Dave &amp; Trudy Wilson</p>
   </div>
 </section>
 
@@ -274,7 +274,7 @@ const ES = `
   <div class="about-hero-content">
     <h1 class="about-hero-title">Tours en UTV en Vernal, Utah — Construidos con Pasión por la Aventura</h1>
     <p class="about-hero-subtitle">Su puerta de entrada a las grandes aventuras de la Cuenca de Uintah</p>
-    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Calificado con 5.0 de 82 reseñas de Google — cada tour guiado personalmente por Dave y Trudy Wilson</p>
+    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Calificado con 5.0 de 120 reseñas de Google — cada tour guiado personalmente por Dave y Trudy Wilson</p>
   </div>
 </section>
 
@@ -523,7 +523,7 @@ const IT = `
   <div class="about-hero-content">
     <h1 class="about-hero-title">Tour in UTV a Vernal, Utah — Costruiti con Passione per l'Avventura</h1>
     <p class="about-hero-subtitle">La Sua porta d'ingresso alle più grandi avventure dell'Uintah Basin</p>
-    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Valutata 5.0 su 82 recensioni Google — ogni tour guidato personalmente da Dave e Trudy Wilson</p>
+    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Valutata 5.0 su 120 recensioni Google — ogni tour guidato personalmente da Dave e Trudy Wilson</p>
   </div>
 </section>
 
@@ -772,7 +772,7 @@ const PT = `
   <div class="about-hero-content">
     <h1 class="about-hero-title">Tours em UTV em Vernal, Utah — Construídos pela Aventura</h1>
     <p class="about-hero-subtitle">A Tua Porta de Entrada para as Maiores Aventuras da Uintah Basin</p>
-    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Avaliado com 5.0 em 82 avaliações do Google — cada tour guiado pessoalmente por Dave &amp; Trudy Wilson</p>
+    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Avaliado com 5.0 em 120 avaliações do Google — cada tour guiado pessoalmente por Dave &amp; Trudy Wilson</p>
   </div>
 </section>
 
@@ -1021,7 +1021,7 @@ const FR = `
   <div class="about-hero-content">
     <h1 class="about-hero-title">Tours en UTV à Vernal, Utah — Construits par l'Aventure</h1>
     <p class="about-hero-subtitle">Votre Porte d'Entrée vers les Plus Grandes Aventures de l'Uintah Basin</p>
-    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Noté 5.0 sur 82 avis Google — chaque tour personnellement guidé par Dave &amp; Trudy Wilson</p>
+    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Noté 5.0 sur 120 avis Google — chaque tour personnellement guidé par Dave &amp; Trudy Wilson</p>
   </div>
 </section>
 
@@ -1270,7 +1270,7 @@ const DE = `
   <div class="about-hero-content">
     <h1 class="about-hero-title">UTV-Touren in Vernal, Utah — Erbaut aus Abenteuerlust</h1>
     <p class="about-hero-subtitle">Dein Tor zu den größten Abenteuern des Uintah Basin</p>
-    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Bewertet mit 5.0 aus 82 Google-Rezensionen — jede Tour persönlich geführt von Dave &amp; Trudy Wilson</p>
+    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Bewertet mit 5.0 aus 120 Google-Rezensionen — jede Tour persönlich geführt von Dave &amp; Trudy Wilson</p>
   </div>
 </section>
 
@@ -1519,7 +1519,7 @@ const JA = `
   <div class="about-hero-content">
     <h1 class="about-hero-title">ユタ州バーナルのUTVツアー — 冒険から生まれた会社</h1>
     <p class="about-hero-subtitle">Uintah Basin最高の冒険への入口です</p>
-    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Googleのレビュー82件で5.0の評価 — すべてのツアーをDave &amp; Trudy Wilsonが自ら案内します</p>
+    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Googleのレビュー120件で5.0の評価 — すべてのツアーをDave &amp; Trudy Wilsonが自ら案内します</p>
   </div>
 </section>
 
@@ -1768,7 +1768,7 @@ const ZH = `
   <div class="about-hero-content">
     <h1 class="about-hero-title">犹他州 Vernal 的 UTV 越野游 — 由冒险精神打造</h1>
     <p class="about-hero-subtitle">通往 Uintah Basin 最精彩冒险的入口</p>
-    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Google 82 条评价，5.0 星好评 — 每一趟行程都由 Dave &amp; Trudy Wilson 亲自带队</p>
+    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ Google 120 条评价，5.0 星好评 — 每一趟行程都由 Dave &amp; Trudy Wilson 亲自带队</p>
   </div>
 </section>
 
@@ -2036,7 +2036,7 @@ const AR = `
   <div class="about-hero-content">
     <h1 class="about-hero-title">جولات UTV في Vernal بولاية يوتا — صنعتها المغامرة</h1>
     <p class="about-hero-subtitle">بوابتك إلى أعظم مغامرات منطقة Uintah Basin</p>
-    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ تقييم 5.0 من 82 مراجعة على Google — كل جولة يقودها شخصيًا Dave &amp; Trudy Wilson</p>
+    <p class="about-hero-subtitle" style="font-weight:600;">★★★★★ تقييم 5.0 من 120 مراجعة على Google — كل جولة يقودها شخصيًا Dave &amp; Trudy Wilson</p>
   </div>
 </section>
 

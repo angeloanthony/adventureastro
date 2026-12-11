@@ -1,17 +1,19 @@
 ---
-// GoogleReviewBadge.astro — "★★★★★ Review us on Google" link in the header.
+// GoogleReviewBadge.astro — "5.0 ★★★★★ 120 Google reviews" button in the header.
 //
 // Sits at the reading-END of the live-weather strip (Header.astro wraps the two
 // in `.nav-util`), so it never competes with the nav row or the oversized logo,
 // which hangs over the strip's reading-START side.
 //
-// Deliberately shows NO rating figure or review count: it is an invitation to
-// write a review, not a claim. SITE.rating stays untouched for TrustBadge and
-// the JSON-LD.
+// Owner request 2026-12-11: match the vernalmedicare.com header button — the
+// score, five gold stars that flash in sequence, and the underlined review
+// count, all one link to Google's "write a review" dialog. Score and count
+// come from SITE.rating and the link from SITE.googleWriteReview, so updating
+// src/config/site.ts updates this button, TrustBadge and the page badges together.
 //
-// Motion: the stars run a reading-order chase three times shortly after load
-// (finished by ~4s) and replay once on hover/focus. All of it lives inside
-// `prefers-reduced-motion: no-preference`. The chase runs in DOM order, which a
+// Motion: the stars flash in reading order three times shortly after load and
+// once more on hover/focus. All of it lives inside
+// `prefers-reduced-motion: no-preference`. The sequence runs in DOM order, which a
 // flex row lays out in the document's direction, so it travels right-to-left
 // in Arabic with no direction branch here.
 import { SITE } from '../../config/site';
@@ -19,19 +21,26 @@ import { getLangFromUrl } from '../../lib/i18n';
 import { t } from '../../lib/ui';
 
 const lang = getLangFromUrl(Astro.url);
+const { value, count } = SITE.rating;
 const stars = [0, 1, 2, 3, 4];
+const aria = `${t('reviews.ratedAria', lang, { value, count })}. ${t('reviews.leaveAria', lang)}`;
 ---
 <a
   class="greview-badge"
   href={SITE.googleWriteReview}
   target="_blank"
   rel="noopener"
-  aria-label={t('reviews.badgeAria', lang)}
+  aria-label={aria}
 >
+  <span class="greview-badge__score">{value}</span>
   <span class="greview-badge__stars" aria-hidden="true">
-    {stars.map((i) => <span class="greview-badge__star" style={`--i:${i}`}><span>★</span></span>)}
+    {stars.map((i) => (
+      <svg class="greview-badge__star" viewBox="0 0 24 24" width="1em" height="1em" style={`--i:${i}`} focusable="false">
+        <path fill="#fbbc04" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+      </svg>
+    ))}
   </span>
-  <span class="greview-badge__text">{t('reviews.badgeLabel', lang)}</span>
+  <span class="greview-badge__count">{count} {t('reviews.googleReviews', lang)}</span>
 </a>
 
 <style>
@@ -66,41 +75,40 @@ const stars = [0, 1, 2, 3, 4];
     outline-offset: -3px;
   }
 
+  .greview-badge__score { font-weight: 800; }
+  .greview-badge__count { text-decoration: underline; text-underline-offset: 2px; }
+
   .greview-badge__stars {
     display: inline-flex;
-    gap: 1px;
-    color: #e6a817; /* TrustBadge's star gold */
-    font-size: 0.78rem;
+    gap: 0.06em;
+    font-size: 0.95rem;
   }
-  .greview-badge__star,
-  .greview-badge__star > span {
-    display: inline-block;
+  .greview-badge__star {
+    display: block;
+    overflow: visible;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* Load: three reading-order sweeps, done by ~4s. */
+    /* Load: three reading-order flashes, as on vernalmedicare.com. */
     .greview-badge__star {
-      animation: greview-badge-chase 0.9s ease-in-out calc(0.8s + var(--i) * 0.09s) 3 both;
+      animation: greview-badge-flash 1.4s ease-in-out calc(0.6s + var(--i) * 0.15s) 3 both;
     }
-    /* Hover/focus: one sweep on the INNER span, so leaving does not restart the
-       load animation on the outer one. */
-    .greview-badge:hover .greview-badge__star > span,
-    .greview-badge:focus-visible .greview-badge__star > span {
-      animation: greview-badge-pop 0.6s ease-out calc(var(--i) * 0.07s) 1 both;
+    /* Hover/focus: one more pass, on the path so it does not restart the load run. */
+    .greview-badge:hover .greview-badge__star path,
+    .greview-badge:focus-visible .greview-badge__star path {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: greview-badge-flash 0.7s ease-out calc(var(--i) * 0.08s) 1 both;
     }
   }
-  @keyframes greview-badge-chase {
-    0%, 60%, 100% { transform: none; text-shadow: none; }
-    25% { transform: translateY(-1px) scale(1.35); text-shadow: 0 0 6px rgba(230, 168, 23, 0.85); }
-  }
-  @keyframes greview-badge-pop {
-    0%, 100% { transform: none; text-shadow: none; }
-    40% { transform: translateY(-2px) scale(1.4); text-shadow: 0 0 6px rgba(230, 168, 23, 0.85); }
+  @keyframes greview-badge-flash {
+    0%, 45%, 100% { transform: scale(1); filter: none; }
+    18% { transform: scale(1.4); filter: brightness(1.6) drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #fbbc04); }
   }
 
   @media (max-width: 768px) {
     .greview-badge { font-size: 0.7rem; gap: 0.3rem; padding-inline: 0.55rem 0.6rem; }
-    .greview-badge__stars { font-size: 0.68rem; gap: 0; }
+    .greview-badge__stars { font-size: 0.82rem; gap: 0; }
   }
   @media (max-width: 360px) {
     .greview-badge { font-size: 0.66rem; letter-spacing: -0.01em; }
