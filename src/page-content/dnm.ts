@@ -13,9 +13,6 @@ import { DEFAULT_LOCALE } from '../lib/i18n';
 export const bodyHtml = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    UTV tours near Dinosaur National Monument are offered by Adventure Tours Vernal using guided Kawasaki KRX 1000 side-by-sides. Five trail systems explore the backcountry surrounding the monument with canyons, petroglyphs, natural arches, and desert terrain. Based in Vernal, Utah, 20 minutes from the monument. $349/machine for 3 hours. Call (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -87,9 +84,6 @@ export const bodyHtml = `
 const ES = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Adventure Tours Vernal ofrece tours en UTV cerca de Dinosaur National Monument con UTV Kawasaki KRX 1000 guiados. Cinco sistemas de senderos exploran la zona agreste que rodea el monumento, con cañones, petroglifos, arcos naturales y terreno desértico. Con base en Vernal, Utah, a 20 minutos del monumento. $349/máquina por 3 horas. Llame al (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -161,9 +155,6 @@ const ES = `
 const IT = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Adventure Tours Vernal offre tour in UTV vicino a Dinosaur National Monument con side-by-side Kawasaki KRX 1000 guidati. Cinque sistemi di sentieri esplorano il backcountry che circonda il monumento, con canyon, petroglifi, archi naturali e terreno desertico. Con sede a Vernal, Utah, a 20 minuti dal monumento. $349/macchina per 3 ore. Chiami il (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -235,9 +226,6 @@ const IT = `
 const PT = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    A Adventure Tours Vernal oferece tours em UTV perto do Dinosaur National Monument com side-by-side Kawasaki KRX 1000 guiados. Cinco sistemas de trilhos exploram o backcountry que rodeia o monumento, com canyons, petróglifos, arcos naturais e terreno desértico. Sediada em Vernal, Utah, a 20 minutos do monumento. $349/máquina por 3 horas. Liga (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -309,9 +297,6 @@ const PT = `
 const FR = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Adventure Tours Vernal propose des tours en UTV près de Dinosaur National Monument avec des side-by-side Kawasaki KRX 1000 guidés. Cinq systèmes de pistes explorent le backcountry qui entoure le monument, avec des canyons, des pétroglyphes, des arches naturelles et un terrain désertique. Basé à Vernal, Utah, à 20 minutes du monument. $349/machine pour 3 heures. Appelez le (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -383,9 +368,6 @@ const FR = `
 const DE = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Adventure Tours Vernal bietet geführte UTV-Touren in der Nähe des Dinosaur National Monument mit Kawasaki KRX 1000 Side-by-Sides. Fünf Streckensysteme erkunden das Backcountry rund um das Monument mit Canyons, Petroglyphen, natürlichen Bögen und Wüstengelände. Mit Sitz in Vernal, Utah, 20 Minuten vom Monument entfernt. $349/Fahrzeug für 3 Stunden. Ruf an unter (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -457,9 +439,6 @@ const DE = `
 const JA = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Dinosaur National Monument近郊のUTVツアーは、Adventure Tours Vernalがガイド付きのKawasaki KRX 1000サイドバイサイドでご提供しています。5つのトレイルシステムが、峡谷、岩絵、天然のアーチ、砂漠の地形を擁する国定公園周辺のバックカントリーを巡ります。拠点はユタ州バーナル、国定公園から20分です。3時間で1台$349。お電話は(435) 219-9447まで。
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -531,9 +510,6 @@ const JA = `
 const ZH = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Dinosaur National Monument 近郊的 UTV 行程由 Adventure Tours Vernal 提供，使用有向导带队的 Kawasaki KRX 1000 并排越野车。五套越野路线系统带你探索国家纪念地周边的荒野，途经峡谷、岩画、天然拱门和沙漠地形。总部位于犹他州 Vernal，距纪念地 20 分钟车程。每台车 $349，3 小时。致电 (435) 219-9447。
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -615,9 +591,6 @@ const ZH = `
 const AR = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    تقدّم شركة Adventure Tours Vernal جولات UTV قرب Dinosaur National Monument بمركبات Kawasaki KRX 1000 مُرشَدة بمقعدين. وتستكشف خمسة أنظمة من المسارات المناطق النائية المحيطة بالنصب، بما فيها الأخاديد والنقوش الصخرية والأقواس الطبيعية وتضاريس الصحراء. ومقرّ الشركة في Vernal بولاية يوتا، على بعد 20 دقيقة من النصب. السعر 349 دولارًا للمركبة لمدة 3 ساعات. اتصل على <bdi>(435) 219-9447</bdi>.
-  </p>
 
   <main class="article-page">
     <header class="article-header">

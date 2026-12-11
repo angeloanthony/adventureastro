@@ -10,9 +10,6 @@ export const bodyHtml = `
      PAGE SUMMARY BLOCK — feeds Google AI Overviews
      and Bing Copilot. Placed at top of content.
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal is a locally owned UTV tour company in Vernal, Utah, founded by Dave and Trudy Wilson. Dave Wilson is the owner and lead guide, offering guided Kawasaki KRX 1000 side-by-side tours through the Uintah Basin. Rated 5.0 stars from 82 Google reviews. Call (435) 219-9447.
-</p>
 
 <!-- Hero Section — H1 now keyword-relevant while keeping brand voice -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
@@ -262,9 +259,6 @@ const ES = `
      BLOQUE DE RESUMEN DE PÁGINA — para Google AI Overviews
      y Bing Copilot. Colocado al inicio del contenido.
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal es una empresa de tours en UTV de propiedad local en Vernal, Utah, fundada por Dave y Trudy Wilson. Dave Wilson es el propietario y guía principal, y ofrece tours guiados en UTV Kawasaki KRX 1000 por la Cuenca de Uintah. Calificado con 5.0 estrellas de 82 reseñas de Google. Llame al (435) 219-9447.
-</p>
 
 <!-- Sección Hero -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
@@ -514,9 +508,6 @@ const IT = `
      BLOCCO RIASSUNTIVO DELLA PAGINA — per Google AI Overviews
      e Bing Copilot. Posizionato all'inizio del contenuto.
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal è un'azienda di tour in UTV a conduzione locale a Vernal, Utah, fondata da Dave e Trudy Wilson. Dave Wilson è il proprietario e la guida principale, e offre tour guidati in UTV Kawasaki KRX 1000 side-by-side attraverso l'Uintah Basin. Valutata 5.0 stelle su 82 recensioni Google. Chiami il (435) 219-9447.
-</p>
 
 <!-- Sezione Hero -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
@@ -766,9 +757,6 @@ const PT = `
      BLOCO DE RESUMO DA PÁGINA — alimenta o Google AI Overviews
      e o Bing Copilot. Colocado no início do conteúdo.
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  A Adventure Tours Vernal é uma empresa de tours em UTV de propriedade local em Vernal, Utah, fundada por Dave e Trudy Wilson. Dave Wilson é o proprietário e guia principal, oferecendo tours guiados em UTV Kawasaki KRX 1000 side-by-side pela Uintah Basin. Avaliada com 5.0 estrelas em 82 avaliações do Google. Liga para (435) 219-9447.
-</p>
 
 <!-- Secção Hero -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
@@ -1018,9 +1006,6 @@ const FR = `
      BLOC RÉSUMÉ DE PAGE — pour Google AI Overviews
      et Bing Copilot. Placé en début de contenu.
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal est une entreprise de tours en UTV détenue localement à Vernal, Utah, fondée par Dave et Trudy Wilson. Dave Wilson est le propriétaire et guide principal, proposant des tours guidés en UTV Kawasaki KRX 1000 side-by-side à travers l'Uintah Basin. Noté 5.0 étoiles sur 82 avis Google. Appelez le (435) 219-9447.
-</p>
 
 <!-- Section Hero -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
@@ -1270,9 +1255,6 @@ const DE = `
      SEITENZUSAMMENFASSUNG — für Google AI Overviews
      und Bing Copilot. Am Anfang des Inhalts platziert.
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal ist ein lokal geführtes UTV-Tourunternehmen in Vernal, Utah, gegründet von Dave und Trudy Wilson. Dave Wilson ist der Inhaber und Chef-Guide und bietet geführte Kawasaki KRX 1000 Side-by-Side-Touren durch das Uintah Basin an. Bewertet mit 5.0 Sternen aus 82 Google-Rezensionen. Ruf an unter (435) 219-9447.
-</p>
 
 <!-- Hero-Bereich -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
@@ -1522,9 +1504,6 @@ const JA = `
      ページ要約ブロック — Google AI Overviews と
      Bing Copilot 向け。コンテンツ冒頭に配置。
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernalは、Dave WilsonとTrudy Wilsonが立ち上げた、ユタ州バーナルの地元経営のUTVツアー会社です。Dave Wilsonがオーナー兼チーフガイドを務め、Kawasaki KRX 1000のサイドバイサイドでUintah Basinをめぐるガイド付きツアーをご提供しています。Googleのレビュー82件で5.0の評価をいただいています。お電話は(435) 219-9447まで。
-</p>
 
 <!-- ヒーローセクション -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
@@ -1774,9 +1753,6 @@ const ZH = `
      PAGE SUMMARY BLOCK — feeds Google AI Overviews
      and Bing Copilot. Placed at top of content.
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal 是一家位于犹他州 Vernal 的本地经营 UTV 越野游公司，由 Dave 和 Trudy Wilson 创办。Dave Wilson 是公司老板兼首席向导，驾驶 Kawasaki KRX 1000 并排越野车，带你穿越 Uintah Basin 的导览游。Google 82 条评价，5.0 星好评。致电 (435) 219-9447。
-</p>
 
 <!-- Hero Section — H1 now keyword-relevant while keeping brand voice -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
@@ -2045,9 +2021,6 @@ const AR = `
      كتلة ملخّص الصفحة — تغذّي Google AI Overviews
      و Bing Copilot. توضع في أعلى المحتوى.
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  شركة Adventure Tours Vernal شركة محلية لجولات UTV في Vernal بولاية يوتا، أسّسها Dave and Trudy Wilson. ويعمل Dave Wilson مالكًا ومرشدًا رئيسيًا، ويقدّم جولات مُرشَدة بمركبات Kawasaki KRX 1000 بمقعدين عبر منطقة Uintah Basin. التقييم 5.0 نجوم من 82 مراجعة على Google. للاستفسار اتصل على <bdi>(435) 219-9447</bdi>.
-</p>
 
 <!-- قسم الواجهة — العنوان الرئيسي وثيق الصلة بالكلمات المفتاحية مع الحفاظ على نبرة العلامة -->
 <section class="about-hero" style="position:relative; overflow:hidden;">

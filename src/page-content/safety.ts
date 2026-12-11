@@ -5,9 +5,6 @@ import { DEFAULT_LOCALE } from '../lib/i18n';
 
 export const bodyHtml = `
 <!-- PAGE SUMMARY BLOCK -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal safety guidelines for guided UTV tours in Vernal, Utah. Drivers must be 18+. Passengers must be 2+. Seatbelts required. Zero tolerance for alcohol or drugs. Full safety briefing provided before every tour. Call (435) 219-9447.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -247,9 +244,6 @@ export const bodyHtml = `
 
 const ES = `
 <!-- BLOQUE DE RESUMEN DE PÁGINA -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Normas de seguridad de Adventure Tours Vernal para tours guiados en UTV en Vernal, Utah. Los conductores deben tener 18 años o más. Los pasajeros deben tener 2 años o más. Cinturón de seguridad obligatorio. Tolerancia cero al alcohol o las drogas. Se ofrece una sesión informativa de seguridad completa antes de cada tour. Llame al (435) 219-9447.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -489,9 +483,6 @@ const ES = `
 
 const IT = `
 <!-- BLOCCO RIEPILOGO PAGINA -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Norme di sicurezza di Adventure Tours Vernal per i tour guidati in UTV a Vernal, Utah. I conducenti devono avere almeno 18 anni. I passeggeri devono avere almeno 2 anni. Cinture di sicurezza obbligatorie. Tolleranza zero per alcol o droghe. Briefing di sicurezza completo fornito prima di ogni tour. Chiami il (435) 219-9447.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -731,9 +722,6 @@ const IT = `
 
 const PT = `
 <!-- BLOCO DE RESUMO DA PÁGINA -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Diretrizes de segurança da Adventure Tours Vernal para tours guiados em UTV em Vernal, Utah. Os condutores devem ter 18 anos ou mais. Os passageiros devem ter 2 anos ou mais. Cinto de segurança obrigatório. Tolerância zero para álcool ou drogas. Briefing de segurança completo fornecido antes de cada tour. Liga para (435) 219-9447.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -973,9 +961,6 @@ const PT = `
 
 const FR = `
 <!-- BLOC RÉSUMÉ DE PAGE -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Consignes de sécurité d'Adventure Tours Vernal pour les tours guidés en UTV à Vernal, Utah. Les conducteurs doivent avoir 18 ans ou plus. Les passagers doivent avoir 2 ans ou plus. Ceinture de sécurité obligatoire. Tolérance zéro envers l'alcool ou les drogues. Un briefing de sécurité complet est fourni avant chaque tour. Appelez le (435) 219-9447.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -1215,9 +1200,6 @@ const FR = `
 
 const DE = `
 <!-- SEITENZUSAMMENFASSUNG -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Sicherheitshinweise von Adventure Tours Vernal für geführte UTV-Touren in Vernal, Utah. Fahrer müssen mindestens 18 Jahre alt sein. Mitfahrer müssen mindestens 2 Jahre alt sein. Sicherheitsgurt Pflicht. Nulltoleranz bei Alkohol oder Drogen. Vollständige Sicherheitseinweisung vor jeder Tour. Ruf uns an unter (435) 219-9447.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -1457,9 +1439,6 @@ const DE = `
 
 const JA = `
 <!-- ページ要約ブロック -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  ユタ州バーナルのガイド付きUTVツアーに関するAdventure Tours Vernalの安全ガイドラインです。運転する方は18歳以上である必要があります。同乗する方は2歳以上である必要があります。シートベルトの着用は必須です。アルコールおよび薬物に対しては一切の例外を認めません。すべてのツアーの前に完全な安全説明を行います。お電話は (435) 219-9447 まで。
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -1699,9 +1678,6 @@ const JA = `
 
 const ZH = `
 <!-- 页面摘要区块 -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal 为犹他州 Vernal 的 UTV 导览游制定的安全须知。驾驶者必须年满 18 岁。同乘者必须年满 2 岁。必须系好安全带。对酒精或毒品零容忍。每次行程出发前都会进行完整的安全讲解。请致电 (435) 219-9447。
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -1947,9 +1923,6 @@ const ZH = `
 // direction change was, which is §3.3's remedy applied to a non-bracket shape.
 const AR = `
 <!-- كتلة ملخّص الصفحة -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  إرشادات السلامة من شركة Adventure Tours Vernal لجولات UTV المُرشَدة في Vernal بولاية يوتا. يجب أن يكون عمر السائق 18 عامًا فأكثر، وعمر الراكب سنتين فأكثر. حزام الأمان إلزامي. لا تسامح مطلقًا مع الكحول أو المخدرات. تُقدَّم إحاطة سلامة كاملة قبل كل جولة. للاستفسار اتصل على <bdi>(435) 219-9447</bdi>.
-</p>
 
 <section class="policy-section">
   <div class="container">

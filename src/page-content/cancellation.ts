@@ -13,9 +13,6 @@ export const bodyHtml = `
 <!-- ================================================
      PAGE SUMMARY BLOCK — feeds Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal cancellation policy for guided UTV tours in Vernal, Utah. Cancellations 72+ hours in advance receive a full refund. Less than 72 hours receives 50%. Less than 48 hours receives no refund. Call (435) 219-9447 with questions.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -188,9 +185,6 @@ const ES = `
 <!-- ================================================
      BLOQUE DE RESUMEN DE PÁGINA — para Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Política de cancelación de Adventure Tours Vernal para tours guiados en UTV en Vernal, Utah. Las cancelaciones con 72 horas o más de anticipación reciben reembolso completo. Menos de 72 horas recibe el 50%. Menos de 48 horas no recibe reembolso. Llame al (435) 219-9447 con cualquier pregunta.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -363,9 +357,6 @@ const IT = `
 <!-- ================================================
      BLOCCO RIASSUNTO PAGINA — per Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Politica di cancellazione di Adventure Tours Vernal per i tour guidati in UTV a Vernal, Utah. Le cancellazioni con 72 ore o più di anticipo ricevono un rimborso completo. Meno di 72 ore riceve il 50%. Meno di 48 ore non riceve alcun rimborso. Chiami il (435) 219-9447 per domande.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -538,9 +529,6 @@ const PT = `
 <!-- ================================================
      BLOCO DE RESUMO DA PÁGINA — para Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Política de cancelamento da Adventure Tours Vernal para tours guiados em UTV em Vernal, Utah. Cancelamentos com 72+ horas de antecedência recebem reembolso completo. Menos de 72 horas recebe 50%. Menos de 48 horas não recebe reembolso. Liga para (435) 219-9447 com dúvidas.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -713,9 +701,6 @@ const FR = `
 <!-- ================================================
      BLOC RÉSUMÉ DE PAGE — pour Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Politique d'annulation d'Adventure Tours Vernal pour les tours guidés en UTV à Vernal, Utah. Les annulations avec 72 heures ou plus d'avance reçoivent un remboursement complet. Moins de 72 heures reçoit 50%. Moins de 48 heures ne reçoit aucun remboursement. Appelez le (435) 219-9447 pour toute question.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -888,9 +873,6 @@ const DE = `
 <!-- ================================================
      SEITENZUSAMMENFASSUNG — für Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Stornierungsbedingungen von Adventure Tours Vernal für geführte UTV-Touren in Vernal, Utah. Stornierungen 72+ Stunden im Voraus erhalten eine volle Rückerstattung. Weniger als 72 Stunden erhält 50%. Weniger als 48 Stunden erhält keine Rückerstattung. Ruf bei Fragen (435) 219-9447 an.
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -1063,9 +1045,6 @@ const JA = `
 <!-- ================================================
      ページ要約ブロック — Google AI Overviews 用
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  ユタ州バーナルのガイド付きUTVツアーに関するAdventure Tours Vernalのキャンセルポリシーです。72時間以上前のキャンセルは全額返金となります。72時間未満は50%の返金です。48時間未満は返金なしとなります。ご質問は (435) 219-9447 までお電話ください。
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -1238,9 +1217,6 @@ const ZH = `
 <!-- ================================================
      PAGE SUMMARY BLOCK — feeds Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal 在犹他州 Vernal 提供的导览游 UTV 行程取消政策。提前 72 小时以上取消可获全额退款。不足 72 小时退款 50%。不足 48 小时不予退款。如有疑问请致电 (435) 219-9447。
-</p>
 
 <section class="policy-section">
   <div class="container">
@@ -1441,9 +1417,6 @@ const AR = `
 <!-- ================================================
      PAGE SUMMARY BLOCK — feeds Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  سياسة الإلغاء لدى Adventure Tours Vernal لجولات UTV بصحبة مرشد في Vernal بولاية يوتا. الإلغاء قبل 72 ساعة أو أكثر يمنحك استرداداً كاملاً. الإلغاء قبل أقل من 72 ساعة يمنحك 50٪. الإلغاء قبل أقل من 48 ساعة لا يمنحك أي استرداد. لأي استفسار اتصل على ${phoneDisplay('(435) 219-9447')}.
-</p>
 
 <section class="policy-section">
   <div class="container">

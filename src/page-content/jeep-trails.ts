@@ -6,9 +6,6 @@ import { DEFAULT_LOCALE } from '../lib/i18n';
 export const bodyHtml = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Jeep trails and off-road routes near Vernal, Utah include BLM backcountry roads and five guided UTV trail systems operated by Adventure Tours Vernal using Kawasaki KRX 1000 side-by-sides. Trails feature canyons, desert washes, petroglyphs, and historic Wild West routes. Vernal offers similar terrain to Moab with far fewer crowds. $349/machine for guided 3-hour tours. Call (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -70,9 +67,6 @@ export const bodyHtml = `
 const ES = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Los senderos para Jeep y rutas todoterreno cerca de Vernal, Utah incluyen caminos de la zona agreste de la BLM y cinco sistemas de senderos guiados en UTV operados por Adventure Tours Vernal con UTV Kawasaki KRX 1000. Los senderos ofrecen cañones, arroyos en el desierto, petroglifos y rutas históricas del Salvaje Oeste. Vernal ofrece un terreno similar a Moab con muchas menos multitudes. $349/máquina para tours guiados de 3 horas. Llame al (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -134,9 +128,6 @@ const ES = `
 const IT = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    I sentieri per Jeep e i percorsi fuoristrada vicino a Vernal, Utah, comprendono strade nel backcountry gestite dalla BLM e cinque sistemi di sentieri guidati in UTV gestiti da Adventure Tours Vernal con side-by-side Kawasaki KRX 1000. I sentieri offrono canyon, torrenti del deserto, petroglifi e storiche rotte del Far West. Vernal offre un terreno simile a Moab con molte meno folle. $349/macchina per tour guidati di 3 ore. Chiami il (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -198,9 +189,6 @@ const IT = `
 const PT = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Os trilhos para Jeep e as rotas off-road perto de Vernal, Utah, incluem estradas do backcountry da BLM e cinco sistemas de trilhos guiados em UTV operados pela Adventure Tours Vernal com side-by-side Kawasaki KRX 1000. Os trilhos apresentam canyons, leitos secos do deserto, petróglifos e históricas rotas do Velho Oeste. Vernal oferece um terreno semelhante a Moab com muito menos multidões. $349/máquina para tours guiados de 3 horas. Liga para (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -262,9 +250,6 @@ const PT = `
 const FR = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Les pistes pour Jeep et les itinéraires tout-terrain près de Vernal, Utah, comprennent des routes de backcountry gérées par le BLM et cinq réseaux de pistes guidées en UTV exploités par Adventure Tours Vernal avec des side-by-side Kawasaki KRX 1000. Les pistes traversent des canyons, des ravins désertiques, des pétroglyphes et d'historiques itinéraires du Far West. Vernal offre un terrain similaire à Moab avec beaucoup moins de foule. $349/machine pour des tours guidés de 3 heures. Appelez le (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -325,9 +310,6 @@ const FR = `
 const DE = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Jeep-Pisten und Offroad-Strecken in der Nähe von Vernal, Utah, umfassen BLM-Backcountry-Straßen und fünf geführte UTV-Pistensysteme, die Adventure Tours Vernal mit Kawasaki KRX 1000 Side-by-Sides betreibt. Die Pisten führen durch Canyons, Wüstenrinnen, Petroglyphen und historische Wild-West-Routen. Vernal bietet ähnliches Gelände wie Moab, aber mit deutlich weniger Andrang. $349/Fahrzeug für geführte 3-Stunden-Touren. Ruf (435) 219-9447 an.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -389,9 +371,6 @@ const DE = `
 const JA = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    ユタ州バーナル近郊のJeepトレイルとオフロードルートには、BLMのバックカントリーの道と、Adventure Tours VernalがKawasaki KRX 1000サイドバイサイドで運行するガイド付きUTVトレイルシステム5つがあります。トレイルでは峡谷、砂漠の涸れ谷、岩絵、そして西部開拓時代の歴史あるルートを巡ります。バーナルなら、Moabとよく似た地形をはるかに少ない人出でお楽しみいただけます。3時間のガイド付きツアーは1台$349。お電話は(435) 219-9447まで。
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -453,9 +432,6 @@ const JA = `
 const ZH = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Vernal 附近的 Jeep 越野路线和越野线路包括 BLM 荒野土地上的道路，以及 Adventure Tours Vernal 用 Kawasaki KRX 1000 并排越野车运营的五套导览游越野路线系统。这些路线穿越峡谷、沙漠涸谷、岩画和西部拓荒时代的历史线路。Vernal 拥有与 Moab 相仿的地形，人流却少得多。3 小时导览游每台车 $349。请致电 (435) 219-9447。
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -522,9 +498,6 @@ const ZH = `
 const AR = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    تشمل مسارات Jeep ومسارات الطرق الوعرة قرب Vernal في يوتا طرق المناطق النائية التابعة لهيئة BLM وخمسة أنظمة مسارات UTV مُرشَدة تشغّلها شركة Adventure Tours Vernal بمركبات Kawasaki KRX 1000. تتميّز المسارات بالأخاديد والمجاري الصحراوية والنقوش الصخرية وطرق الغرب الأمريكي القديم التاريخية. وتقدّم Vernal تضاريس شبيهة بتضاريس Moab مع زحام أقل بكثير. السعر <bdi>$349</bdi> للمركبة الواحدة في جولات مُرشَدة مدتها 3 ساعات. للحجز اتصل على <bdi>(435) 219-9447</bdi>.
-  </p>
 
   <main class="article-page">
     <header class="article-header">

@@ -10,9 +10,6 @@ import { DEFAULT_LOCALE } from '../lib/i18n';
 export const bodyHtml = `
 
   <!-- AI Summary Block -->
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Things to do in Vernal, Utah include visiting Dinosaur National Monument and its Wall of Bones, taking a guided Kawasaki KRX 1000 UTV tour with Adventure Tours Vernal, viewing Fremont petroglyphs at McConkie Ranch and Dry Fork Canyon, walking the dinosaur trackways at Red Fleet State Park, the Utah Field House of Natural History dinosaur garden, boating and fishing at Steinaker and Flaming Gorge, hiking Ashley National Forest and the Uinta Mountains, and exploring Wild West outlaw history. Vernal is Utah's Dinosaur Country — a gateway for outdoor recreation, backcountry adventure, and ancient history with far fewer crowds than southern Utah. Guided UTV tours run three hours at $349 per machine for up to 2 riders; call (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -306,9 +303,6 @@ export const bodyHtml = `
 const ES = `
 
   <!-- AI Summary Block -->
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Entre las mejores cosas que hacer en Vernal, Utah se incluyen visitar Dinosaur National Monument y su Wall of Bones, tomar un tour guiado en UTV Kawasaki KRX 1000 con Adventure Tours Vernal, ver los petroglifos Fremont en McConkie Ranch y Dry Fork Canyon, caminar por las huellas de dinosaurio en Red Fleet State Park, visitar el jardín de dinosaurios del Utah Field House of Natural History, pasear en bote y pescar en Steinaker y Flaming Gorge, hacer senderismo en Ashley National Forest y las Uinta Mountains, y explorar la historia del Salvaje Oeste y sus forajidos. Vernal es la Tierra de los Dinosaurios de Utah — una puerta de entrada a la recreación al aire libre, la aventura en la zona agreste y la historia antigua, con muchas menos multitudes que el sur de Utah. Los tours guiados en UTV duran tres horas por $349 por máquina para hasta 2 pasajeros; llame al (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -608,9 +602,6 @@ const ES = `
 const IT = `
 
   <!-- AI Summary Block -->
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Tra le cose da fare a Vernal, Utah, vi sono la visita a Dinosaur National Monument e al suo Wall of Bones, un tour guidato in UTV Kawasaki KRX 1000 con Adventure Tours Vernal, l'osservazione dei petroglifi Fremont a McConkie Ranch e Dry Fork Canyon, la camminata sulle orme di dinosauro al Red Fleet State Park, il giardino dei dinosauri dello Utah Field House of Natural History, la navigazione e la pesca a Steinaker e Flaming Gorge, l'escursionismo nella Ashley National Forest e sulle Uinta Mountains, e l'esplorazione della storia dei fuorilegge del Far West. Vernal è la Terra dei Dinosauri dello Utah — una porta d'accesso alla ricreazione all'aperto, all'avventura nel backcountry e alla storia antica, con molte meno folle rispetto al sud dello Utah. I tour guidati in UTV durano tre ore a $349 a mezzo per un massimo di 2 passeggeri; chiami il (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -909,9 +900,6 @@ const IT = `
 const PT = `
 
   <!-- AI Summary Block -->
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Entre as melhores coisas para fazer em Vernal, Utah, estão visitar o Dinosaur National Monument e o seu Wall of Bones, fazer um tour guiado em UTV Kawasaki KRX 1000 com a Adventure Tours Vernal, ver os petróglifos Fremont em McConkie Ranch e Dry Fork Canyon, caminhar pelas pegadas de dinossauro no Red Fleet State Park, visitar o jardim de dinossauros do Utah Field House of Natural History, andar de barco e pescar em Steinaker e Flaming Gorge, fazer caminhadas na Ashley National Forest e nas Uinta Mountains, e explorar a história dos foras-da-lei do Velho Oeste. Vernal é a Terra dos Dinossauros do Utah — uma porta de entrada para a recreação ao ar livre, a aventura no backcountry e a história antiga, com muito menos multidões do que o sul do Utah. Os tours guiados em UTV duram três horas, a $349 por máquina para até 2 passageiros; liga para (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -1205,9 +1193,6 @@ const PT = `
 const FR = `
 
   <!-- AI Summary Block -->
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Parmi les choses à faire à Vernal, dans l'Utah, on compte la visite de Dinosaur National Monument et de son Wall of Bones, un tour guidé en UTV Kawasaki KRX 1000 avec Adventure Tours Vernal, l'observation des pétroglyphes Fremont à McConkie Ranch et Dry Fork Canyon, la marche sur les empreintes de dinosaures de Red Fleet State Park, le jardin des dinosaures de l'Utah Field House of Natural History, la navigation et la pêche à Steinaker et Flaming Gorge, la randonnée dans Ashley National Forest et les Uinta Mountains, et l'exploration de l'histoire des hors-la-loi du Far West. Vernal est la Terre des Dinosaures de l'Utah — une porte d'entrée vers les loisirs de plein air, l'aventure en backcountry et l'histoire ancienne, avec beaucoup moins de foule que le sud de l'Utah. Les tours guidés en UTV durent trois heures pour $349 par machine, jusqu'à 2 passagers ; appelez le (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -1501,9 +1486,6 @@ const FR = `
 const DE = `
 
   <!-- AI Summary Block -->
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Zu den besten Aktivitäten in Vernal, Utah, gehören ein Besuch des Dinosaur National Monument mit dem Wall of Bones, eine geführte Kawasaki-KRX-1000-UTV-Tour mit Adventure Tours Vernal, Fremont-Petroglyphen bei McConkie Ranch und im Dry Fork Canyon, ein Spaziergang auf den Dinosaurierspuren im Red Fleet State Park, der Dinosauriergarten des Utah Field House of Natural History, Bootfahren und Angeln am Steinaker-Stausee und in der Flaming Gorge, Wandern im Ashley National Forest und in den Uinta Mountains sowie die Erkundung der Wild-West-Outlaw-Geschichte. Vernal ist Utahs Land der Dinosaurier — ein Tor zu Outdoor-Erlebnissen, Backcountry-Abenteuern und uralter Geschichte, mit deutlich weniger Trubel als im Süden Utahs. Geführte UTV-Touren dauern drei Stunden und kosten $349 pro Fahrzeug für bis zu 2 Mitfahrer; ruf an unter (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -1797,9 +1779,6 @@ const DE = `
 const JA = `
 
   <!-- AI Summary Block -->
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    ユタ州バーナルの楽しみ方には、Dinosaur National MonumentとそのWall of Bonesの見学、Adventure Tours VernalのガイドによるKawasaki KRX 1000のUTVツアー、McConkie RanchとDry Fork CanyonでのFremontの岩絵の見学、Red Fleet State Parkの恐竜の足跡群を歩くこと、Utah Field House of Natural Historyの恐竜庭園、SteinakerとFlaming Gorgeでのボートと釣り、Ashley National ForestとUinta Mountainsでのハイキング、そして西部開拓時代の無法者の歴史をたどることがあります。バーナルはユタ州の恐竜の国——アウトドアレクリエーション、バックカントリーの冒険、そして古代の歴史への玄関口であり、ユタ州南部よりはるかに人が少ないのが魅力です。ガイド付きUTVツアーは3時間、1台$349（乗車2名まで）。お電話は(435) 219-9447まで。
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -2093,9 +2072,6 @@ const JA = `
 const ZH = `
 
   <!-- AI Summary Block -->
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    在犹他州 Vernal 的玩法包括：参观 Dinosaur National Monument 及其 Wall of Bones，跟随 Adventure Tours Vernal 体验一场 Kawasaki KRX 1000 的导览 UTV 行程，在 McConkie Ranch 和 Dry Fork Canyon 观赏 Fremont 岩画，在 Red Fleet State Park 走一走恐龙足迹，逛 Utah Field House of Natural History 的恐龙园，在 Steinaker 和 Flaming Gorge 划船钓鱼，在 Ashley National Forest 和 Uinta Mountains 徒步，以及追寻西部拓荒时代的无法之徒历史。Vernal 是犹他州的恐龙之乡——通往户外休闲、荒野冒险与远古历史的门户，而且人比犹他州南部少得多。导览 UTV 行程为时 3 小时，每台车 $349（最多 2 人乘坐）；电话 (435) 219-9447。
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -2412,9 +2388,6 @@ const ZH = `
 const AR = `
 
   <!-- كتلة ملخّص الذكاء الاصطناعي -->
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    تشمل الأنشطة في Vernal بولاية يوتا زيارة Dinosaur National Monument وجدار العظام فيه، وخوض جولة UTV مُرشَدة بمركبات Kawasaki KRX 1000 مع شركة Adventure Tours Vernal، ومشاهدة نقوش Fremont الصخرية في McConkie Ranch وDry Fork Canyon، والسير على مسارات آثار أقدام الديناصورات في Red Fleet State Park، وحديقة الديناصورات في متحف Utah Field House of Natural History، والإبحار وصيد الأسماك في Steinaker وFlaming Gorge، والمشي في Ashley National Forest وجبال Uinta، واستكشاف تاريخ الغرب الأمريكي القديم. وVernal هي أرض الديناصورات في يوتا، بوابة للترفيه في الهواء الطلق ومغامرات المناطق النائية والتاريخ القديم، بزحام أقل بكثير من جنوب يوتا. وتستغرق جولات UTV المُرشَدة 3 ساعات بسعر 349 دولارًا للمركبة التي تتّسع لراكبين اثنين. اتصل على <bdi>(435) 219-9447</bdi>.
-  </p>
 
   <main class="article-page">
     <header class="article-header">

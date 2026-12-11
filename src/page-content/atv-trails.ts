@@ -6,9 +6,6 @@ import { DEFAULT_LOCALE } from '../lib/i18n';
 export const bodyHtml = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    ATV and UTV trails near Vernal, Utah include Doc's Beach, Moonshine Arch, Ashley Gorge, Outlaw Trail, and Asphalt Ridge. Adventure Tours Vernal offers guided Kawasaki KRX 1000 side-by-side tours across all five trail systems. $349/machine for 3 hours, up to 2 riders. Helmets, safety gear, and expert guides included. Call (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -77,9 +74,6 @@ export const bodyHtml = `
 const ES = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Los senderos para ATV y UTV cerca de Vernal, Utah incluyen Doc's Beach, Moonshine Arch, Ashley Gorge, Outlaw Trail y Asphalt Ridge. Adventure Tours Vernal ofrece tours guiados en UTV Kawasaki KRX 1000 por los cinco sistemas de senderos. $349/máquina por 3 horas, hasta 2 pasajeros. Cascos, equipo de seguridad y guías expertos incluidos. Llame al (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -148,9 +142,6 @@ const ES = `
 const IT = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    I sentieri per ATV e UTV vicino a Vernal, Utah, includono Doc's Beach, Moonshine Arch, Ashley Gorge, Outlaw Trail e Asphalt Ridge. Adventure Tours Vernal offre tour guidati in side-by-side Kawasaki KRX 1000 su tutti e cinque i sistemi di sentieri. $349/macchina per 3 ore, fino a 2 passeggeri. Caschi, dotazioni di sicurezza e guide esperte inclusi. Chiami il (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -219,9 +210,6 @@ const IT = `
 const PT = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Os trilhos de ATV e UTV perto de Vernal, Utah, incluem Doc's Beach, Moonshine Arch, Ashley Gorge, Outlaw Trail e Asphalt Ridge. A Adventure Tours Vernal oferece tours guiados em side-by-side Kawasaki KRX 1000 pelos cinco sistemas de trilhos. $349/máquina por 3 horas, até 2 passageiros. Capacetes, equipamento de segurança e guias experientes incluídos. Liga para (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -290,9 +278,6 @@ const PT = `
 const FR = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Les pistes pour ATV et UTV près de Vernal, dans l'Utah, incluent Doc's Beach, Moonshine Arch, Ashley Gorge, Outlaw Trail et Asphalt Ridge. Adventure Tours Vernal propose des tours guidés en side-by-side Kawasaki KRX 1000 sur les cinq systèmes de pistes. $349/machine pour 3 heures, jusqu'à 2 passagers. Casques, équipement de sécurité et guides experts inclus. Appelez le (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -361,9 +346,6 @@ const FR = `
 const DE = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Zu den ATV- und UTV-Pisten in der Nähe von Vernal, Utah, gehören Doc's Beach, Moonshine Arch, Ashley Gorge, Outlaw Trail und Asphalt Ridge. Adventure Tours Vernal bietet geführte Kawasaki KRX 1000 Side-by-Side-Touren auf allen fünf Pistensystemen. $349/Fahrzeug für 3 Stunden, bis zu 2 Mitfahrer. Helme, Sicherheitsausrüstung und erfahrene Guides inklusive. Ruf an unter (435) 219-9447.
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -432,9 +414,6 @@ const DE = `
 const JA = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    ユタ州バーナル近郊のATV・UTVトレイルには、Doc's Beach、Moonshine Arch、Ashley Gorge、Outlaw Trail、Asphalt Ridgeがあります。Adventure Tours Vernalは、この5つのトレイルシステムすべてを巡るKawasaki KRX 1000サイドバイサイドのガイド付きツアーをご提供しています。3時間で1台$349、最大2名乗車。ヘルメット、安全装備、熟練ガイド付き。お電話は(435) 219-9447まで。
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -503,9 +482,6 @@ const JA = `
 const ZH = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    Vernal 附近的 ATV 和 UTV 越野路线包括 Doc's Beach、Moonshine Arch、Ashley Gorge、Outlaw Trail 和 Asphalt Ridge。Adventure Tours Vernal 提供 Kawasaki KRX 1000 并排越野车导览游，带你走遍全部五套越野路线系统。每台车 3 小时 $349，最多可乘 2 人。含头盔、安全装备和资深向导。致电 (435) 219-9447。
-  </p>
 
   <main class="article-page">
     <header class="article-header">
@@ -586,9 +562,6 @@ const ZH = `
 const AR = `
 
 
-  <p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-    تشمل مسارات ATV وUTV قرب Vernal في يوتا كلًّا من مسار Doc's Beach ومسار Moonshine Arch ومسار Ashley Gorge ومسار Outlaw Trail ومسار Asphalt Ridge. تقدّم شركة Adventure Tours Vernal جولات مُرشَدة بمركبات Kawasaki KRX 1000 عبر أنظمة المسارات الخمسة كلها. السعر <bdi>$349</bdi> للمركبة الواحدة لمدة 3 ساعات، وتتّسع لراكبين اثنين. تشمل الجولة الخوذ ومعدات السلامة ومرشدين خبراء. للحجز اتصل على <bdi>(435) 219-9447</bdi>.
-  </p>
 
   <main class="article-page">
     <header class="article-header">

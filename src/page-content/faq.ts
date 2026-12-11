@@ -9,9 +9,6 @@ export const bodyHtml = `
 <!-- ================================================
      PAGE SUMMARY BLOCK — feeds Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal answers frequently asked questions about guided UTV tours in Vernal, Utah. Topics include pricing, age requirements, what to bring, weather policy, group tours, and tour options. Open daily 7am–7pm. Call (435) 219-9447.
-</p>
 
 <section id="faq" class="faq-section">
   <div class="faq-watermark">INTEL</div>
@@ -342,9 +339,6 @@ const ES = `
 <!-- ================================================
      BLOQUE DE RESUMEN DE PÁGINA — para Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal responde las preguntas frecuentes sobre los tours guiados en UTV en Vernal, Utah. Los temas incluyen precios, requisitos de edad, qué llevar, política de clima, tours grupales y opciones de tour. Abierto todos los días de 7am a 7pm. Llame al (435) 219-9447.
-</p>
 
 <section id="faq" class="faq-section">
   <div class="faq-watermark">INTEL</div>
@@ -665,9 +659,6 @@ const IT = `
 <!-- ================================================
      BLOCCO RIASSUNTO PAGINA — per Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal risponde alle domande più frequenti sui tour guidati in UTV a Vernal, Utah. Gli argomenti includono prezzi, requisiti di età, cosa portare, politica meteo, tour di gruppo e opzioni di tour. Aperto tutti i giorni dalle 7:00 alle 19:00. Chiami il (435) 219-9447.
-</p>
 
 <section id="faq" class="faq-section">
   <div class="faq-watermark">INTEL</div>
@@ -988,9 +979,6 @@ const PT = `
 <!-- ================================================
      BLOCO RESUMO DA PÁGINA — para Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  A Adventure Tours Vernal responde às perguntas mais frequentes sobre tours guiados em UTV em Vernal, Utah. Os temas incluem preços, requisitos de idade, o que trazer, política de clima, tours em grupo e opções de tour. Aberto todos os dias das 7h às 19h. Liga para (435) 219-9447.
-</p>
 
 <section id="faq" class="faq-section">
   <div class="faq-watermark">INTEL</div>
@@ -1311,9 +1299,6 @@ const FR = `
 <!-- ================================================
      BLOC RÉSUMÉ DE PAGE — pour Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal répond aux questions fréquemment posées sur les tours guidés en UTV à Vernal, Utah. Les sujets incluent les tarifs, les exigences d'âge, quoi apporter, la politique météo, les tours de groupe et les options de tour. Ouvert tous les jours de 7h à 19h. Appelez le (435) 219-9447.
-</p>
 
 <section id="faq" class="faq-section">
   <div class="faq-watermark">INTEL</div>
@@ -1634,9 +1619,6 @@ const DE = `
 <!-- ================================================
      SEITENZUSAMMENFASSUNG — für Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal beantwortet häufig gestellte Fragen zu geführten UTV-Touren in Vernal, Utah. Themen sind Preise, Altersanforderungen, was du mitbringen solltest, die Wetterrichtlinie, Gruppentouren und Tour-Optionen. Täglich von 7 bis 19 Uhr geöffnet. Ruf an unter (435) 219-9447.
-</p>
 
 <section id="faq" class="faq-section">
   <div class="faq-watermark">INTEL</div>
@@ -1957,9 +1939,6 @@ const JA = `
 <!-- ================================================
      ページ要約ブロック — Google AI Overviews 向け
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernalが、ユタ州バーナルのガイド付きUTVツアーについてよくあるご質問にお答えします。料金、年齢制限、持ち物、天候時の対応、グループツアー、ツアーの選択肢などを扱っています。年中無休、午前7時〜午後7時営業。お電話は(435) 219-9447まで。
-</p>
 
 <section id="faq" class="faq-section">
   <div class="faq-watermark">INTEL</div>
@@ -2280,9 +2259,6 @@ const ZH = `
 <!-- ================================================
      PAGE SUMMARY BLOCK — feeds Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  Adventure Tours Vernal 为你解答关于 Vernal（犹他州）导览式 UTV 行程的常见问题。内容涵盖价格、年龄要求、需携带物品、天气政策、团队行程以及行程选择。每天 7am–7pm 营业。请致电 (435) 219-9447。
-</p>
 
 <section id="faq" class="faq-section">
   <div class="faq-watermark">INTEL</div>
@@ -2618,9 +2594,6 @@ const AR = `
 <!-- ================================================
      كتلة ملخّص الصفحة — تغذّي Google AI Overviews
      ================================================ -->
-<p class="page-summary" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
-  تجيب شركة Adventure Tours Vernal عن الأسئلة الشائعة حول جولات UTV المُرشَدة في Vernal بولاية يوتا. وتشمل الموضوعات الأسعار وشروط العمر وما يلزم إحضاره وسياسة الطقس وجولات المجموعات وخيارات الجولات. نعمل يوميًا من 7 صباحًا حتى 7 مساءً. اتصل على <bdi>(435) 219-9447</bdi>.
-</p>
 
 <section id="faq" class="faq-section">
   <div class="faq-watermark">INTEL</div>
