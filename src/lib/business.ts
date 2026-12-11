@@ -1,7 +1,7 @@
 // business.ts — the one way to point structured data at the business.
 //
 // SEO Item 4 (2026-12-10), per the 2027 SEO Master Guide v3.0, Part 17: the full
-// LocalBusiness entity is published ONCE, on the homepage, under the stable id
+// business entity (TravelAgency, a LocalBusiness subtype) is published ONCE, on the homepage, under the stable id
 // below. Every other page describes its own content (Article, Service, FAQPage…)
 // and refers to the business with this small reference instead of repeating the
 // whole entity. Never change BUSINESS_ID: it is identity, not location.

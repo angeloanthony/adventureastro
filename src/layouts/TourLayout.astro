@@ -3,10 +3,9 @@
 // site (Build Guide §9.2). Wires Product/Offer schema in addition to the
 // standard LocalBusiness entity; price is a required prop rather than
 // sourced from SITE.pricing, since a tour page may sell a non-base-tour
-// product at a different price (see SchemaTour.astro).
+// product at a different price (SchemaTour.astro was removed in SEO Item 4; use Service + Offer as on /utv/).
 import BaseLayout from './BaseLayout.astro';
 import Seo from '../components/seo/Seo.astro';
-import SchemaTour from '../components/seo/SchemaTour.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
@@ -32,7 +31,6 @@ const {
 <BaseLayout>
   <Fragment slot="head">
     <Seo title={title} description={description} path={path} image={heroImage} />
-    <SchemaTour name={productName} description={productDescription} price={price} path={path} reviewCount={reviewCount} />
   </Fragment>
   <Fragment slot="body">
     <Header />
