@@ -60,19 +60,52 @@ export const bodyHtml = `
         <span>&#8250;</span>
         <span class="current">Trails</span>
       </nav>
-      <div class="status-badge" style="animation:none;">Trail Guide</div>
-      <h1 class="trail-hero-title">Our Trails</h1>
+      <div class="status-badge" style="animation:none;">Guided Tours</div>
+      <h1 class="trail-hero-title">Guided UTV Tours in Vernal, Utah</h1>
       <div style="margin-top:14px;"><span style="display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid rgba(255,255,255,0.5);border-radius:999px;background:rgba(0,0,0,0.35);font-size:0.95rem;color:#fff;"><span aria-hidden="true" style="color:#f5c451;letter-spacing:1px;">★★★★★</span> <span><strong>${SITE.rating.value}</strong> &middot; ${SITE.rating.count} Google reviews</span></span></div>
       <div class="trail-hero-meta">
         <div class="trail-hero-meta-item"><span>&#128205;</span><span>Vernal, Utah</span></div>
-        <div class="trail-hero-meta-item"><span>&#128106;</span><span>All Ages Welcome</span></div>
-        <div class="trail-hero-meta-item"><span>&#129413;</span><span>Wildlife &amp; Petroglyphs</span></div>
+        <div class="trail-hero-meta-item"><span>&#9201;</span><span>3-hour guided tour</span></div>
+        <div class="trail-hero-meta-item"><span>&#128181;</span><span>$${SITE.pricing.baseTour} per machine &middot; seats 2</span></div>
+      </div>
+      <div class="utv-hero-ctas">
+        <a href="${SITE.booking.path}" class="cta-button primary">Check Availability &amp; Book</a>
+        <a href="${SITE.phoneHrefDash}" class="cta-button secondary">&#128222; Call ${SITE.phoneDisplay}</a>
       </div>
     </div>
   </div>
 
   <!-- MAIN -->
   <div class="trail-main">
+
+    <!-- ANSWER-FIRST INTRO + PRICING (SEO Phase 2 / Item 2, 2026-12-10).
+         Every fact below comes from SITE (src/config/site.ts) or from the
+         live FAQ, safety and cancellation pages. Nothing new is asserted. -->
+    <section class="utv-answer" aria-labelledby="utv-answer-heading">
+      <h2 id="utv-answer-heading">One Guided Tour, Five Trail Systems, Priced per Machine</h2>
+      <div class="section-divider"></div>
+      <p><strong>Adventure Tours Vernal runs a guided 3-hour UTV tour from Vernal, Utah, and you choose which of five trail systems it explores:</strong> Doc's Beach, Moonshine Arch, Ashley Gorge, the Outlaw Trail or Asphalt Ridge. You drive a ${SITE.fleet.vehicle} side-by-side, guided by locals Dave and Trudy Wilson. The tour costs <strong>$${SITE.pricing.baseTour} per machine</strong>, and each machine seats ${SITE.fleet.seatsPerMachine} riders.</p>
+      <p>You don't need any off-road experience: every tour starts with a safety orientation and hands-on training on the vehicle. Drivers must be 18 or older with a valid driver's license, and passengers can be as young as 2. We're open daily, 7am to 7pm Mountain Time. Book online to see live availability, or call <a href="${SITE.phoneHrefDash}">${SITE.phoneDisplay}</a> and we'll help you pick a trail.</p>
+
+      <div class="utv-pricing" id="pricing">
+        <h3>Tour Pricing</h3>
+        <table class="utv-price-table">
+          <thead>
+            <tr><th scope="col">Option</th><th scope="col">Price</th><th scope="col">What it covers</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Guided 3-hour tour</th><td><strong>$${SITE.pricing.baseTour}</strong> per machine</td><td>One ${SITE.fleet.vehicle} with up to ${SITE.fleet.seatsPerMachine} riders, your guide, and everything listed under "What's included"</td></tr>
+            <tr><th scope="row">Ride-along passenger</th><td><strong>$${SITE.pricing.rideAlong}</strong> per rider</td><td>Adds a third rider, who rides as a passenger with your guide</td></tr>
+            <tr><th scope="row">Extra time</th><td><strong>$${SITE.pricing.overagePerHour}</strong> per hour, per machine</td><td>Extends your tour beyond 3 hours</td></tr>
+          </tbody>
+        </table>
+        <p class="utv-note">A ${SITE.minGroup}-person minimum applies, and groups of up to ${SITE.maxGroup} guests (${SITE.fleet.count} machines) are welcome. For example, two couples on two machines pay $${SITE.pricing.baseTour * 2} for the standard 3-hour tour. A vehicle damage waiver is required on every tour; the <a href="/cancellation-policy/">cancellation policy</a> explains its terms. Bringing your own machine or planning a custom ride? <a href="${SITE.phoneHrefDash}">Call us</a> first so we can plan the right route.</p>
+        <div class="utv-inline-ctas">
+          <a href="${SITE.booking.path}" class="tour-book-btn utv-btn">See Available Times</a>
+          <a href="${SITE.phoneHrefDash}" class="call-sidebar-btn utv-btn">&#128222; ${SITE.phoneDisplay}</a>
+        </div>
+      </div>
+    </section>
 
       <!-- DOC'S BEACH CAROUSEL -->
     <div class="docs-beach-section">
@@ -290,7 +323,7 @@ export const bodyHtml = `
       <div class="trail-intro-text">
         <h2>Five Legendary Trails in Utah's Dinosaur Country</h2>
         <div class="section-divider"></div>
-        <p>Adventure Tours Vernal offers five guided UTV trail tours through some of the most spectacular backcountry in the Uintah Basin. Whether you're chasing sweeping canyon views, ancient petroglyphs, or wildlife encounters, there's a trail for every adventurer.</p>
+        <p>Your guided tour can explore any one of five trail systems, all reaching into some of the most spectacular backcountry in the Uintah Basin. Whether you're chasing sweeping canyon views, ancient petroglyphs, or wildlife encounters, there's a trail for every adventurer. You pick it when you book.</p>
         <p>All tours are guided by Dave and Trudy Wilson aboard Kawasaki KRX 1000 side-by-sides — built for comfort, power, and safety. From the riverside sands of Doc's Beach to the ridge-top panoramas of Asphalt Ridge, every ride is an experience you won't forget.</p>
         <p>Keep your eyes open for golden eagles, bald eagles, owls, osprey, falcon, deer, and even cougar along the way — Vernal's backcountry is alive with wildlife at every turn.</p>
       </div>
@@ -311,7 +344,32 @@ export const bodyHtml = `
       </div>
     </div>
 
-  
+    <!-- WHAT'S INCLUDED + HOW IT WORKS -->
+    <div class="utv-two-col">
+      <section class="utv-card" id="whats-included" aria-labelledby="utv-included-heading">
+        <h2 id="utv-included-heading">What's Included</h2>
+        <ul class="utv-checklist">
+          <li>A ${SITE.fleet.vehicle} side-by-side with ${SITE.fleet.suspension}</li>
+          <li>Local guides who know these trails and can offer easier alternatives on the rougher sections</li>
+          <li>A safety orientation and hands-on vehicle training before you leave</li>
+          <li>A walkie-talkie in every vehicle to stay in touch with your guide</li>
+          <li>Helmets on request</li>
+          <li>Complimentary water and a small snack</li>
+          <li>A first aid kit on every tour, with a guide trained in wilderness first aid</li>
+        </ul>
+        <p class="utv-note">We suggest sunglasses, a hat, sunscreen, layers and closed-toe shoes. See <a href="/guides/what-to-bring/">what to bring on a UTV tour</a> and <a href="/guides/what-to-wear-utv-tour/">what to wear</a>.</p>
+      </section>
+
+      <section class="utv-card" id="how-it-works" aria-labelledby="utv-how-heading">
+        <h2 id="utv-how-heading">How Your Tour Works</h2>
+        <ol class="utv-steps">
+          <li><strong>Book.</strong> Pick your date, time and trail system on the <a href="${SITE.booking.path}">live booking calendar</a>, or call ${SITE.phoneDisplay}.</li>
+          <li><strong>Read your confirmation email.</strong> It has the important details for your tour.</li>
+          <li><strong>Arrive 30 minutes early.</strong> We cover waivers, gear and the safety orientation before departure. Your reservation time is the departure time, and late arrivals can lose their spot.</li>
+          <li><strong>Ride.</strong> About 3 hours on the trail system you chose, with your guide leading and a walkie-talkie in your vehicle. Want longer? Ask about adding time at $${SITE.pricing.overagePerHour} per hour, per machine.</li>
+        </ol>
+      </section>
+    </div>
 
     <!-- PROMO VIDEO — 3D FRAME -->
     <div class="promo-video-section">
@@ -370,37 +428,64 @@ export const bodyHtml = `
 
     <!-- ALL TRAILS -->
 <div class="other-trails-section">
-  <h2>Explore All Trails</h2>
+  <h2>Choose Your Trail System</h2>
+  <p class="utv-trails-intro">Every tour is the same 3-hour guided ride at the same price. Pick the trail system that fits your group when you book, or <a href="/utv/best-utv-trails-vernal/">compare the trails in detail</a>.</p>
   <div class="other-trails-grid">
 
     <div class="other-trail-card">
       <div class="other-trail-img" style="background-image:url('/images/48.webp');"></div>
-      <div class="other-trail-info"><h3>Doc's Beach</h3><span>All Skill Levels</span></div>
+      <div class="other-trail-info"><h3>Doc's Beach</h3><span>All Skill Levels</span><p>Sandy desert washes and open terrain down to the Green River corridor.</p></div>
     </div>
 
     <div class="other-trail-card">
       <div class="other-trail-img" style="background-image:url('/images/42a.webp');"></div>
-      <div class="other-trail-info"><h3>Moonshine Arch</h3><span>Scenic &amp; Historic</span></div>
+      <div class="other-trail-info"><h3>Moonshine Arch</h3><span>Scenic &amp; Historic</span><p>Red rock canyons to a natural sandstone arch deep in the backcountry.</p></div>
     </div>
 
     <div class="other-trail-card">
       <div class="other-trail-img" style="background-image:url('/images/50a.webp');"></div>
-      <div class="other-trail-info"><h3>Ashley Gorge</h3><span>Canyon Adventure</span></div>
+      <div class="other-trail-info"><h3>Ashley Gorge</h3><span>Canyon Adventure</span><p>Towering sandstone walls framing a winding river valley.</p></div>
     </div>
 
     <div class="other-trail-card">
       <div class="other-trail-img" style="background-image:url('/images/51a.webp');"></div>
-      <div class="other-trail-info"><h3>Outlaw Trail</h3><span>Historic Route</span></div>
+      <div class="other-trail-info"><h3>Outlaw Trail</h3><span>Historic Route</span><p>The canyon-country route once used by Butch Cassidy and the Wild Bunch.</p></div>
     </div>
 
     <div class="other-trail-card">
       <div class="other-trail-img" style="background-image:url('/images/52a.webp');"></div>
-      <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>Panoramic Views</span></div>
+      <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>Panoramic Views</span><p>A ridge-top climb with 360-degree views of Dinosaur Country.</p></div>
     </div>
 
   </div>
 </div>
 
+
+    <!-- WHO CAN RIDE + CANCELLATION -->
+    <div class="utv-two-col">
+      <section class="utv-card" id="who-can-ride" aria-labelledby="utv-who-heading">
+        <h2 id="utv-who-heading">Who Can Ride</h2>
+        <ul class="utv-checklist">
+          <li><strong>Drivers:</strong> 18 or older, with a valid driver's license</li>
+          <li><strong>Passengers:</strong> 2 or older; a parent or guardian signs the waiver for minors</li>
+          <li><strong>Experience:</strong> none needed, because full safety training comes first</li>
+          <li><strong>Health:</strong> tell us in advance about any back, neck or heart condition. Pregnant guests should check with their doctor first.</li>
+          <li><strong>Alcohol and drugs:</strong> zero tolerance, and anyone under the influence won't ride</li>
+        </ul>
+        <p class="utv-note">First time off-road? Read our <a href="/utv/beginners-guide-to-utv-tours-vernal/">beginner's guide to UTV tours</a>. Bringing kids? See the <a href="/utv/family-utv-guide-vernal/">family UTV guide</a>. Planning for a crowd? Start with <a href="/utv/group-utv-tours-vernal/">group UTV tours</a>, or see <a href="/utv/private-utv-tours-vernal/">private tours</a> for just your party. Full rules: <a href="/safety-guidelines/">safety guidelines</a>.</p>
+      </section>
+
+      <section class="utv-card" id="cancellation" aria-labelledby="utv-cancel-heading">
+        <h2 id="utv-cancel-heading">Cancellation &amp; Weather</h2>
+        <ul class="utv-checklist">
+          <li><strong>72 hours or more</strong> before departure: full refund</li>
+          <li><strong>48 to 72 hours</strong> before departure: 50% refund</li>
+          <li><strong>Less than 48 hours</strong> before departure: no refund</li>
+          <li><strong>Groups of 5 or more vehicles:</strong> full refund with 2 weeks' notice, no refund after that</li>
+        </ul>
+        <p class="utv-note">We ride rain or shine. If we cancel for extreme weather, you can reschedule or take a full refund. If you choose not to ride because of rain, the standard policy applies. Read the full <a href="/cancellation-policy/">cancellation policy</a> or the <a href="/faq/">tour FAQ</a>.</p>
+      </section>
+    </div>
 
   </div><!-- end .trail-main -->
 
