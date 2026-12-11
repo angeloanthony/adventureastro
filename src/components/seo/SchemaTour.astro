@@ -4,6 +4,7 @@
 // SITE.pricing, since a tour page may sell a non-base-tour product
 // (e.g. a private or sunset tour) at a different price.
 import { SITE } from '../../config/site';
+import { businessRef } from '../../lib/business';
 import { absoluteUrl } from '../../lib/urls';
 
 interface Props {
@@ -21,7 +22,7 @@ const jsonLd: Record<string, unknown> = {
   '@type': 'Product',
   name,
   description,
-  brand: { '@id': `${SITE.url}/#business` },
+  brand: businessRef(),
   offers: {
     '@type': 'Offer',
     price: String(price),

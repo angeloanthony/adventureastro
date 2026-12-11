@@ -15,58 +15,29 @@ import { t } from '../../lib/ui';
 const lang = getLangFromUrl(Astro.url);
 const bodyHtml = getBodyHtml(lang);
 const schema = `
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Dave Wilson",
-      "jobTitle": "オーナー兼チーフガイド",
-      "description": "Dave Wilsonは、Uintah Basinを代表するUTVツアー会社Adventure Tours Vernalのオーナー兼チーフガイドです。WasatchとOquirrhの山々を歩きまわって育ったDaveは、生涯変わらないアウトドアへの情熱を育みました。妻のTrudyとともにユタ州バーナルへ移り住んだのち、Dinosaur National MonumentからFlaming Gorgeまで、Uintah Basinの自然の驚異を訪れる方々や地元の人たちと分かち合うためにAdventure Tours Vernalを立ち上げました。",
-      "url": "https://adventuretoursvernal.com/ja/about/",
-      "image": "https://adventuretoursvernal.com/images/wilson-family.webp",
-      "worksFor": {
-        "@type": "TouristInformationCenter",
-        "name": "Adventure Tours Vernal",
-        "url": "https://adventuretoursvernal.com"
-      },
-      "knowsAbout": [
-        "ユタ州バーナルのUTVツアー",
-        "Dinosaur National Monument",
-        "Flaming Gorge",
-        "Uintah Basinのバックカントリートレイル",
-        "Kawasaki KRX 1000 サイドバイサイドUTVツアー",
-        "ユタ州のアウトドアアドベンチャー"
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "TouristInformationCenter",
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dave Wilson",
+    "jobTitle": "オーナー兼チーフガイド",
+    "description": "Dave Wilsonは、Uintah Basinを代表するUTVツアー会社Adventure Tours Vernalのオーナー兼チーフガイドです。WasatchとOquirrhの山々を歩きまわって育ったDaveは、生涯変わらないアウトドアへの情熱を育みました。妻のTrudyとともにユタ州バーナルへ移り住んだのち、Dinosaur National MonumentからFlaming Gorgeまで、Uintah Basinの自然の驚異を訪れる方々や地元の人たちと分かち合うためにAdventure Tours Vernalを立ち上げました。",
+    "url": "https://adventuretoursvernal.com/ja/about/",
+    "image": "https://adventuretoursvernal.com/images/wilson-family.webp",
+    "worksFor": {
+      "@type": "Organization",
+      "@id": "https://adventuretoursvernal.com/#business",
       "name": "Adventure Tours Vernal",
-      "image": "https://adventuretoursvernal.com/images/logo.webp",
-      "telephone": "+1-435-219-9447",
-      "email": "adventuretoursvernal@gmail.com",
-      "url": "https://adventuretoursvernal.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "1935 S 1500 E",
-        "addressLocality": "Vernal",
-        "addressRegion": "UT",
-        "postalCode": "84078",
-        "addressCountry": "US"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "82",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "founder": {
-        "@type": "Person",
-        "name": "Dave Wilson"
-      }
-    }
-  ]
+      "url": "https://adventuretoursvernal.com/"
+    },
+    "knowsAbout": [
+      "ユタ州バーナルのUTVツアー",
+      "Dinosaur National Monument",
+      "Flaming Gorge",
+      "Uintah Basinのバックカントリートレイル",
+      "Kawasaki KRX 1000 サイドバイサイドUTVツアー",
+      "ユタ州のアウトドアアドベンチャー"
+    ]
+  }
 `;
 ---
 <BaseLayout>

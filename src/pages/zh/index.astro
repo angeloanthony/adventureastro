@@ -21,7 +21,8 @@ const bodyHtml = getBodyHtml(lang);
 const schema = `
   {
     "@context": "https://schema.org",
-    "@type": "TouristInformationCenter",
+    "@type": "LocalBusiness",
+    "@id": "https://adventuretoursvernal.com/#business",
     "name": "Adventure Tours Vernal",
     "image": "https://adventuretoursvernal.com/images/logo.webp",
     "telephone": "+1-435-219-9447",
@@ -44,17 +45,16 @@ const schema = `
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": [
-        "Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
       ],
       "opens": "07:00",
       "closes": "19:00"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "82",
-      "bestRating": "5",
-      "worstRating": "1"
     },
     "employee": {
       "@type": "Person",
@@ -73,7 +73,9 @@ const schema = `
             "@type": "Service",
             "name": "Doc's Beach UTV 导览游",
             "description": "前往 Doc's Beach 的并排越野车向导之旅，穿越越野路线、沙质沙漠地形，饱览犹他州 Vernal 附近 Uintah Basin 的辽阔景色。",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -83,7 +85,9 @@ const schema = `
             "@type": "Service",
             "name": "Moonshine Arch UTV 导览游",
             "description": "前往 Moonshine Arch 的 Kawasaki KRX 1000 导览游，蜿蜒穿行于犹他州 Vernal 附近的红岩峡谷与高地沙漠台地。",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -93,7 +97,9 @@ const schema = `
             "@type": "Service",
             "name": "Ashley Gorge UTV 导览游",
             "description": "穿越壮观的 Ashley Gorge 峡谷走廊的并排越野车导览游，饱览犹他州 Vernal 附近高耸的砂岩峭壁与河谷风光。",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -103,7 +109,9 @@ const schema = `
             "@type": "Service",
             "name": "Outlaw Trail UTV 导览游",
             "description": "沿犹他州历史悠久的 Outlaw Trail 前行的荒野 UTV 导览游，穿越犹他州 Vernal 附近曾被 Butch Cassidy 的 Wild Bunch 使用的崎岖峡谷地形。",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -113,7 +121,9 @@ const schema = `
             "@type": "Service",
             "name": "Asphalt Ridge UTV 导览游",
             "description": "沿 Asphalt Ridge 山脊行进的 Kawasaki KRX 1000 导览游，将犹他州 Vernal 附近的恐龙之乡与 Uintah Mountains 全景尽收眼底。",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         }

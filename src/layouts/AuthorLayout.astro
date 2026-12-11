@@ -25,6 +25,7 @@ import { AUTHORS, photoExists, type AuthorKey } from '../lib/authors';
 import { HUB_SLUGS, HUBS, spokeHref, type HubSlug } from '../lib/hubs';
 import type { SpokeData } from '../content.config';
 import { SITE } from '../config/site';
+import { businessRef } from '../lib/business';
 import { absoluteUrl } from '../lib/urls';
 import { getLangFromUrl, parseEntryLocale } from '../lib/i18n';
 import { t } from '../lib/ui';
@@ -62,7 +63,7 @@ const person: Record<string, unknown> = {
   name: info.name,
   url: pageUrl,
   jobTitle: info.role,
-  worksFor: { '@type': 'LocalBusiness', name: SITE.name, url: SITE.url },
+  worksFor: businessRef(),
   ...(info.bio ? { description: info.bio } : {}),
   ...(hasPhoto ? { image: absoluteUrl(info.photo) } : {}),
   ...(info.expertise.length ? { knowsAbout: info.expertise } : {}),

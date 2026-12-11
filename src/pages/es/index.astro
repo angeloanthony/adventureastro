@@ -21,7 +21,8 @@ const bodyHtml = getBodyHtml(lang);
 const schema = `
   {
     "@context": "https://schema.org",
-    "@type": "TouristInformationCenter",
+    "@type": "LocalBusiness",
+    "@id": "https://adventuretoursvernal.com/#business",
     "name": "Adventure Tours Vernal",
     "image": "https://adventuretoursvernal.com/images/logo.webp",
     "telephone": "+1-435-219-9447",
@@ -44,17 +45,16 @@ const schema = `
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": [
-        "Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
       ],
       "opens": "07:00",
       "closes": "19:00"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "82",
-      "bestRating": "5",
-      "worstRating": "1"
     },
     "employee": {
       "@type": "Person",
@@ -73,7 +73,9 @@ const schema = `
             "@type": "Service",
             "name": "Tour en UTV a Doc's Beach",
             "description": "Aventura guiada en UTV a Doc's Beach, con senderos todo terreno, terreno arenoso del desierto y vistas panorámicas de la Cuenca de Uintah cerca de Vernal, Utah.",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -83,7 +85,9 @@ const schema = `
             "@type": "Service",
             "name": "Tour en UTV a Moonshine Arch",
             "description": "Tour guiado en Kawasaki KRX 1000 a Moonshine Arch, serpenteando por los cañones de roca roja y las mesetas de alto desierto de Utah cerca de Vernal, Utah.",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -93,7 +97,9 @@ const schema = `
             "@type": "Service",
             "name": "Tour en UTV a Ashley Gorge",
             "description": "Tour guiado en UTV por el dramático corredor del cañón de Ashley Gorge, con imponentes paredes de piedra arenisca y paisaje de valle fluvial cerca de Vernal, Utah.",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -103,7 +109,9 @@ const schema = `
             "@type": "Service",
             "name": "Tour en UTV por Outlaw Trail",
             "description": "Tour guiado en UTV por la zona agreste siguiendo el histórico Outlaw Trail de Utah, a través de terreno de cañones que alguna vez usó la Wild Bunch de Butch Cassidy, cerca de Vernal, Utah.",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -113,7 +121,9 @@ const schema = `
             "@type": "Service",
             "name": "Tour en UTV a Asphalt Ridge",
             "description": "Tour guiado en Kawasaki KRX 1000 sobre la cresta de Asphalt Ridge, con vistas panorámicas de Dinosaur Country y las Montañas Uintah cerca de Vernal, Utah.",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         }

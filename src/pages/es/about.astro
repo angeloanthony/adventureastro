@@ -14,58 +14,29 @@ import { t } from '../../lib/ui';
 const lang = getLangFromUrl(Astro.url);
 const bodyHtml = getBodyHtml(lang);
 const schema = `
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Dave Wilson",
-      "jobTitle": "Propietario y Guía Principal",
-      "description": "Dave Wilson es el propietario y guía principal de Adventure Tours Vernal, la empresa líder de tours en UTV de la Cuenca de Uintah. Habiendo crecido explorando las montañas Wasatch y Oquirrh, Dave desarrolló una pasión de por vida por la aventura al aire libre. Tras mudarse a Vernal, Utah, con su esposa Trudy, fundó Adventure Tours Vernal para compartir las maravillas naturales de la Cuenca de Uintah — desde Dinosaur National Monument hasta Flaming Gorge — con visitantes y locales por igual.",
-      "url": "https://adventuretoursvernal.com/es/about/",
-      "image": "https://adventuretoursvernal.com/images/wilson-family.webp",
-      "worksFor": {
-        "@type": "TouristInformationCenter",
-        "name": "Adventure Tours Vernal",
-        "url": "https://adventuretoursvernal.com"
-      },
-      "knowsAbout": [
-        "Tours en UTV en Vernal, Utah",
-        "Dinosaur National Monument",
-        "Flaming Gorge",
-        "Senderos de la zona agreste de la Cuenca de Uintah",
-        "Tours en UTV Kawasaki KRX 1000",
-        "Aventura al aire libre en Utah"
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "TouristInformationCenter",
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dave Wilson",
+    "jobTitle": "Propietario y Guía Principal",
+    "description": "Dave Wilson es el propietario y guía principal de Adventure Tours Vernal, la empresa líder de tours en UTV de la Cuenca de Uintah. Habiendo crecido explorando las montañas Wasatch y Oquirrh, Dave desarrolló una pasión de por vida por la aventura al aire libre. Tras mudarse a Vernal, Utah, con su esposa Trudy, fundó Adventure Tours Vernal para compartir las maravillas naturales de la Cuenca de Uintah — desde Dinosaur National Monument hasta Flaming Gorge — con visitantes y locales por igual.",
+    "url": "https://adventuretoursvernal.com/es/about/",
+    "image": "https://adventuretoursvernal.com/images/wilson-family.webp",
+    "worksFor": {
+      "@type": "Organization",
+      "@id": "https://adventuretoursvernal.com/#business",
       "name": "Adventure Tours Vernal",
-      "image": "https://adventuretoursvernal.com/images/logo.webp",
-      "telephone": "+1-435-219-9447",
-      "email": "adventuretoursvernal@gmail.com",
-      "url": "https://adventuretoursvernal.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "1935 S 1500 E",
-        "addressLocality": "Vernal",
-        "addressRegion": "UT",
-        "postalCode": "84078",
-        "addressCountry": "US"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "82",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "founder": {
-        "@type": "Person",
-        "name": "Dave Wilson"
-      }
-    }
-  ]
+      "url": "https://adventuretoursvernal.com/"
+    },
+    "knowsAbout": [
+      "Tours en UTV en Vernal, Utah",
+      "Dinosaur National Monument",
+      "Flaming Gorge",
+      "Senderos de la zona agreste de la Cuenca de Uintah",
+      "Tours en UTV Kawasaki KRX 1000",
+      "Aventura al aire libre en Utah"
+    ]
+  }
 `;
 ---
 <BaseLayout>

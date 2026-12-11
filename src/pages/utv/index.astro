@@ -2,6 +2,7 @@
 import { bodyHtml } from '../../page-content/utv';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../config/site';
+import { businessRef } from '../../lib/business';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
 import Seo from '../../components/seo/Seo.astro';
@@ -14,9 +15,8 @@ const lang = getLangFromUrl(Astro.url);
 // Service + Offer (SEO Item 2, 2026-12-10), replacing the legacy TouristAttraction
 // block per the 2027 SEO Master Guide v3.0, Part 17 and Book Two. Every value comes
 // from SITE, so a price change in src/config/site.ts updates the visible pricing table
-// (page-content/utv.ts) and this markup together. The provider points at the sitewide
-// #business entity (SchemaLocalBusiness.astro) and repeats its NAP facts so the page
-// stands alone. No aggregateRating: self-serving ratings aren't eligible for stars.
+// (page-content/utv.ts) and this markup together. The provider is a reference to the
+// one business entity on the homepage (src/lib/business.ts). No aggregateRating: self-serving ratings aren't eligible for stars.
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -26,21 +26,7 @@ const schema = JSON.stringify({
   url: `${SITE.url}/utv/`,
   image: `${SITE.url}/images/Docs%20Beach.webp`,
   areaServed: { '@type': 'City', name: 'Vernal, Utah' },
-  provider: {
-    '@type': 'LocalBusiness',
-    '@id': `${SITE.url}/#business`,
-    name: SITE.name,
-    url: `${SITE.url}/`,
-    telephone: SITE.phoneSchema,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: SITE.address.street,
-      addressLocality: SITE.address.city,
-      addressRegion: SITE.address.region,
-      postalCode: SITE.address.postalCode,
-      addressCountry: SITE.address.country,
-    },
-  },
+  provider: businessRef(),
   offers: [
     {
       '@type': 'Offer',

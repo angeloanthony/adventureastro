@@ -5,7 +5,6 @@
 // (TOC, core H2 sections) is supplied via the default slot.
 import BaseLayout from './BaseLayout.astro';
 import Seo from '../components/seo/Seo.astro';
-import SchemaLocalBusiness from '../components/seo/SchemaLocalBusiness.astro';
 import SchemaArticle from '../components/seo/SchemaArticle.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -38,7 +37,6 @@ const {
 <BaseLayout>
   <Fragment slot="head">
     <Seo title={title} description={description} path={path} image={heroImage} type="article" />
-    <SchemaLocalBusiness />
     <SchemaArticle headline={title} description={description} path={path} image={heroImage} author={author} publishDate={publishDate} updatedDate={updatedDate} />
   </Fragment>
   <Fragment slot="body">

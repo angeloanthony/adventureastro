@@ -29,7 +29,8 @@ const bodyHtml = getBodyHtml(lang);
 const schema = `
   {
     "@context": "https://schema.org",
-    "@type": "TouristInformationCenter",
+    "@type": "LocalBusiness",
+    "@id": "https://adventuretoursvernal.com/#business",
     "name": "Adventure Tours Vernal",
     "image": "https://adventuretoursvernal.com/images/logo.webp",
     "telephone": "+1-435-219-9447",
@@ -52,17 +53,16 @@ const schema = `
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": [
-        "Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
       ],
       "opens": "07:00",
       "closes": "19:00"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "82",
-      "bestRating": "5",
-      "worstRating": "1"
     },
     "employee": {
       "@type": "Person",
@@ -81,7 +81,9 @@ const schema = `
             "@type": "Service",
             "name": "جولة Doc's Beach بمركبات UTV",
             "description": "مغامرة مُرشَدة بمركبة متجاورة إلى Doc's Beach، تشمل مسارات وعرة وتضاريس صحراوية رملية وإطلالات واسعة على منطقة Uintah Basin قرب Vernal في يوتا.",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -91,7 +93,9 @@ const schema = `
             "@type": "Service",
             "name": "جولة Moonshine Arch بمركبات UTV",
             "description": "جولة مُرشَدة بمركبات Kawasaki KRX 1000 إلى Moonshine Arch، تتلوّى عبر أخاديد الصخر الأحمر وهضاب الصحراء المرتفعة في يوتا قرب Vernal.",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -101,7 +105,9 @@ const schema = `
             "@type": "Service",
             "name": "جولة Ashley Gorge بمركبات UTV",
             "description": "جولة مُرشَدة بمركبة متجاورة عبر ممر أخدود Ashley Gorge المهيب، بجدران من الحجر الرملي شاهقة ومشاهد وادي النهر قرب Vernal في يوتا.",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -111,7 +117,9 @@ const schema = `
             "@type": "Service",
             "name": "جولة Outlaw Trail بمركبات UTV",
             "description": "جولة UTV مُرشَدة في المنطقة الخلفية تتبع مسار Outlaw Trail التاريخي في يوتا عبر تضاريس أخاديد وعرة استخدمتها عصابة Butch Cassidy المعروفة باسم Wild Bunch قرب Vernal في يوتا.",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         },
@@ -121,7 +129,9 @@ const schema = `
             "@type": "Service",
             "name": "جولة Asphalt Ridge بمركبات UTV",
             "description": "جولة مُرشَدة بمركبات Kawasaki KRX 1000 على قمة Asphalt Ridge مع إطلالات بانورامية على أرض الديناصورات وجبال Uintah Mountains قرب Vernal في يوتا.",
-            "provider": { "@type": "LocalBusiness", "name": "Adventure Tours Vernal" },
+            "provider": {
+              "@id": "https://adventuretoursvernal.com/#business"
+            },
             "areaServed": "Vernal, Utah"
           }
         }

@@ -6,7 +6,6 @@
 // product at a different price (see SchemaTour.astro).
 import BaseLayout from './BaseLayout.astro';
 import Seo from '../components/seo/Seo.astro';
-import SchemaLocalBusiness from '../components/seo/SchemaLocalBusiness.astro';
 import SchemaTour from '../components/seo/SchemaTour.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -33,7 +32,6 @@ const {
 <BaseLayout>
   <Fragment slot="head">
     <Seo title={title} description={description} path={path} image={heroImage} />
-    <SchemaLocalBusiness />
     <SchemaTour name={productName} description={productDescription} price={price} path={path} reviewCount={reviewCount} />
   </Fragment>
   <Fragment slot="body">

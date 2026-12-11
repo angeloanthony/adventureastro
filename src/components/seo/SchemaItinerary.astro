@@ -1,7 +1,7 @@
 ---
 // SchemaItinerary.astro — Article + ItemList of days (Build Guide §5.5).
 // Author identity from src/lib/authors.ts; URLs absolutized (correction #8).
-import { SITE } from '../../config/site';
+import { businessRef } from '../../lib/business';
 import { absoluteUrl } from '../../lib/urls';
 import { personJsonLd, type AuthorKey } from '../../lib/authors';
 import { getLangFromUrl, getInLanguage } from '../../lib/i18n';
@@ -30,7 +30,7 @@ const jsonLd = {
   datePublished: publishDate.toISOString(),
   dateModified: updatedDate.toISOString(),
   author: personJsonLd(author),
-  publisher: { '@id': `${SITE.url}/#business` },
+  publisher: businessRef(),
   hasPart: {
     '@type': 'ItemList',
     itemListElement: days.map((day, i) => ({

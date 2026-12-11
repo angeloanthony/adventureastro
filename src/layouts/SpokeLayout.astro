@@ -6,7 +6,6 @@
 // default slot — this layout carries no copy of its own.
 import BaseLayout from './BaseLayout.astro';
 import Seo from '../components/seo/Seo.astro';
-import SchemaLocalBusiness from '../components/seo/SchemaLocalBusiness.astro';
 import SchemaArticle from '../components/seo/SchemaArticle.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -47,7 +46,6 @@ const lang = getLangFromUrl(Astro.url);
 <BaseLayout>
   <Fragment slot="head">
     <Seo title={title} description={description} path={path} image={heroImage} type="article" ogTitle={ogTitle} ogDescription={ogDescription} />
-    <SchemaLocalBusiness />
     <SchemaArticle headline={title} description={description} path={path} image={heroImage} author={author} publishDate={publishDate} updatedDate={updatedDate} />
   </Fragment>
   <Fragment slot="body">

@@ -6,7 +6,6 @@
 // this layout only provides the scaffolding, not the words.
 import BaseLayout from './BaseLayout.astro';
 import Seo from '../components/seo/Seo.astro';
-import SchemaLocalBusiness from '../components/seo/SchemaLocalBusiness.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
@@ -74,7 +73,6 @@ const quickFacts = [
 <BaseLayout>
   <Fragment slot="head">
     <Seo title={title} description={description} path={path} image={heroImage} />
-    <SchemaLocalBusiness />
   </Fragment>
   <Fragment slot="body">
     <Header />
