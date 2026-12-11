@@ -50,15 +50,15 @@ const aria = `${t('reviews.ratedAria', lang, { value, count })}. ${t('reviews.le
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding-block: 0.3rem;
+    gap: 0.5rem;
+    padding-block: 0.45rem;
     padding-inline: 0.75rem clamp(0.75rem, 3vw, 1.1rem);
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(245, 237, 227, 0.95) 100%);
     border-top: 1px solid rgba(212, 118, 78, 0.18);
     border-inline-start: 1px solid rgba(212, 118, 78, 0.22);
     color: var(--charcoal, #3a3a3a);
     font-family: var(--font-heading, 'Montserrat', sans-serif);
-    font-size: 0.76rem;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1;
     white-space: nowrap;
@@ -81,7 +81,7 @@ const aria = `${t('reviews.ratedAria', lang, { value, count })}. ${t('reviews.le
   .greview-badge__stars {
     display: inline-flex;
     gap: 0.06em;
-    font-size: 0.95rem;
+    font-size: 1.3rem;
   }
   .greview-badge__star {
     display: block;
@@ -107,10 +107,11 @@ const aria = `${t('reviews.ratedAria', lang, { value, count })}. ${t('reviews.le
   }
 
   @media (max-width: 768px) {
-    .greview-badge { font-size: 0.7rem; gap: 0.3rem; padding-inline: 0.55rem 0.6rem; }
-    .greview-badge__stars { font-size: 0.82rem; gap: 0; }
+    .greview-badge { font-size: 0.82rem; gap: 0.35rem; padding-inline: 0.55rem 0.6rem; }
+    .greview-badge__stars { font-size: 1rem; gap: 0; }
   }
   @media (max-width: 360px) {
-    .greview-badge { font-size: 0.66rem; letter-spacing: -0.01em; }
+    .greview-badge { font-size: 0.74rem; letter-spacing: -0.01em; }
+    .greview-badge__stars { font-size: 0.88rem; }
   }
 </style>
