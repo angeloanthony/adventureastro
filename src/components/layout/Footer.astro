@@ -25,6 +25,7 @@ import { t } from '../../lib/ui';
 // component, and isolating the measured branch alone would leave the other two to be
 // rediscovered the first time a different Arabic page picks a different footer variant.
 import Bidi from '../Bidi.astro';
+import SocialLinks from './SocialLinks.astro';
 
 interface LinkItem { href: string; label: string; class?: string }
 interface FooterColumn { heading: string; links: LinkItem[] }
@@ -143,13 +144,7 @@ const phoneHref = contactConfig && contactConfig.phoneFormat === 'plus' ? SITE.p
         {brandPhone && (
           <div class="footer-phone-highlight"><a href={SITE.phoneHrefPlus} class="footer-phone-link">&#128222; <Bidi>{SITE.phoneDisplay}</Bidi></a></div>
         )}
-        {showSocial && (
-          <div class="social-links">
-            <a href="#" class="social-link" aria-label="Facebook">&#128280;</a>
-            <a href="#" class="social-link" aria-label="Instagram">&#128247;</a>
-            <a href="#" class="social-link" aria-label="YouTube">&#127909;</a>
-          </div>
-        )}
+        {showSocial && <SocialLinks variant="footer" />}
       </div>
 
       {columns ? (

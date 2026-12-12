@@ -63,8 +63,12 @@ export const SITE = {
     path: '/booking/',
   },
 
+  // Official business profiles. Rendered as icon links in the header and
+  // footer (SocialLinks.astro) and published as `sameAs` on the homepage
+  // business schema. Empty values are skipped everywhere.
   social: {
-    facebook: '',
+    facebook: 'https://www.facebook.com/profile.php?id=100069682630982',
+    tiktok: 'https://www.tiktok.com/@adventuretoursvernal',
     instagram: '',
     youtube: '',
   },

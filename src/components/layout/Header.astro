@@ -22,6 +22,8 @@ import Bidi from '../Bidi.astro';
 import WeatherTicker from './WeatherTicker.astro';
 // The Google write-a-review badge shares the weather strip's row, at its reading end.
 import GoogleReviewBadge from './GoogleReviewBadge.astro';
+// Facebook + TikTok icons, between the weather strip and the review badge.
+import SocialLinks from './SocialLinks.astro';
 import { getLangFromUrl, localeHref } from '../../lib/i18n';
 import { t } from '../../lib/ui';
 
@@ -72,6 +74,7 @@ const bookingHref = nav('booking');
   </div>
   <div class="nav-util">
     <WeatherTicker />
+    <SocialLinks variant="header" />
     <GoogleReviewBadge />
   </div>
 </nav>
