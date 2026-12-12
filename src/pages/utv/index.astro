@@ -1,5 +1,6 @@
 ---
-import { bodyHtml } from '../../page-content/utv';
+import { bodyHtml, REVIEWS_SLOT } from '../../page-content/utv';
+import ReviewsCarousel from '../../components/content/ReviewsCarousel.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../config/site';
 import { businessRef } from '../../lib/business';
@@ -12,6 +13,14 @@ import TourDecisionGuide from '../../components/content/TourDecisionGuide.astro'
 import { getLangFromUrl } from '../../lib/i18n';
 import { t } from '../../lib/ui';
 const lang = getLangFromUrl(Astro.url);
+// The reviews carousel sits right after the pricing section. The body is one
+// HTML string, so it is split at the REVIEWS_SLOT marker; fail the build loudly
+// if the marker ever goes missing or is duplicated.
+const bodyParts = bodyHtml.split(REVIEWS_SLOT);
+if (bodyParts.length !== 2) {
+  throw new Error(`/utv/: expected exactly one REVIEWS_SLOT marker in bodyHtml, found ${bodyParts.length - 1}`);
+}
+const [bodyBeforeReviews, bodyAfterReviews] = bodyParts;
 // Service + Offer (SEO Item 2, 2026-12-10), replacing the legacy TouristAttraction
 // block per the 2027 SEO Master Guide v3.0, Part 17 and Book Two. Every value comes
 // from SITE, so a price change in src/config/site.ts updates the visible pricing table
@@ -69,7 +78,9 @@ const schema = JSON.stringify({
   </Fragment>
   <Header slot="body" active="trails" />
   <Breadcrumbs slot="body" schemaOnly items={[{ label: t('nav.trails', lang) }]} />
-  <Fragment slot="body" set:html={bodyHtml} />
+  <Fragment slot="body" set:html={bodyBeforeReviews} />
+  <ReviewsCarousel slot="body" />
+  <Fragment slot="body" set:html={bodyAfterReviews} />
   <TourDecisionGuide slot="body" />
   <HubIndex slot="body" collection="utv" heading="All UTV Trail Guides" />
   <Footer

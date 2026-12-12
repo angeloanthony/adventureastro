@@ -9,6 +9,10 @@
 import { SITE } from '../config/site';
 import { DEFAULT_LOCALE } from '../lib/i18n';
 
+/** Marker where src/pages/utv/index.astro inserts the ReviewsCarousel
+ *  (English page only, right after the pricing section). */
+export const REVIEWS_SLOT = '<!-- REVIEWS-SLOT -->';
+
 // The Doc's Beach carousel, hoisted out of the eight locale blocks (B-5a).
 // Byte-identical in all eight before this change. See home.ts for the pair;
 // this one has no keyboard or swipe handling, only the transform sign —
@@ -106,6 +110,8 @@ export const bodyHtml = `
         </div>
       </div>
     </section>
+
+    ${REVIEWS_SLOT}
 
       <!-- DOC'S BEACH CAROUSEL -->
     <div class="docs-beach-section">
