@@ -24,6 +24,8 @@ interface Props {
 const { heading = 'What Riders Say' } = Astro.props;
 const reviews = REVIEWS;
 const multi = reviews.length > 1;
+// Past a dozen reviews a row of dots no longer fits a phone: show "3 of 38" instead.
+const useCounter = reviews.length > 12;
 const initial = (name: string) => name.trim().charAt(0).toUpperCase();
 ---
 {reviews.length > 0 && (
@@ -59,6 +61,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
               </span>
             )}
             <blockquote class="rv__text"><p>{r.text}</p></blockquote>
+            <button type="button" class="rv__more" aria-expanded="false" hidden>Read more</button>
             <!-- div, not <footer>: the site's global footer styles would paint it dark. -->
             <div class="rv__meta">
               <span class="rv__avatar" aria-hidden="true">{initial(r.name)}</span>
@@ -83,13 +86,21 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
       )}
     </div>
 
-    {multi && (
+    {multi && !useCounter && (
       <div class="rv__dots" aria-label="Choose a review">
         {reviews.map((_, i) => (
           <button type="button" class="rv__dot" aria-label={`Show review ${i + 1}`} data-index={i} />
         ))}
       </div>
     )}
+
+    {multi && useCounter && (
+      <p class="rv__count"><span data-rv-current>1</span> of {reviews.length}</p>
+    )}
+
+    <p class="rv__all">
+      <a href={SITE.googleProfile} target="_blank" rel="noopener">Read all {SITE.rating.count} reviews on Google</a>
+    </p>
 
     <GoogleReviewCta />
   </section>
@@ -112,9 +123,45 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     let hovered = false;
     let focused = false;
     let touchUntil = 0;
+    let expanded = false;
+    const current = root.querySelector<HTMLElement>('[data-rv-current]');
+
+    // Long reviews are clamped to a few lines; "Read more" opens the full text.
+    const collapse = (s: HTMLElement) => {
+      s.classList.remove('is-open');
+      const b = s.querySelector<HTMLButtonElement>('.rv__more');
+      if (b) { b.setAttribute('aria-expanded', 'false'); b.textContent = 'Read more'; }
+    };
+    const measure = () => {
+      slides.forEach((s) => {
+        if (s.classList.contains('is-open')) return;
+        const p = s.querySelector<HTMLElement>('.rv__text p');
+        const b = s.querySelector<HTMLButtonElement>('.rv__more');
+        if (p && b) b.hidden = p.scrollHeight <= p.clientHeight + 2;
+      });
+    };
+    slides.forEach((s) => {
+      s.querySelector<HTMLButtonElement>('.rv__more')?.addEventListener('click', (e) => {
+        const b = e.currentTarget as HTMLButtonElement;
+        const open = !s.classList.contains('is-open');
+        if (open) {
+          s.classList.add('is-open');
+          b.setAttribute('aria-expanded', 'true');
+          b.textContent = 'Show less';
+        } else {
+          collapse(s);
+        }
+        expanded = open;
+      });
+    });
+    window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure);
 
     const go = (i: number) => {
       index = (i + slides.length) % slides.length;
+      slides.forEach(collapse);
+      expanded = false;
+      if (current) current.textContent = String(index + 1);
       track.style.transform = `translateX(${rtl ? '' : '-'}${index * 100}%)`;
       slides.forEach((s, si) => {
         const on = si === index;
@@ -158,12 +205,13 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
 
     if (!reduce) {
       window.setInterval(() => {
-        if (document.hidden || hovered || focused || Date.now() < touchUntil) return;
+        if (document.hidden || hovered || focused || expanded || Date.now() < touchUntil) return;
         go(index + 1);
       }, ROTATE_MS);
     }
 
     go(0);
+    measure();
   });
 </script>
 
@@ -213,6 +261,36 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
   .rv__stars svg { display: block; }
   .rv__text { margin: 16px 0 20px; }
   .rv__slide > .rv__text:first-child { margin-top: 0; }
+  /* Keep the line breaks the reviewer typed. */
+  .rv__text p { white-space: pre-line; }
+  /* With JavaScript, long reviews show a few lines until "Read more". */
+  .rv.is-ready .rv__slide:not(.is-open) .rv__text p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+  }
+  .rv.is-ready .rv__text:has(+ .rv__more:not([hidden])) { margin-bottom: 6px; }
+  .rv__more {
+    display: block;
+    margin: 0 auto 18px;
+    padding: 6px 10px;
+    border: 0;
+    background: none;
+    color: var(--burnt-orange, #b85c38);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .rv__more[hidden] { display: none; }
+  .rv__more:focus-visible { outline: 3px solid #fbbc04; outline-offset: 2px; border-radius: 6px; }
+  .rv__count { display: none; margin: 14px 0 0; color: #4a4540; font-weight: 600; }
+  .rv.is-ready .rv__count { display: block; }
+  .rv__all { margin: 12px 0 28px; }
+  .rv__all a { color: var(--burnt-orange, #b85c38); font-weight: 700; }
+  .rv__all a:focus-visible { outline: 3px solid #fbbc04; outline-offset: 2px; }
   .rv__text p {
     margin: 0;
     font-size: 1.12rem;
@@ -291,6 +369,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     .rv__slide { padding: 24px 20px 22px; }
     .rv.is-ready .rv__slide { padding-bottom: 60px; }
     .rv__text p { font-size: 1.02rem; }
+    .rv.is-ready .rv__slide:not(.is-open) .rv__text p { -webkit-line-clamp: 9; line-clamp: 9; }
     /* Arrows move below the text on phones so they never cover it. */
     .rv__nav { top: auto; bottom: 10px; transform: none; }
   }

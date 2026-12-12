@@ -33,6 +33,8 @@ export const SITE = {
   // Used by the header badge (GoogleReviewBadge) and the homepage review
   // button (GoogleReviewCta). Neither shows a rating figure.
   googleWriteReview: 'https://g.page/r/CfY0UEWljaxiEBM/review',
+  // The Business Profile itself (all reviews). Used under the reviews carousel.
+  googleProfile: 'https://g.page/r/CfY0UEWljaxiEBM',
 
   // PRICING — CONFIRMED by owner 2026-07-10 (resolves the $349/$125 vs.
   // $299/$100/$99 conflict noted in PROJECT_STATE.md; see "Rules"). Final:
