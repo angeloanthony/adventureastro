@@ -1,14 +1,22 @@
 ---
-import { bodyHtml } from "../page-content/home";
+import { bodyHtml, REVIEWS_SLOT } from "../page-content/home";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import GoogleReviewCta from '../components/content/GoogleReviewCta.astro';
+import ReviewsCarousel from '../components/content/ReviewsCarousel.astro';
 import Seo from '../components/seo/Seo.astro';
 import { SITE } from '../config/site';
 import { getLangFromUrl } from '../lib/i18n';
 import { t } from '../lib/ui';
 const lang = getLangFromUrl(Astro.url);
+// The reviews carousel sits just before the booking section. The body is one
+// HTML string, so it is split at the REVIEWS_SLOT marker; fail the build loudly
+// if the marker ever goes missing or is duplicated.
+const bodyParts = bodyHtml.split(REVIEWS_SLOT);
+if (bodyParts.length !== 2) {
+  throw new Error(`/: expected exactly one REVIEWS_SLOT marker in bodyHtml, found ${bodyParts.length - 1}`);
+}
+const [bodyBeforeReviews, bodyAfterReviews] = bodyParts;
 // TouristInformationCenter + OfferCatalog structured data preserved verbatim
 // from the legacy head (no pricing fields — page pricing lives in the body).
 const schema = `
@@ -140,8 +148,15 @@ const schema = `
     <script type="application/ld+json" set:html={schema} />
   </Fragment>
   <Header slot="body" active="home" />
-  <Fragment slot="body" set:html={bodyHtml} />
-  <GoogleReviewCta slot="body" />
+  <Fragment slot="body" set:html={bodyBeforeReviews} />
+  <!-- The carousel ends with the "Review us on Google" button, so the separate
+       GoogleReviewCta that used to close this page is no longer needed. The negative
+       margin cancels the carousel's own bottom margin, which the booking section's
+       padding already covers. -->
+  <div slot="body" style="padding: 72px 20px 0; margin-bottom: -72px;">
+    <ReviewsCarousel />
+  </div>
+  <Fragment slot="body" set:html={bodyAfterReviews} />
   <Footer
     slot="body"
     trails={{

@@ -87,6 +87,10 @@ const HOME_CAROUSEL_JS = `    class Carousel {
     }
     if (document.querySelector('.carousel-track')) new Carousel();`;
 
+// Marks where the English homepage places the reviews carousel (before the
+// booking section). src/pages/index.astro splits bodyHtml on it.
+export const REVIEWS_SLOT = '<!-- REVIEWS-SLOT -->';
+
 export const bodyHtml = `
 
   <!-- AI Summary Block -->
@@ -289,6 +293,8 @@ ${renderGallery("en")}
       </div>
     </div>
   </section>
+
+${REVIEWS_SLOT}
 
   <!-- Booking Section -->
   <section id="booking">
