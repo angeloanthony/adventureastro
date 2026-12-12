@@ -537,6 +537,8 @@ const ES = `
   <!-- PRINCIPAL -->
   <div class="trail-main">
 
+    ${REVIEWS_SLOT}
+
       <!-- CARRUSEL DE DOC'S BEACH -->
     <div class="docs-beach-section">
       <h2>Doc's Beach Vernal Utah</h2>
@@ -912,6 +914,8 @@ const IT = `
 
   <!-- PRINCIPALE -->
   <div class="trail-main">
+
+    ${REVIEWS_SLOT}
 
       <!-- CAROSELLO DI DOC'S BEACH -->
     <div class="docs-beach-section">
@@ -1290,6 +1294,8 @@ const PT = `
   <!-- PRINCIPAL -->
   <div class="trail-main">
 
+    ${REVIEWS_SLOT}
+
       <!-- CARROSSEL DOC'S BEACH -->
     <div class="docs-beach-section">
       <h2>Doc's Beach Vernal Utah</h2>
@@ -1661,6 +1667,8 @@ const FR = `
 
   <!-- PRINCIPAL -->
   <div class="trail-main">
+
+    ${REVIEWS_SLOT}
 
       <!-- CAROUSEL DOC'S BEACH -->
     <div class="docs-beach-section">
@@ -2041,6 +2049,8 @@ const DE = `
   <!-- HAUPTBEREICH -->
   <div class="trail-main">
 
+    ${REVIEWS_SLOT}
+
       <!-- DOC'S BEACH KARUSSELL -->
     <div class="docs-beach-section">
       <h2>Doc's Beach Vernal Utah</h2>
@@ -2413,6 +2423,8 @@ const JA = `
   <!-- メイン -->
   <div class="trail-main">
 
+    ${REVIEWS_SLOT}
+
       <!-- DOC'S BEACH カルーセル -->
     <div class="docs-beach-section">
       <h2>Doc's Beach Vernal Utah</h2>
@@ -2784,6 +2796,8 @@ const ZH = `
 
   <!-- MAIN -->
   <div class="trail-main">
+
+    ${REVIEWS_SLOT}
 
       <!-- DOC'S BEACH CAROUSEL -->
     <div class="docs-beach-section">
@@ -3170,6 +3184,8 @@ const AR = `
 
   <!-- MAIN -->
   <div class="trail-main">
+
+    ${REVIEWS_SLOT}
 
       <!-- DOC'S BEACH CAROUSEL -->
     <div class="docs-beach-section">

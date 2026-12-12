@@ -8,7 +8,8 @@
 // batch, see IT_SLUGS in src/lib/i18n.ts) — so HubIndex's `utv` collection
 // read will surface Italian titles/links here once locale is 'it', with no
 // change needed to HubIndex itself.
-import { getBodyHtml } from '../../../page-content/utv';
+import { getBodyHtml, REVIEWS_SLOT } from '../../../page-content/utv';
+import ReviewsCarousel from '../../../components/content/ReviewsCarousel.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { SITE } from '../../../config/site';
 import Header from '../../../components/layout/Header.astro';
@@ -21,6 +22,13 @@ import { getLangFromUrl } from '../../../lib/i18n';
 import { t } from '../../../lib/ui';
 const lang = getLangFromUrl(Astro.url);
 const bodyHtml = getBodyHtml(lang);
+// The reviews carousel sits just before the Doc's Beach section. Fail the build
+// loudly if the marker goes missing or is duplicated.
+const bodyParts = bodyHtml.split(REVIEWS_SLOT);
+if (bodyParts.length !== 2) {
+  throw new Error(`/it/utv/: expected exactly one REVIEWS_SLOT marker in bodyHtml, found ${bodyParts.length - 1}`);
+}
+const [bodyBeforeReviews, bodyAfterReviews] = bodyParts;
 const schema = `
   {
     "@context": "https://schema.org",
@@ -53,7 +61,9 @@ const schema = `
   </Fragment>
   <Header slot="body" active="trails" />
   <Breadcrumbs slot="body" schemaOnly items={[{ label: t('nav.trails', lang) }]} />
-  <Fragment slot="body" set:html={bodyHtml} />
+  <Fragment slot="body" set:html={bodyBeforeReviews} />
+  <ReviewsCarousel slot="body" />
+  <Fragment slot="body" set:html={bodyAfterReviews} />
   <TourDecisionGuide slot="body" />
   <HubIndex slot="body" collection="utv" heading="Tutte le Guide sui Sentieri in UTV" />
   <Footer
