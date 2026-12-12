@@ -225,6 +225,10 @@
  .feature-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.08); transition: var(--transition-smooth); border: 1px solid rgba(212,118,78,0.1); position: relative; }
  .feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(212,118,78,0.15); }
  .feature-image { height: 260px; position: relative; overflow: hidden; background-color: #000; background-size: cover; background-position: center; transition: var(--transition-smooth); }
+/* Video cards: the box takes the video's 16:9 shape at every width, so the
+   player fills it with no black bars (a fixed 260px was taller than the video). */
+.feature-image:has(> iframe) { height: auto; aspect-ratio: 16 / 9; }
+.feature-image > iframe { position: absolute; inset: 0; }
  .feature-content { padding: 32px; text-align: center; }
  .feature-title { font-family: var(--font-heading); font-size: 1.55rem; font-weight: 700; color: var(--charcoal); margin-bottom: 15px; }
  .feature-description { color: var(--charcoal); opacity: 0.8; line-height: 1.7; font-size: 1.05rem; }
