@@ -17,37 +17,44 @@
 import { REVIEWS } from '../../data/reviews';
 import { SITE } from '../../config/site';
 import GoogleReviewCta from './GoogleReviewCta.astro';
+import { DEFAULT_LOCALE, getLangFromUrl } from '../../lib/i18n';
+import { t } from '../../lib/ui';
 
 interface Props {
   heading?: string;
 }
-const { heading = 'What Riders Say' } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+// Chrome strings come from ui.ts (reviews.*). The reviews themselves are never
+// translated: they are the reviewers' own words, marked lang="en" dir="ltr".
+const { heading = t('reviews.heading', lang) } = Astro.props;
 const reviews = REVIEWS;
 const multi = reviews.length > 1;
 // Past a dozen reviews a row of dots no longer fits a phone: show "3 of 38" instead.
 const useCounter = reviews.length > 12;
+// "{n} of 38": the current number is a live <span>, so the phrase is split around it.
+const [countBefore = '', countAfter = ''] = t('reviews.slideOf', lang, { total: reviews.length }).split('{n}');
 const initial = (name: string) => name.trim().charAt(0).toUpperCase();
 ---
 {reviews.length > 0 && (
-  <section class="rv" id="reviews" aria-labelledby="rv-heading" data-reviews-carousel>
+  <section class="rv" id="reviews" aria-labelledby="rv-heading" data-reviews-carousel data-more={t('reviews.readMore', lang)} data-less={t('reviews.showLess', lang)}>
     <h2 id="rv-heading" class="rv__heading">{heading}</h2>
     <p class="rv__summary">
       <strong>{SITE.rating.value}</strong>
       <span class="rv__summary-stars" aria-hidden="true">★★★★★</span>
-      <span>{SITE.rating.count} Google reviews</span>
+      <span>{`${SITE.rating.count} ${t('reviews.googleReviews', lang)}`}</span>
     </p>
 
-    <div class="rv__stage" role="region" aria-roledescription="carousel" aria-label="Customer reviews">
+    <div class="rv__stage" role="region" aria-roledescription="carousel" aria-label={t('reviews.carouselAria', lang)}>
       <div class="rv__track">
         {reviews.map((r, i) => (
           <article
             class="rv__slide"
             role="group"
             aria-roledescription="slide"
-            aria-label={`${i + 1} of ${reviews.length}`}
+            aria-label={t('reviews.slideOf', lang, { n: i + 1, total: reviews.length })}
           >
             {r.rating && (
-              <span class="rv__stars" role="img" aria-label={`${r.rating} out of 5 stars`}>
+              <span class="rv__stars" role="img" aria-label={t('reviews.starsAria', lang, { n: r.rating })}>
                 {[0, 1, 2, 3, 4].map((s) => (
                   <svg viewBox="0 0 24 24" width="1em" height="1em" focusable="false" aria-hidden="true">
                     <path
@@ -60,14 +67,14 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
                 ))}
               </span>
             )}
-            <blockquote class="rv__text"><p>{r.text}</p></blockquote>
-            <button type="button" class="rv__more" aria-expanded="false" hidden>Read more</button>
+            <blockquote class="rv__text" lang="en" dir="ltr"><p>{r.text}</p></blockquote>
+            <button type="button" class="rv__more" aria-expanded="false" hidden>{t('reviews.readMore', lang)}</button>
             <!-- div, not <footer>: the site's global footer styles would paint it dark. -->
             <div class="rv__meta">
               <span class="rv__avatar" aria-hidden="true">{initial(r.name)}</span>
               <span>
-                <strong class="rv__name">{r.name}</strong>
-                <span class="rv__source">Google review{r.date ? ` · ${r.date}` : ''}</span>
+                <strong class="rv__name" lang="en" dir="ltr">{r.name}</strong>
+                <span class="rv__source">{t('reviews.source', lang)}{r.date ? ` · ${r.date}` : ''}</span>
               </span>
             </div>
           </article>
@@ -76,10 +83,10 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
 
       {multi && (
         <>
-          <button type="button" class="rv__nav rv__prev" aria-label="Previous review">
+          <button type="button" class="rv__nav rv__prev" aria-label={t('reviews.prev', lang)}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
-          <button type="button" class="rv__nav rv__next" aria-label="Next review">
+          <button type="button" class="rv__nav rv__next" aria-label={t('reviews.next', lang)}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
         </>
@@ -95,12 +102,13 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     )}
 
     {multi && useCounter && (
-      <p class="rv__count"><span data-rv-current>1</span> of {reviews.length}</p>
+      <p class="rv__count">{countBefore}<span data-rv-current>1</span>{countAfter}</p>
     )}
 
     <p class="rv__all">
-      <a href={SITE.googleProfile} target="_blank" rel="noopener">Read all {SITE.rating.count} reviews on Google</a>
+      <a href={SITE.googleProfile} target="_blank" rel="noopener">{t('reviews.readAll', lang, { count: SITE.rating.count })}</a>
     </p>
+    {lang !== DEFAULT_LOCALE && <p class="rv__note">{t('reviews.originalEnglish', lang)}</p>}
 
     <GoogleReviewCta />
   </section>
@@ -130,7 +138,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     const collapse = (s: HTMLElement) => {
       s.classList.remove('is-open');
       const b = s.querySelector<HTMLButtonElement>('.rv__more');
-      if (b) { b.setAttribute('aria-expanded', 'false'); b.textContent = 'Read more'; }
+      if (b) { b.setAttribute('aria-expanded', 'false'); b.textContent = root.dataset.more ?? 'Read more'; }
     };
     const measure = () => {
       slides.forEach((s) => {
@@ -147,7 +155,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
         if (open) {
           s.classList.add('is-open');
           b.setAttribute('aria-expanded', 'true');
-          b.textContent = 'Show less';
+          b.textContent = root.dataset.less ?? 'Show less';
         } else {
           collapse(s);
         }
@@ -221,6 +229,7 @@ const initial = (name: string) => name.trim().charAt(0).toUpperCase();
     margin: 0 auto 72px;
     text-align: center;
   }
+  .rv__note { margin: 8px 0 20px; font-size: 0.85rem; color: #6E655C; }
   .rv__heading {
     font-family: var(--font-heading, 'Montserrat', sans-serif);
     font-size: clamp(1.6rem, 3vw, 2.2rem);

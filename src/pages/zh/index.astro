@@ -3,17 +3,24 @@
 // Mirrors src/pages/index.astro exactly; only Seo/schema copy and the
 // page-content locale differ. lang is URL-derived ('zh'), same as every
 // other page — no new routing/lang-prop mechanism introduced.
-import { getBodyHtml } from "../../page-content/home";
+import { getBodyHtml, REVIEWS_SLOT } from "../../page-content/home";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
-import GoogleReviewCta from '../../components/content/GoogleReviewCta.astro';
+import ReviewsCarousel from '../../components/content/ReviewsCarousel.astro';
 import Seo from '../../components/seo/Seo.astro';
 import { SITE } from '../../config/site';
 import { getLangFromUrl } from '../../lib/i18n';
 import { t } from '../../lib/ui';
 const lang = getLangFromUrl(Astro.url);
 const bodyHtml = getBodyHtml(lang);
+// The reviews carousel sits just before the booking section (same as the English
+// homepage). Fail the build loudly if the marker goes missing or is duplicated.
+const bodyParts = bodyHtml.split(REVIEWS_SLOT);
+if (bodyParts.length !== 2) {
+  throw new Error(`/zh/: expected exactly one REVIEWS_SLOT marker in bodyHtml, found ${bodyParts.length - 1}`);
+}
+const [bodyBeforeReviews, bodyAfterReviews] = bodyParts;
 // TouristInformationCenter + OfferCatalog structured data — translated
 // name/description fields; business identity fields (name, url root,
 // address, geo, rating) stay byte-identical to the English page (same
@@ -147,8 +154,11 @@ const schema = `
     <script type="application/ld+json" set:html={schema} />
   </Fragment>
   <Header slot="body" active="home" />
-  <Fragment slot="body" set:html={bodyHtml} />
-  <GoogleReviewCta slot="body" />
+  <Fragment slot="body" set:html={bodyBeforeReviews} />
+  <div slot="body" style="padding: 72px 20px 0; margin-bottom: -72px;">
+    <ReviewsCarousel />
+  </div>
+  <Fragment slot="body" set:html={bodyAfterReviews} />
   <Footer
     slot="body"
     trails={{

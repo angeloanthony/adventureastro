@@ -87,8 +87,8 @@ const HOME_CAROUSEL_JS = `    class Carousel {
     }
     if (document.querySelector('.carousel-track')) new Carousel();`;
 
-// Marks where the English homepage places the reviews carousel (before the
-// booking section). src/pages/index.astro splits bodyHtml on it.
+// Marks where each homepage (all nine locales) places the reviews carousel,
+// just before the booking section. The index.astro pages split the body on it.
 export const REVIEWS_SLOT = '<!-- REVIEWS-SLOT -->';
 
 export const bodyHtml = `
@@ -749,6 +749,8 @@ ${renderGallery("es")}
     </div>
   </section>
 
+${REVIEWS_SLOT}
+
   <!-- Sección de Reserva -->
   <section id="booking">
     <div class="container">
@@ -1201,6 +1203,8 @@ ${renderGallery("it")}
       </div>
     </div>
   </section>
+
+${REVIEWS_SLOT}
 
   <!-- Sezione Prenotazione -->
   <section id="booking">
@@ -1655,6 +1659,8 @@ ${renderGallery("pt")}
     </div>
   </section>
 
+${REVIEWS_SLOT}
+
   <!-- Secção Reserva -->
   <section id="booking">
     <div class="container">
@@ -2107,6 +2113,8 @@ ${renderGallery("fr")}
       </div>
     </div>
   </section>
+
+${REVIEWS_SLOT}
 
   <!-- Section Réservation -->
   <section id="booking">
@@ -2561,6 +2569,8 @@ ${renderGallery("de")}
     </div>
   </section>
 
+${REVIEWS_SLOT}
+
   <!-- Bereich Buchung -->
   <section id="booking">
     <div class="container">
@@ -3013,6 +3023,8 @@ ${renderGallery("ja")}
       </div>
     </div>
   </section>
+
+${REVIEWS_SLOT}
 
   <!-- 予約セクション -->
   <section id="booking">
@@ -3476,6 +3488,8 @@ ${renderGallery("zh")}
       </div>
     </div>
   </section>
+
+${REVIEWS_SLOT}
 
   <!-- Booking Section -->
   <section id="booking">
@@ -3944,6 +3958,8 @@ ${renderGallery("ar")}
       </div>
     </div>
   </section>
+
+${REVIEWS_SLOT}
 
   <!-- Booking Section -->
   <section id="booking">

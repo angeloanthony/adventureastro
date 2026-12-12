@@ -16,16 +16,23 @@
 // telephone, aggregateRating — stay byte-identical to the English page: same business
 // entity, not page-specific copy. Nothing here is isolated, because JSON-LD is
 // parser-consumed and never laid out (batch 4: isolate what renders, never what is parsed).
-import { getBodyHtml } from '../../page-content/home';
+import { getBodyHtml, REVIEWS_SLOT } from '../../page-content/home';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
-import GoogleReviewCta from '../../components/content/GoogleReviewCta.astro';
+import ReviewsCarousel from '../../components/content/ReviewsCarousel.astro';
 import Seo from '../../components/seo/Seo.astro';
 import { getLangFromUrl } from '../../lib/i18n';
 import { t } from '../../lib/ui';
 const lang = getLangFromUrl(Astro.url);
 const bodyHtml = getBodyHtml(lang);
+// The reviews carousel sits just before the booking section (same as the English
+// homepage). Fail the build loudly if the marker goes missing or is duplicated.
+const bodyParts = bodyHtml.split(REVIEWS_SLOT);
+if (bodyParts.length !== 2) {
+  throw new Error(`/ar/: expected exactly one REVIEWS_SLOT marker in bodyHtml, found ${bodyParts.length - 1}`);
+}
+const [bodyBeforeReviews, bodyAfterReviews] = bodyParts;
 const schema = `
   {
     "@context": "https://schema.org",
@@ -155,8 +162,11 @@ const schema = `
     <script type="application/ld+json" set:html={schema} />
   </Fragment>
   <Header slot="body" active="home" />
-  <Fragment slot="body" set:html={bodyHtml} />
-  <GoogleReviewCta slot="body" />
+  <Fragment slot="body" set:html={bodyBeforeReviews} />
+  <div slot="body" style="padding: 72px 20px 0; margin-bottom: -72px;">
+    <ReviewsCarousel />
+  </div>
+  <Fragment slot="body" set:html={bodyAfterReviews} />
   <Footer
     slot="body"
     trails={{
