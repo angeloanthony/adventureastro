@@ -2,7 +2,7 @@
   "$schema": "astro-localization-gates/schemas/census-output.schema.json",
   "censusVersion": 1,
   "provenance": {
-    "measuredAt": "2026-12-10",
+    "measuredAt": "2026-12-14",
     "manifest": "sha256:2df4867cf2e086b57ae2b157eb496c5e6d4e54d261bc9620fece64b30901a7fc",
     "corpus": {
       "pages": {
@@ -16,10 +16,10 @@
         "pt": 77,
         "zh": 77
       },
-      "fingerprint": "sha256:dc9ca895126fcb578dea67e5c129448dfd4bb742d8e153e05193c5e11859105a"
+      "fingerprint": "sha256:4d42b09675948cdbe58a4f1c3fecb4aabb3830821872e138a782b42e54c93f09"
     },
     "engine": "astro-localization-gates@0.0.0+inrepo",
-    "invocation": "census phrase-count --phrases census/phrase-set.json --measured-at 2026-12-10"
+    "invocation": "census phrase-count --phrases census/phrase-set.json --measured-at 2026-12-14"
   },
   "facts": [
     {
@@ -85,7 +85,7 @@
         "phrase": "Dinosaur National Monument",
         "surface": "prose"
       },
-      "value": 504,
+      "value": 508,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
@@ -183,11 +183,11 @@
         "phrase": "Dinosaur National Monument",
         "surface": "prose"
       },
-      "value": 437,
+      "value": 441,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
-        "pagesWithPhrase": 61
+        "pagesWithPhrase": 62
       }
     },
     {
@@ -253,7 +253,7 @@
         "phrase": "Dinosaur National Monument",
         "surface": "prose"
       },
-      "value": 505,
+      "value": 509,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
@@ -323,7 +323,7 @@
         "phrase": "Dinosaur National Monument",
         "surface": "prose"
       },
-      "value": 505,
+      "value": 509,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
@@ -393,7 +393,7 @@
         "phrase": "Dinosaur National Monument",
         "surface": "prose"
       },
-      "value": 507,
+      "value": 511,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
@@ -435,7 +435,7 @@
         "phrase": "バーナル",
         "surface": "prose"
       },
-      "value": 2269,
+      "value": 2270,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
@@ -449,11 +449,11 @@
         "phrase": "公式情報をご確認ください",
         "surface": "prose"
       },
-      "value": 938,
+      "value": 933,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
-        "pagesWithPhrase": 50
+        "pagesWithPhrase": 49
       }
     },
     {
@@ -505,7 +505,7 @@
         "phrase": "Dinosaur National Monument",
         "surface": "prose"
       },
-      "value": 505,
+      "value": 509,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
@@ -575,7 +575,7 @@
         "phrase": "Dinosaur National Monument",
         "surface": "prose"
       },
-      "value": 560,
+      "value": 564,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
@@ -603,11 +603,11 @@
         "phrase": "官方渠道核实",
         "surface": "prose"
       },
-      "value": 944,
+      "value": 939,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
-        "pagesWithPhrase": 50
+        "pagesWithPhrase": 49
       }
     },
     {
@@ -617,7 +617,7 @@
         "phrase": "岩画",
         "surface": "prose"
       },
-      "value": 570,
+      "value": 571,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
@@ -645,7 +645,7 @@
         "phrase": "攻略",
         "surface": "prose"
       },
-      "value": 1547,
+      "value": 1546,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
@@ -673,7 +673,7 @@
         "phrase": "步道",
         "surface": "prose"
       },
-      "value": 1130,
+      "value": 1129,
       "extractor": "visibleText@1",
       "evidence": {
         "pages": 77,
