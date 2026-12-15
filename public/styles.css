@@ -1104,6 +1104,25 @@
   color: var(--charcoal);
 }
 
+/* Article links: the global reset (a { text-decoration: none; color: inherit; }) made links in
+   article text look like plain words. Plain links only; buttons and cards keep their own styles. */
+.article-body p a:not([class]),
+.article-body li a:not([class]),
+.article-body td a:not([class]) {
+  color: var(--burnt-orange);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.article-body p a:not([class]):hover,
+.article-body li a:not([class]):hover,
+.article-body td a:not([class]):hover {
+  text-decoration-thickness: 2px;
+}
+/* Tinted tip boxes: keep the text color there (the orange is below 4.5:1 on the tint); the underline marks the link. */
+.article-body .article-tip a:not([class]),
+.article-body .article-summary-box a:not([class]) { color: inherit; }
+
 /* Article Tables */
 .article-body .table-scroll {
   overflow-x: auto;
