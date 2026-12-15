@@ -122,7 +122,7 @@ export const bodyHtml = `
       <!-- Family Photo Section -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave and Trudy Wilson, owners of Adventure Tours Vernal, with their family" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave and Trudy Wilson, owners of Adventure Tours Vernal, with their family" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Meet the Wilson Family</h3>
             <p>Dave and Trudy Wilson with their four children and grandson</p>
@@ -330,7 +330,7 @@ const ES = `
       <!-- Sección Foto Familiar -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave y Trudy Wilson, propietarios de Adventure Tours Vernal, con su familia" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave y Trudy Wilson, propietarios de Adventure Tours Vernal, con su familia" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Conozca a la Familia Wilson</h3>
             <p>Dave y Trudy Wilson con sus cuatro hijos y su nieto</p>
@@ -538,7 +538,7 @@ const IT = `
       <!-- Sezione Foto di Famiglia -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave e Trudy Wilson, proprietari di Adventure Tours Vernal, con la loro famiglia" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave e Trudy Wilson, proprietari di Adventure Tours Vernal, con la loro famiglia" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Conosca la Famiglia Wilson</h3>
             <p>Dave e Trudy Wilson con i loro quattro figli e il nipote</p>
@@ -746,7 +746,7 @@ const PT = `
       <!-- Secção da Foto de Família -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave e Trudy Wilson, proprietários da Adventure Tours Vernal, com a família" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave e Trudy Wilson, proprietários da Adventure Tours Vernal, com a família" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Conhece a Família Wilson</h3>
             <p>Dave e Trudy Wilson com os quatro filhos e o neto</p>
@@ -954,7 +954,7 @@ const FR = `
       <!-- Section Photo de Famille -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave et Trudy Wilson, propriétaires d'Adventure Tours Vernal, avec leur famille" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave et Trudy Wilson, propriétaires d'Adventure Tours Vernal, avec leur famille" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Découvrez la Famille Wilson</h3>
             <p>Dave et Trudy Wilson avec leurs quatre enfants et leur petit-fils</p>
@@ -1162,7 +1162,7 @@ const DE = `
       <!-- Familienfoto-Bereich -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave und Trudy Wilson, Inhaber von Adventure Tours Vernal, mit ihrer Familie" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave und Trudy Wilson, Inhaber von Adventure Tours Vernal, mit ihrer Familie" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Lerne die Familie Wilson kennen</h3>
             <p>Dave und Trudy Wilson mit ihren vier Kindern und ihrem Enkel</p>
@@ -1370,7 +1370,7 @@ const JA = `
       <!-- 家族写真セクション -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Adventure Tours Vernalのオーナーである Dave Wilson と Trudy Wilson、そして家族" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Adventure Tours Vernalのオーナーである Dave Wilson と Trudy Wilson、そして家族" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Wilson一家のご紹介</h3>
             <p>Dave WilsonとTrudy Wilson、4人の子どもたち、そして孫</p>
@@ -1578,7 +1578,7 @@ const ZH = `
       <!-- Family Photo Section -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Adventure Tours Vernal 的老板 Dave Wilson 和 Trudy Wilson 与家人的合影" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Adventure Tours Vernal 的老板 Dave Wilson 和 Trudy Wilson 与家人的合影" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>认识 Wilson 一家</h3>
             <p>Dave 和 Trudy Wilson 与他们的四个孩子和外孙</p>
@@ -1805,7 +1805,7 @@ const AR = `
       <!-- قسم صورة العائلة -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave and Trudy Wilson مالكا شركة Adventure Tours Vernal مع عائلتهما" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave and Trudy Wilson مالكا شركة Adventure Tours Vernal مع عائلتهما" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>تعرّف على عائلة Wilson</h3>
             <p>Dave and Trudy Wilson مع أبنائهما الأربعة وحفيدهما</p>
