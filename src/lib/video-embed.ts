@@ -50,7 +50,8 @@ export interface AmbientOptions {
 
 /**
  * A decorative background loop: a self-hosted poster and nothing else. The player is
- * swapped in after `load` by the delegated listener in BaseLayout.astro.
+ * swapped in after `load` by the delegated listener in BaseLayout.astro — except on phones
+ * (max-width 768px), Save-Data browsers and prefers-reduced-motion, which keep the poster.
  *
  * NO WRAPPER, NO INLINE GEOMETRY — the four ambient containers are absolutely positioned
  * fills that already size their child to cover, so a wrapper or an inline `width:100%`

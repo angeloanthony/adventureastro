@@ -175,7 +175,7 @@ const showHreflang = available.length > 1;
     IT HONOURS prefers-reduced-motion, WHICH THE RAW IFRAMES NEVER DID. An autoplaying
     decorative loop is exactly what that setting is about. Those users keep the poster —
     a still frame of the same footage — so they lose nothing but the motion they asked
-    not to have.
+    not to have. Phones (max-width 768px) and Save-Data browsers keep the poster too.
 
     THE PLAYER IS aria-hidden AND UNFOCUSABLE. Today's raw iframes are neither: they sit
     in the tab order and announce an iframe title, which on the moab guide is English in
@@ -197,6 +197,14 @@ const showHreflang = available.length > 1;
       // by `node scripts/perf/browser-review.mjs <route>` and by nothing else here.
       var swap = function () {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // PHONES KEEP THE POSTER (owner decision 2026-12-15). The loop is decoration, and on
+        // a phone it costs YouTube's player plus a continuous video stream on a mobile
+        // connection for no information the still frame does not already give. 768px is
+        // the site's own mobile breakpoint (styles.css). Decided once, at swap time: a
+        // phone rotated to landscape afterwards keeps the poster, which is the cheap side.
+        if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) return;
+        // Same reasoning for any device whose user has asked the browser to save data.
+        if (navigator.connection && navigator.connection.saveData) return;
 
         var posters = document.querySelectorAll(SEL);
         for (var i = 0; i < posters.length; i++) {

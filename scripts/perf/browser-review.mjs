@@ -183,6 +183,10 @@ for (const route of routes) {
     const shotAfter = await page.screenshot();
 
     const reduced = mode === 'reduced-motion';
+    // Phones keep the poster too (owner decision 2026-12-15; BaseLayout skips the swap at
+    // max-width 768px). MOBILE is 390px wide, so it must NOT swap — asserted, not skipped,
+    // so the rule cannot regress silently in either direction.
+    const posterOnly = reduced || mode === 'mobile';
     for (let i = 0; i < atLoad.length; i++) {
       const a = atLoad[i], b = after[i] || {};
       const where = a.container;
@@ -194,8 +198,8 @@ for (const route of routes) {
       if (a.objectFit !== 'cover') note(route, mode, `${where}: object-fit is "${a.objectFit}", expected cover — an <img> defaults to fill and stretches`);
       if (a.ariaHidden !== 'true') note(route, mode, `${where}: decorative poster is not aria-hidden`);
 
-      if (reduced) {
-        if (b.tag !== 'IMG') note(route, mode, `${where}: swapped to <${b.tag}> despite prefers-reduced-motion`);
+      if (posterOnly) {
+        if (b.tag !== 'IMG') note(route, mode, `${where}: swapped to <${b.tag}> despite ${reduced ? 'prefers-reduced-motion' : 'a phone-width viewport'}`);
       } else {
         if (b.tag !== 'IFRAME') note(route, mode, `${where}: still <${b.tag}> after ${SWAP_WAIT}ms — the swap never fired`);
         if (b.tag === 'IFRAME') {
@@ -309,4 +313,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log('browser-review: ✔ poster at load · swap · no jump · reduced-motion · keyboard · console · no premature video requests');
+console.log('browser-review: ✔ poster at load · swap (desktop) · poster kept (phone, reduced-motion) · no jump · keyboard · console · no premature video requests');
