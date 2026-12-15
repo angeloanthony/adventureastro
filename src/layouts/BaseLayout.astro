@@ -71,8 +71,10 @@ const showHreflang = available.length > 1;
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
       <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
       <link rel="stylesheet" href="/styles.css" />
+      {/* Two icons, not three: favicon.svg was a 128px PNG wrapped in SVG (58 KB, no
+          vector data) duplicating logo1.webp (the same 128px image, 6 KB), and browsers
+          fetch every declared icon. The file stays in public/ for external links. */}
       <link rel="icon" href="/images/logo2.ico" sizes="any" />
-      <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
       <link rel="icon" type="image/webp" href="/images/logo1.webp" />
     </Fragment>
   )}

@@ -393,10 +393,10 @@ export const bodyHtml = `
       <h2>A glimpse of the terrain, scenery, and adventure waiting for you on the trails.</h2>
         <div class="photo-grid">
         <div class="photo-grid-item featured">
-          <img src="/images/Docs%20Beach.webp" alt="Doc's Beach guided UTV tour — Adventure Tours Vernal">
+          <img src="/images/Docs%20Beach.webp" alt="Doc's Beach guided UTV tour — Adventure Tours Vernal" loading="lazy" decoding="async">
         </div>
         <div class="photo-grid-item">
-          <img src="/images/Docs Beach 1.webp" alt="Doc's Beach off-road UTV trail Vernal Utah">
+          <img src="/images/Docs Beach 1.webp" alt="Doc's Beach off-road UTV trail Vernal Utah" loading="lazy" decoding="async">
         </div>
         
       </div>
@@ -432,27 +432,27 @@ export const bodyHtml = `
   <div class="other-trails-grid">
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/48.webp');"></div>
+      <div class="other-trail-img"><img src="/images/48.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Doc's Beach</h3><span>All Skill Levels</span><p>Sandy desert washes and open terrain down to the Green River corridor.</p></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/42a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/42a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Moonshine Arch</h3><span>Scenic &amp; Historic</span><p>Red rock canyons to a natural sandstone arch deep in the backcountry.</p></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/50a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/50a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Ashley Gorge</h3><span>Canyon Adventure</span><p>Towering sandstone walls framing a winding river valley.</p></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/51a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/51a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Outlaw Trail</h3><span>Historic Route</span><p>The canyon-country route once used by Butch Cassidy and the Wild Bunch.</p></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/52a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/52a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>Panoramic Views</span><p>A ridge-top climb with 360-degree views of Dinosaur Country.</p></div>
     </div>
 
@@ -784,10 +784,10 @@ const ES = `
       <h2>Un vistazo al terreno, el paisaje y la aventura que le esperan en los senderos.</h2>
         <div class="photo-grid">
         <div class="photo-grid-item featured">
-          <img src="/images/Docs%20Beach.webp" alt="Tour guiado en UTV por Doc's Beach — Adventure Tours Vernal">
+          <img src="/images/Docs%20Beach.webp" alt="Tour guiado en UTV por Doc's Beach — Adventure Tours Vernal" loading="lazy" decoding="async">
         </div>
         <div class="photo-grid-item">
-          <img src="/images/Docs Beach 1.webp" alt="Sendero todo terreno en UTV por Doc's Beach, Vernal Utah">
+          <img src="/images/Docs Beach 1.webp" alt="Sendero todo terreno en UTV por Doc's Beach, Vernal Utah" loading="lazy" decoding="async">
         </div>
 
       </div>
@@ -822,27 +822,27 @@ const ES = `
   <div class="other-trails-grid">
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/48.webp');"></div>
+      <div class="other-trail-img"><img src="/images/48.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Doc's Beach</h3><span>Todos los Niveles</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/42a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/42a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Moonshine Arch</h3><span>Escénico e Histórico</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/50a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/50a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Ashley Gorge</h3><span>Aventura en Cañón</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/51a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/51a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Outlaw Trail</h3><span>Ruta Histórica</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/52a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/52a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>Vistas Panorámicas</span></div>
     </div>
 
@@ -1152,10 +1152,10 @@ const IT = `
       <h2>Uno sguardo al terreno, al paesaggio e all'avventura che La attendono sui sentieri.</h2>
         <div class="photo-grid">
         <div class="photo-grid-item featured">
-          <img src="/images/Docs%20Beach.webp" alt="Tour guidato in UTV a Doc's Beach — Adventure Tours Vernal">
+          <img src="/images/Docs%20Beach.webp" alt="Tour guidato in UTV a Doc's Beach — Adventure Tours Vernal" loading="lazy" decoding="async">
         </div>
         <div class="photo-grid-item">
-          <img src="/images/Docs Beach 1.webp" alt="Sentiero UTV fuoristrada a Doc's Beach, Vernal Utah">
+          <img src="/images/Docs Beach 1.webp" alt="Sentiero UTV fuoristrada a Doc's Beach, Vernal Utah" loading="lazy" decoding="async">
         </div>
 
       </div>
@@ -1190,27 +1190,27 @@ const IT = `
   <div class="other-trails-grid">
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/48.webp');"></div>
+      <div class="other-trail-img"><img src="/images/48.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Doc's Beach</h3><span>Tutti i Livelli</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/42a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/42a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Moonshine Arch</h3><span>Panoramico e Storico</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/50a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/50a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Ashley Gorge</h3><span>Avventura nel Canyon</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/51a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/51a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Outlaw Trail</h3><span>Percorso Storico</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/52a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/52a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>Vedute Panoramiche</span></div>
     </div>
 
@@ -1521,10 +1521,10 @@ const PT = `
       <h2>Um vislumbre do terreno, da paisagem e da aventura que te esperam nos trilhos.</h2>
         <div class="photo-grid">
         <div class="photo-grid-item featured">
-          <img src="/images/Docs%20Beach.webp" alt="Tour guiado de UTV em Doc's Beach — Adventure Tours Vernal">
+          <img src="/images/Docs%20Beach.webp" alt="Tour guiado de UTV em Doc's Beach — Adventure Tours Vernal" loading="lazy" decoding="async">
         </div>
         <div class="photo-grid-item">
-          <img src="/images/Docs Beach 1.webp" alt="Trilho de UTV todo-o-terreno em Doc's Beach, Vernal Utah">
+          <img src="/images/Docs Beach 1.webp" alt="Trilho de UTV todo-o-terreno em Doc's Beach, Vernal Utah" loading="lazy" decoding="async">
         </div>
 
       </div>
@@ -1559,27 +1559,27 @@ const PT = `
   <div class="other-trails-grid">
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/48.webp');"></div>
+      <div class="other-trail-img"><img src="/images/48.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Doc's Beach</h3><span>Todos os Níveis</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/42a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/42a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Moonshine Arch</h3><span>Panorâmico e Histórico</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/50a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/50a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Ashley Gorge</h3><span>Aventura no Canyon</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/51a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/51a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Outlaw Trail</h3><span>Rota Histórica</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/52a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/52a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>Vistas Panorâmicas</span></div>
     </div>
 
@@ -1885,10 +1885,10 @@ const FR = `
       <h2>Un aperçu du terrain, du paysage et de l'aventure qui vous attendent sur les sentiers.</h2>
         <div class="photo-grid">
         <div class="photo-grid-item featured">
-          <img src="/images/Docs%20Beach.webp" alt="Tour guidé en UTV à Doc's Beach — Adventure Tours Vernal">
+          <img src="/images/Docs%20Beach.webp" alt="Tour guidé en UTV à Doc's Beach — Adventure Tours Vernal" loading="lazy" decoding="async">
         </div>
         <div class="photo-grid-item">
-          <img src="/images/Docs Beach 1.webp" alt="Sentier UTV hors-piste à Doc's Beach, Vernal Utah">
+          <img src="/images/Docs Beach 1.webp" alt="Sentier UTV hors-piste à Doc's Beach, Vernal Utah" loading="lazy" decoding="async">
         </div>
 
       </div>
@@ -1923,27 +1923,27 @@ const FR = `
   <div class="other-trails-grid">
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/48.webp');"></div>
+      <div class="other-trail-img"><img src="/images/48.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Doc's Beach</h3><span>Tous Niveaux</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/42a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/42a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Moonshine Arch</h3><span>Pittoresque et Historique</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/50a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/50a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Ashley Gorge</h3><span>Aventure en Canyon</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/51a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/51a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Outlaw Trail</h3><span>Itinéraire Historique</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/52a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/52a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>Vues Panoramiques</span></div>
     </div>
 
@@ -2256,10 +2256,10 @@ const DE = `
       <h2>Ein Einblick in das Gelände, die Landschaft und das Abenteuer, das auf den Pisten auf dich wartet.</h2>
         <div class="photo-grid">
         <div class="photo-grid-item featured">
-          <img src="/images/Docs%20Beach.webp" alt="Geführte UTV-Tour am Doc's Beach — Adventure Tours Vernal">
+          <img src="/images/Docs%20Beach.webp" alt="Geführte UTV-Tour am Doc's Beach — Adventure Tours Vernal" loading="lazy" decoding="async">
         </div>
         <div class="photo-grid-item">
-          <img src="/images/Docs Beach 1.webp" alt="Doc's Beach Offroad-UTV-Piste, Vernal Utah">
+          <img src="/images/Docs Beach 1.webp" alt="Doc's Beach Offroad-UTV-Piste, Vernal Utah" loading="lazy" decoding="async">
         </div>
 
       </div>
@@ -2294,27 +2294,27 @@ const DE = `
   <div class="other-trails-grid">
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/48.webp');"></div>
+      <div class="other-trail-img"><img src="/images/48.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Doc's Beach</h3><span>Alle Erfahrungsstufen</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/42a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/42a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Moonshine Arch</h3><span>Landschaftlich &amp; Historisch</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/50a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/50a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Ashley Gorge</h3><span>Canyon-Abenteuer</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/51a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/51a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Outlaw Trail</h3><span>Historische Route</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/52a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/52a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>Panoramablicke</span></div>
     </div>
 
@@ -2620,10 +2620,10 @@ const JA = `
       <h2>トレイルであなたを待つ地形、風景、そして冒険をひと目でご紹介します。</h2>
         <div class="photo-grid">
         <div class="photo-grid-item featured">
-          <img src="/images/Docs%20Beach.webp" alt="Doc's Beachのガイド付きUTVツアー — Adventure Tours Vernal">
+          <img src="/images/Docs%20Beach.webp" alt="Doc's Beachのガイド付きUTVツアー — Adventure Tours Vernal" loading="lazy" decoding="async">
         </div>
         <div class="photo-grid-item">
-          <img src="/images/Docs Beach 1.webp" alt="Doc's BeachのオフロードUTVトレイル、ユタ州バーナル">
+          <img src="/images/Docs Beach 1.webp" alt="Doc's BeachのオフロードUTVトレイル、ユタ州バーナル" loading="lazy" decoding="async">
         </div>
 
       </div>
@@ -2658,27 +2658,27 @@ const JA = `
   <div class="other-trails-grid">
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/48.webp');"></div>
+      <div class="other-trail-img"><img src="/images/48.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Doc's Beach</h3><span>全レベル対応</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/42a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/42a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Moonshine Arch</h3><span>絶景 &amp; 歴史</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/50a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/50a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Ashley Gorge</h3><span>峡谷の冒険</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/51a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/51a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Outlaw Trail</h3><span>歴史ある道</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/52a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/52a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>パノラマの眺め</span></div>
     </div>
 
@@ -2984,10 +2984,10 @@ const ZH = `
       <h2>抢先一览越野路线上等待你的地形、风景与冒险。</h2>
         <div class="photo-grid">
         <div class="photo-grid-item featured">
-          <img src="/images/Docs%20Beach.webp" alt="Doc's Beach 的 UTV 导览游 — Adventure Tours Vernal">
+          <img src="/images/Docs%20Beach.webp" alt="Doc's Beach 的 UTV 导览游 — Adventure Tours Vernal" loading="lazy" decoding="async">
         </div>
         <div class="photo-grid-item">
-          <img src="/images/Docs Beach 1.webp" alt="Doc's Beach 越野 UTV 路线，Vernal，犹他州">
+          <img src="/images/Docs Beach 1.webp" alt="Doc's Beach 越野 UTV 路线，Vernal，犹他州" loading="lazy" decoding="async">
         </div>
 
       </div>
@@ -3022,27 +3022,27 @@ const ZH = `
   <div class="other-trails-grid">
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/48.webp');"></div>
+      <div class="other-trail-img"><img src="/images/48.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Doc's Beach</h3><span>适合所有水平</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/42a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/42a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Moonshine Arch</h3><span>风景 &amp; 历史</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/50a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/50a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Ashley Gorge</h3><span>峡谷冒险</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/51a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/51a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Outlaw Trail</h3><span>历史路线</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/52a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/52a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>全景视野</span></div>
     </div>
 
@@ -3362,10 +3362,10 @@ const AR = `
       <h2>لمحة عن التضاريس والمشاهد والمغامرة التي تنتظرك على المسارات.</h2>
         <div class="photo-grid">
         <div class="photo-grid-item featured">
-          <img src="/images/Docs%20Beach.webp" alt="جولة UTV مُرشَدة في مسار Doc's Beach — Adventure Tours Vernal">
+          <img src="/images/Docs%20Beach.webp" alt="جولة UTV مُرشَدة في مسار Doc's Beach — Adventure Tours Vernal" loading="lazy" decoding="async">
         </div>
         <div class="photo-grid-item">
-          <img src="/images/Docs Beach 1.webp" alt="مسار UTV الوعر في Doc's Beach بمنطقة Vernal في يوتا">
+          <img src="/images/Docs Beach 1.webp" alt="مسار UTV الوعر في Doc's Beach بمنطقة Vernal في يوتا" loading="lazy" decoding="async">
         </div>
         
       </div>
@@ -3400,27 +3400,27 @@ const AR = `
   <div class="other-trails-grid">
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/48.webp');"></div>
+      <div class="other-trail-img"><img src="/images/48.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Doc's Beach</h3><span>لجميع المستويات</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/42a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/42a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Moonshine Arch</h3><span>مناظر وتاريخ</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/50a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/50a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Ashley Gorge</h3><span>مغامرة أخدود</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/51a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/51a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Outlaw Trail</h3><span>طريق تاريخي</span></div>
     </div>
 
     <div class="other-trail-card">
-      <div class="other-trail-img" style="background-image:url('/images/52a.webp');"></div>
+      <div class="other-trail-img"><img src="/images/52a.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="other-trail-info"><h3>Asphalt Ridge</h3><span>إطلالات بانورامية</span></div>
     </div>
 
