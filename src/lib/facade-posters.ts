@@ -38,6 +38,32 @@
 // 350 KB median. There is no runtime fallback ON PURPOSE: renderFacade throws for an
 // unregistered id, so a new placement cannot quietly start hotlinking again.
 
+// NON-YOUTUBE CLICK-TO-PLAY EMBEDS. Same contract as the YouTube posters above: a
+// self-hosted still, and no request to the provider until the visitor activates it.
+//
+// The nps.gov player is the reason this exists. Its embed page boots video.js against
+// 360p-1080p MP4s (the 720p source alone is 56 MB) and, despite `preload="metadata"`,
+// the browser buffered ~24 MB of it on every homepage load before anyone pressed play.
+// Gate 4m is YouTube-shaped and never saw it (V1-video-facade.md §1.3a).
+//
+// The poster is NPS's own poster frame for the clip (1280x720 PNG, 2.2 MB, public-domain
+// U.S. Government work), converted once to webp. Keys are permanent identifiers, not
+// derived from the URL, so a provider URL change edits one line here.
+export interface IframeEmbed {
+  /** The provider's embed URL, loaded only on activation. https only. */
+  readonly src: string;
+  readonly poster: string;
+}
+
+export const IFRAME_EMBEDS = {
+  'nps-dino-CD297DBD': {
+    src: 'https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221',
+    poster: '/images/facade-nps-CD297DBD.webp',
+  },
+} as const satisfies Record<string, IframeEmbed>;
+
+export type IframeEmbedKey = keyof typeof IFRAME_EMBEDS;
+
 export const FACADE_POSTERS: Record<string, string> = {
   // homepage — hero, then the three feature cards
   'eFfvKxkiyzU': '/images/facade-eFfvKxkiyzU.webp',

@@ -25,7 +25,7 @@
 // B-5a spent a commit removing. §2's invariant stays literally true — one place emits a
 // YouTube embed — and gate 4l still greps for raw `youtube.com/embed` in `src/`.
 import { AMBIENT_CLIPS, type AmbientClipKey } from './ambient-clips';
-import { FACADE_POSTERS } from './facade-posters';
+import { FACADE_POSTERS, IFRAME_EMBEDS, type IframeEmbedKey } from './facade-posters';
 import { t } from './ui';
 
 // Attribute-escaping, because these functions build markup as text. The component form
@@ -150,6 +150,47 @@ export function renderFacade({ videoId, title, lang = 'en', overlayText, class: 
     `<span class="play-overlay-content">` +
     `<span class="play-icon-circle" aria-hidden="true">&#9654;</span>` +
     (overlayText ? `<span class="play-overlay-text">${attr(overlayText)}</span>` : '') +
+    `</span>` +
+    `</button>`
+  );
+}
+
+export interface IframeFacadeOptions {
+  /** A key of IFRAME_EMBEDS. The registry, not the caller, owns the provider URL. */
+  embed: IframeEmbedKey;
+  /** Human title. The accessible name of the play control and the iframe's title. */
+  title: string;
+  lang?: string;
+  class?: string;
+}
+
+/**
+ * A click-to-play facade for a NON-YouTube player (today: the nps.gov video on every
+ * homepage). Same markup and classes as renderFacade, so it inherits the same design and
+ * the same box; a different data attribute, because activation builds a different URL.
+ *
+ *   data-iframe-facade  the behavioural hook (BaseLayout's delegated listener)
+ *   data-iframe-src     the provider URL, loaded only on activation
+ *
+ * No data-video-id: gate 4m records YouTube identity, and claiming one here would be false.
+ */
+export function renderIframeFacade({ embed, title, lang = 'en', class: className }: IframeFacadeOptions): string {
+  const entry = IFRAME_EMBEDS[embed];
+  if (!entry) {
+    throw new Error(
+      `renderIframeFacade: unknown embed "${embed}" — known embeds are ${Object.keys(IFRAME_EMBEDS).join(', ')}`,
+    );
+  }
+  if (!entry.src.startsWith('https://')) {
+    throw new Error(`renderIframeFacade: "${embed}" src must be https, got ${entry.src}`);
+  }
+  return (
+    `<button type="button" class="${attr(cls('video-play-overlay', 'iframe-facade', className))}"` +
+    ` data-iframe-facade="${attr(embed)}" data-iframe-src="${attr(entry.src)}"` +
+    ` aria-label="${attr(t('a11y.playVideo', lang, { title }))}">` +
+    `<img class="video-thumbnail" src="${attr(entry.poster)}" alt="" loading="lazy" decoding="async" width="1280" height="720">` +
+    `<span class="play-overlay-content">` +
+    `<span class="play-icon-circle" aria-hidden="true">&#9654;</span>` +
     `</span>` +
     `</button>`
   );

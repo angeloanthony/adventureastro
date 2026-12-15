@@ -19,7 +19,7 @@ import { renderGallery } from "./home-gallery";
 // is a `set:html` string export, so an Astro component inside it would render as inert
 // text. src/lib/video-embed.ts is the single implementation of both placements; the
 // .astro components in components/content/ are thin wrappers over the same functions.
-import { renderAmbient, renderFacade } from "../lib/video-embed";
+import { renderAmbient, renderFacade, renderIframeFacade } from "../lib/video-embed";
 
 // The homepage carousel, hoisted out of the eight locale blocks (B-5a).
 // Byte-identical in all eight before this change and interpolated verbatim
@@ -209,7 +209,7 @@ export const bodyHtml = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'en', title: 'Evidence of Ancient Civilization' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Evidence of Ancient Civilization</h3>
@@ -417,7 +417,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/booking/'">Book Your Ride Now</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -647,7 +646,7 @@ const ES = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'es', title: 'Evidencia de Civilización Antigua' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Evidencia de Civilización Antigua</h3>
@@ -855,7 +854,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/es/booking/'">Reserve Su Recorrido Ahora</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1085,7 +1083,7 @@ const IT = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'it', title: 'Testimonianze di Civiltà Antica' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Testimonianze di Civiltà Antica</h3>
@@ -1293,7 +1291,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/it/booking/'">Prenoti Il Suo Giro Ora</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1523,7 +1520,7 @@ const PT = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'pt', title: 'Vestígios de Civilização Antiga' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Vestígios de Civilização Antiga</h3>
@@ -1731,7 +1728,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/pt/booking/'">Reserva o Teu Passeio Agora</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1961,7 +1957,7 @@ const FR = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'fr', title: 'Témoignages de Civilisation Ancienne' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Témoignages de Civilisation Ancienne</h3>
@@ -2169,7 +2165,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/fr/booking/'">Réservez Votre Sortie Maintenant</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -2399,7 +2394,7 @@ const DE = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'de', title: 'Spuren einer alten Zivilisation' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Spuren einer alten Zivilisation</h3>
@@ -2607,7 +2602,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/de/booking/'">Jetzt deine Tour buchen</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -2837,7 +2831,7 @@ const JA = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'ja', title: '古代文明の痕跡' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">古代文明の痕跡</h3>
@@ -3045,7 +3039,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/ja/booking/'">今すぐ予約する</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -3285,7 +3278,7 @@ const ZH = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'zh', title: '古代文明的印记' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">古代文明的印记</h3>
@@ -3493,7 +3486,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/booking/'">立即预订你的行程</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -3632,26 +3624,14 @@ const AR = `
   <!-- Hero Section -->
   <div class="hero">
     <div class="trail-hero-video-bg">
-  <iframe
-    src="https://www.youtube.com/embed/BHOABkrNnnE?autoplay=1&mute=1&loop=1&playlist=BHOABkrNnnE&controls=0&showinfo=0&rel=0&playsinline=1"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+  ${renderAmbient({ clip: 'home-hero' })}
 </div>
     <div class="hero-overlay"></div>
 
     <div class="hero-video-wrapper">
       <div class="video-frame-3d">
         <div class="video-frame-inner">
-          <div class="video-play-overlay" id="videoPlayOverlay" onclick="playHeroVideo()">
-            <img src="https://img.youtube.com/vi/eFfvKxkiyzU/maxresdefault.jpg" alt="شاهد Adventure Tours Vernal على أرض الواقع — جولات UTV مُرشَدة في Vernal بولاية يوتا" class="video-thumbnail">
-            <div class="play-overlay-content">
-              <div class="play-icon-circle">▶</div>
-              <span class="play-overlay-text">اضغط لمشاهدة الفيديو</span>
-            </div>
-          </div>
-          <div id="heroVideoContainer"></div>
+          ${renderFacade({ videoId: 'eFfvKxkiyzU', lang: 'ar', title: 'شاهد Adventure Tours Vernal على أرض الواقع — جولات UTV مُرشَدة في Vernal بولاية يوتا', overlayText: 'اضغط لمشاهدة الفيديو' })}
         </div>
       </div>
     </div>
@@ -3741,7 +3721,7 @@ const AR = `
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=CMj5hK0r2l5GeKFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'ar', title: 'Dinosaur National Monument' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Dinosaur National Monument</h3>
@@ -3750,7 +3730,7 @@ const AR = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'ar', title: 'آثار حضارة قديمة' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">آثار حضارة قديمة</h3>
@@ -3759,7 +3739,7 @@ const AR = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/2fdxwBHky_Y?si=Mio585KlceDKRTHT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: '2fdxwBHky_Y', lang: 'ar', title: 'مسارات خفية' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">مسارات خفية</h3>
@@ -3768,7 +3748,7 @@ const AR = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/hmKWG8GZBiw?si=Nq5dULfRSYvpRsAQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'hmKWG8GZBiw', lang: 'ar', title: 'أقواس صخرية خلابة' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">أقواس صخرية خلابة</h3>
@@ -3958,7 +3938,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/ar/booking/'">احجز جولتك الآن</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -4013,11 +3992,6 @@ ${HOME_CAROUSEL_JS}
     window.addEventListener('scroll', updateActiveNavLink);
     window.addEventListener('load', updateActiveNavLink);
 
-    // Hero video play
-    function playHeroVideo() {
-      document.getElementById('videoPlayOverlay').classList.add('hidden');
-      document.getElementById('heroVideoContainer').innerHTML = '<iframe src="https://www.youtube.com/embed/eFfvKxkiyzU?si=rAXO-MccKZ1-6GgK&autoplay=1" title="Adventure Tours Vernal — Guided UTV Tours in Vernal Utah" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
   </script>
 
 

@@ -1701,12 +1701,7 @@ const AR = `
 <!-- قسم الواجهة — العنوان الرئيسي وثيق الصلة بالكلمات المفتاحية مع الحفاظ على نبرة العلامة -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
   <div class="about-hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/LsqbwVkwrbw?autoplay=1&mute=1&loop=1&playlist=LsqbwVkwrbw&controls=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'about-hero' })}
   </div>
   <div class="about-hero-overlay"></div>
   <div class="about-hero-content">
@@ -1735,13 +1730,7 @@ const AR = `
               <p>أخاديد خلابة من الصخر الأحمر ومياه صافية</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/tktE4GbS9gQ?si=PwYv9yMUs-yYAM4U"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'tktE4GbS9gQ', lang: 'ar', title: 'Flaming Gorge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1751,13 +1740,7 @@ const AR = `
               <p>طبقات أحافير قديمة ومشاهد ما قبل التاريخ</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=OYkfE56RP_uMcHoF"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'ar', title: 'Dinosaur Monument' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1767,13 +1750,7 @@ const AR = `
               <p>وجهة عالمية المستوى للتجديف والصيد</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/p05cObabbjg?si=gjsw6MKCJHx6s6Vq"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'p05cObabbjg', lang: 'ar', title: 'Green River' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1783,13 +1760,7 @@ const AR = `
               <p>آلاف السنين من تاريخ السكان الأصليين</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/fwzaXWfuFdk?si=Xt1_DCIPRzqx7QDL"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'fwzaXWfuFdk', lang: 'ar', title: 'النقوش الصخرية القديمة' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1799,13 +1770,7 @@ const AR = `
               <p>قمم شامخة وبرّية جبلية عالية</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/AanVVzP0_oM?si=5GOFOiI5MBc5dm1D"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'AanVVzP0_oM', lang: 'ar', title: 'جبال Uintah' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1815,13 +1780,7 @@ const AR = `
               <p>تشكيلات صخرية من عالم آخر وجمال صحراوي</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/m64J-ovzTf4?si=FLULmmhzbq8zDzV2"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'm64J-ovzTf4', lang: 'ar', title: 'Fantasy Canyon' })}
             </div>
           </div>
         </div>

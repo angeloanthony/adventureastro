@@ -256,6 +256,28 @@ const showHreflang = available.length > 1;
     (function () {
       document.addEventListener('click', function (e) {
         if (!e.target || !e.target.closest) return;
+
+        // Non-YouTube facade (renderIframeFacade — today the nps.gov video). Same swap,
+        // same focus handling; the provider URL comes from the registry via the markup.
+        var ifb = e.target.closest('button[data-iframe-facade]');
+        if (ifb) {
+          var src = ifb.getAttribute('data-iframe-src') || '';
+          if (src.indexOf('https://') !== 0) return;
+          var nf = document.createElement('iframe');
+          nf.src = src;
+          nf.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+          nf.setAttribute('allowfullscreen', '');
+          nf.setAttribute('frameborder', '0');
+          nf.setAttribute('title', ifb.getAttribute('aria-label') || '');
+          nf.setAttribute('tabindex', '-1');
+          nf.className = 'yt-facade-player';
+          var p = ifb.parentNode;
+          if (!p) return;
+          p.replaceChild(nf, ifb);
+          try { nf.focus(); } catch (err) { /* courtesy */ }
+          return;
+        }
+
         var btn = e.target.closest('button[data-yt-facade]');
         if (!btn) return;
         var id = btn.getAttribute('data-yt-facade');
