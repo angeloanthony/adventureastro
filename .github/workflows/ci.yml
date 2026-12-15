@@ -5,6 +5,7 @@
 # ordering is load-bearing and mirrors package.json:
 #
 #   gate 4j  — source-level, no dist/ dependency, so it fails in seconds
+#   gate 4l  — source-level too: no hardcoded YouTube id outside src/lib/video-embed.ts
 #   check    — types
 #   build    — astro build (~4 min)
 #   dist gates — validate-site, 4f, 4h, 4i, 4g, all against rendered output
@@ -63,6 +64,12 @@ jobs:
       # after it. See the header of gate-4j-gallery-parity.mjs.
       - name: Gate 4j — gallery locale parity (source)
         run: npm run gate:4j
+
+      # V-1: one authority for YouTube embedding. A raw <iframe> with a video id in
+      # any .ts/.astro/.mdx file boots a player before the visitor does anything and
+      # passes every other gate. See the header of gate-4l-embed-authority.mjs.
+      - name: Gate 4l — YouTube embed authority (source)
+        run: npm run gate:4l
 
       - name: Type check
         run: npm run check
