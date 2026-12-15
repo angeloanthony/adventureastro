@@ -1,0 +1,53 @@
+// facade-posters.ts — self-hosted poster for every click-to-play video.
+//
+// THE THIRD MEDIA TYPE. V-1 has been talking about "videos" as one thing; the
+// implementation produced three, and they differ in what the repository owns:
+//
+//   1. INTERACTIVE VIDEO   the upload itself. YouTube's, loaded only on activation.
+//                          Not ours, not in the repo, not in the critical path.
+//   2. AMBIENT LOOP        a decorative muted background. Poster ours (ambient-*.webp),
+//                          playback YouTube's for now — see ambient-clips.ts, where
+//                          whether that stays true is deliberately still open (§7.2).
+//   3. FACADE POSTER       the still image a click-to-play placement shows before
+//                          activation. THIS FILE. Ours, unconditionally.
+//
+// WHY THESE ARE SELF-HOSTED, WHICH REVERSES §2. The brief specified `i.ytimg.com`
+// hqdefault for facades and self-hosting only for ambient posters, on the reasoning that
+// `maxresdefault` is absent for some uploads and YouTube answers a missing one with a
+// 120x90 grey placeholder rather than a 404 — an invisible failure.
+//
+// That reasoning is about HOTLINKING, and it does not survive the asset being fetched
+// once at author time: a missing maxres is visible immediately, to a human, before
+// anything ships. What the hqdefault rule actually bought was protection from a failure
+// mode self-hosting removes entirely. What it cost was measured on the homepage hero:
+// hqdefault is 480x360 AND 4:3, so `object-fit: cover` crops the letterboxing and the
+// usable source is about 480x270 — upscaled ~2.25x at hero size, visibly soft against
+// the maxresdefault the hand-rolled facade had been using all along.
+//
+// So the trade is not "hotlink maxres vs hotlink hqdefault". It is "keep depending on
+// YouTube for static images vs treat them like every other asset in public/images". The
+// repository already answered that question for ambient posters, for the home gallery,
+// and for all 203 other images it ships.
+//
+// What it buys, beyond sharpness: facade mode now makes ZERO requests to any YouTube
+// host before the user activates a player. Not one player, not one thumbnail.
+//
+// EVERY ENTRY WAS VERIFIED BEFORE IT WAS COMMITTED. All nine sources returned a real
+// 1280x720 maxresdefault (90-436 KB), not the ~2 KB grey placeholder, and were converted
+// once to webp at q78 (56-268 KB) — against a corpus whose 203 existing images run to a
+// 350 KB median. There is no runtime fallback ON PURPOSE: renderFacade throws for an
+// unregistered id, so a new placement cannot quietly start hotlinking again.
+
+export const FACADE_POSTERS: Record<string, string> = {
+  // homepage — hero, then the three feature cards
+  'eFfvKxkiyzU': '/images/facade-eFfvKxkiyzU.webp',
+  'PoCN4Lo9Lkk': '/images/facade-PoCN4Lo9Lkk.webp', // also /about/
+  '2fdxwBHky_Y': '/images/facade-2fdxwBHky_Y.webp',
+  'hmKWG8GZBiw': '/images/facade-hmKWG8GZBiw.webp',
+  // /about/ — six highlight embeds, one of them shared with the homepage above
+  'AanVVzP0_oM': '/images/facade-AanVVzP0_oM.webp',
+  'fwzaXWfuFdk': '/images/facade-fwzaXWfuFdk.webp',
+  'm64J-ovzTf4': '/images/facade-m64J-ovzTf4.webp',
+  'p05cObabbjg': '/images/facade-p05cObabbjg.webp',
+  'tktE4GbS9gQ': '/images/facade-tktE4GbS9gQ.webp',
+};

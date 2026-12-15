@@ -161,6 +161,129 @@ const showHreflang = available.length > 1;
       });
     })();
   </script>
+
+  <!--
+    V-1 Phase B — ambient loop swap-in. ONE delegated script for the whole document, for
+    the reason AmbientVideo.astro states: this project ships zero JS bundles, every script
+    is `is:inline`, so a script inside the component would be duplicated once per instance.
+
+    IT RUNS AFTER `load`, DELIBERATELY. The poster is the LCP element; booting a player
+    before the page has finished loading would hand the metric straight back to the thing
+    V-1 exists to defer. Nothing here is user-visible, so `requestIdleCallback` is the
+    right waiting room and a timeout is the fallback for browsers without it.
+
+    IT HONOURS prefers-reduced-motion, WHICH THE RAW IFRAMES NEVER DID. An autoplaying
+    decorative loop is exactly what that setting is about. Those users keep the poster —
+    a still frame of the same footage — so they lose nothing but the motion they asked
+    not to have.
+
+    THE PLAYER IS aria-hidden AND UNFOCUSABLE. Today's raw iframes are neither: they sit
+    in the tab order and announce an iframe title, which on the moab guide is English in
+    seven locales. A decorative element should be none of those things.
+  -->
+  <script is:inline>
+    (function () {
+      var SEL = 'img.ambient-video[data-video-id]';
+
+      // NO EARLY EXIT HERE, AND THIS IS A CONTRACT, NOT A PREFERENCE.
+      // This script is `is:inline` in <head>: it executes during head parsing, before
+      // <body> exists. Any `document.querySelector` guard at THIS level matches nothing
+      // on all 620 pages, returns, and disables the swap everywhere -- which is precisely
+      // what shipped, passing `astro check`, all nine gates and every structural
+      // assertion, because the document was perfect and the defect was in when code ran.
+      // The query belongs inside `swap()`, after `load`, where an empty result is already
+      // a zero-iteration loop and a guard buys nothing.
+      // Stated for the component too, in AmbientVideo.astro's lifecycle section; caught
+      // by `node scripts/perf/browser-review.mjs <route>` and by nothing else here.
+      var swap = function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        var posters = document.querySelectorAll(SEL);
+        for (var i = 0; i < posters.length; i++) {
+          var img = posters[i];
+          var id = img.getAttribute('data-video-id');
+          if (!id) continue;
+
+          var f = document.createElement('iframe');
+          // Canonical parameter set. The corpus spelled these four different ways across
+          // the four families (`showinfo`, `modestbranding`, a stray `si=`); the component
+          // owning the mechanism is what makes one spelling possible. `playlist=<id>` is
+          // not redundant — `loop=1` is a no-op without it on a single video.
+          f.src = 'https://www.youtube.com/embed/' + id +
+            '?autoplay=1&mute=1&loop=1&playlist=' + id +
+            '&controls=0&rel=0&playsinline=1&enablejsapi=1';
+          f.setAttribute('allow', 'autoplay; encrypted-media');
+          f.setAttribute('frameborder', '0');
+          f.setAttribute('aria-hidden', 'true');
+          f.setAttribute('tabindex', '-1');
+          f.className = img.className;
+
+          if (img.parentNode) img.parentNode.replaceChild(f, img);
+        }
+      };
+
+      var start = function () {
+        if (window.requestIdleCallback) window.requestIdleCallback(swap, { timeout: 3000 });
+        else window.setTimeout(swap, 1200);
+      };
+
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start);
+    })();
+  </script>
+
+  <!--
+    V-1 Phase B 2/4 — click-to-play facade activation. One delegated listener for every
+    facade on the page, for the same reason the ambient swap is one: an `is:inline` script
+    inside the component would be duplicated once per instance, which on /utv/ means 21
+    copies. Delegation also means a facade added later needs no new script.
+
+    THE SAME LIFECYCLE RULE APPLIES HERE. This runs during head parsing, before <body>
+    exists, so it registers a listener on `document` and queries nothing at this level.
+    The ambient block above documents what happens when that rule is broken.
+
+    ACTIVATION REPLACES THE BUTTON IN PLACE, which is what makes double-activation
+    structurally impossible rather than guarded against: after the swap the button is no
+    longer in the document, so a second click has nothing to match. No `dataset.activated`
+    flag, no removeEventListener.
+
+    FOCUS IS MOVED TO THE PLAYER. The button the user activated ceases to exist, and
+    leaving focus on a removed node sends it to <body> — which silently drops a keyboard
+    user back to the top of the page. The iframe takes tabindex="-1" so it is focusable
+    programmatically without being inserted into the tab order twice.
+  -->
+  <script is:inline>
+    (function () {
+      document.addEventListener('click', function (e) {
+        if (!e.target || !e.target.closest) return;
+        var btn = e.target.closest('button[data-yt-facade]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-yt-facade');
+        if (!id) return;
+
+        // `autoplay=1` is correct here and only here: this is a user-initiated activation,
+        // so it is not autoplay in the sense the policy cares about. `enablejsapi=1` lets
+        // GA4 collect video_start and the 25/50/75/100 progress events natively — they are
+        // GA4-RESERVED NAMES, so nothing in this repo may send them as custom events
+        // (V0-analytics-contract.md).
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube.com/embed/' + id +
+          '?autoplay=1&rel=0&playsinline=1&enablejsapi=1';
+        f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        f.setAttribute('allowfullscreen', '');
+        f.setAttribute('frameborder', '0');
+        f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        f.setAttribute('title', btn.getAttribute('aria-label') || '');
+        f.setAttribute('tabindex', '-1');
+        f.className = 'yt-facade-player';
+
+        var parent = btn.parentNode;
+        if (!parent) return;
+        parent.replaceChild(f, btn);
+        try { f.focus(); } catch (err) { /* focus is a courtesy, not a requirement */ }
+      });
+    })();
+  </script>
 </head>
 <body class={bodyClass}>
   <slot name="body" />
