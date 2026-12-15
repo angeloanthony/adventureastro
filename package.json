@@ -40,7 +40,8 @@
   "dependencies": {
     "@astrojs/mdx": "^6.0.3",
     "@astrojs/sitemap": "^3.7.0",
-    "astro": "^6.4.4"
+    "astro": "^6.4.4",
+    "sharp": "0.34.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
