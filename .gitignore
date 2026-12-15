@@ -4,5 +4,7 @@ dist/
 .DS_Store
 *.log
 
-# Homepage gallery variants: generated at build time by scripts/perf/gallery-variants.mjs
+# Responsive image variants (homepage gallery, video posters): generated at build time
+# by scripts/perf/gallery-variants.mjs
 public/images/gallery/
+public/images/posters/

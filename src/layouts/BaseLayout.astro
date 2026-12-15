@@ -176,6 +176,7 @@ const showHreflang = available.length > 1;
     decorative loop is exactly what that setting is about. Those users keep the poster —
     a still frame of the same footage — so they lose nothing but the motion they asked
     not to have. Phones (max-width 768px) and Save-Data browsers keep the poster too.
+    On desktop, a loop below the fold swaps only when it comes within 200px of the viewport.
 
     THE PLAYER IS aria-hidden AND UNFOCUSABLE. Today's raw iframes are neither: they sit
     in the tab order and announce an iframe title, which on the moab guide is English in
@@ -207,27 +208,45 @@ const showHreflang = available.length > 1;
         if (navigator.connection && navigator.connection.saveData) return;
 
         var posters = document.querySelectorAll(SEL);
-        for (var i = 0; i < posters.length; i++) {
-          var img = posters[i];
-          var id = img.getAttribute('data-video-id');
-          if (!id) continue;
-
-          var f = document.createElement('iframe');
-          // Canonical parameter set. The corpus spelled these four different ways across
-          // the four families (`showinfo`, `modestbranding`, a stray `si=`); the component
-          // owning the mechanism is what makes one spelling possible. `playlist=<id>` is
-          // not redundant — `loop=1` is a no-op without it on a single video.
-          f.src = 'https://www.youtube.com/embed/' + id +
-            '?autoplay=1&mute=1&loop=1&playlist=' + id +
-            '&controls=0&rel=0&playsinline=1&enablejsapi=1';
-          f.setAttribute('allow', 'autoplay; encrypted-media');
-          f.setAttribute('frameborder', '0');
-          f.setAttribute('aria-hidden', 'true');
-          f.setAttribute('tabindex', '-1');
-          f.className = img.className;
-
-          if (img.parentNode) img.parentNode.replaceChild(f, img);
+        // LOOPS BELOW THE FOLD WAIT UNTIL THEY ARE ABOUT TO BE SEEN. Each loop is YouTube's
+        // player plus a continuous video stream (~7 MB measured for the /utv/ CTA loop in
+        // the first minute, 2026-12-15), and a visitor who never scrolls to the CTA never
+        // sees it move. A poster within 200px of the viewport at `load` -- every hero --
+        // swaps now, exactly as before; the rest swap when they come that close. Browsers
+        // without IntersectionObserver swap everything now, which is the old behaviour.
+        if (!window.IntersectionObserver) {
+          for (var i = 0; i < posters.length; i++) toPlayer(posters[i]);
+          return;
         }
+        var io = new IntersectionObserver(function (entries) {
+          for (var j = 0; j < entries.length; j++) {
+            if (!entries[j].isIntersecting) continue;
+            io.unobserve(entries[j].target);
+            toPlayer(entries[j].target);
+          }
+        }, { rootMargin: '200px 0px' });
+        for (var k = 0; k < posters.length; k++) io.observe(posters[k]);
+      };
+
+      var toPlayer = function (img) {
+        var id = img.getAttribute('data-video-id');
+        if (!id || !img.parentNode) return;
+
+        var f = document.createElement('iframe');
+        // Canonical parameter set. The corpus spelled these four different ways across
+        // the four families (`showinfo`, `modestbranding`, a stray `si=`); the component
+        // owning the mechanism is what makes one spelling possible. `playlist=<id>` is
+        // not redundant — `loop=1` is a no-op without it on a single video.
+        f.src = 'https://www.youtube.com/embed/' + id +
+          '?autoplay=1&mute=1&loop=1&playlist=' + id +
+          '&controls=0&rel=0&playsinline=1&enablejsapi=1';
+        f.setAttribute('allow', 'autoplay; encrypted-media');
+        f.setAttribute('frameborder', '0');
+        f.setAttribute('aria-hidden', 'true');
+        f.setAttribute('tabindex', '-1');
+        f.className = img.className;
+
+        img.parentNode.replaceChild(f, img);
       };
 
       var start = function () {

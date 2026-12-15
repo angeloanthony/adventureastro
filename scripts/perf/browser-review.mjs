@@ -82,6 +82,9 @@ const probeAmbient = () => {
       filter: cs.filter,
       ariaHidden: el.getAttribute('aria-hidden'),
       focusable: el.tabIndex >= 0,
+      // Within BaseLayout's 200px rootMargin of the viewport: swaps after `load`. Anything
+      // further down is deferred until scrolled to, and must still be the poster.
+      near: b.top < window.innerHeight + 200 && b.bottom > -200,
     });
   }
   return out;
@@ -187,8 +190,30 @@ for (const route of routes) {
     // max-width 768px). MOBILE is 390px wide, so it must NOT swap — asserted, not skipped,
     // so the rule cannot regress silently in either direction.
     const posterOnly = reduced || mode === 'mobile';
+
+    // 2b. below-the-fold loops are deferred: still the poster after `load`, a player once
+    // scrolled to. Checked by scrolling to each one in turn, then probing again.
+    const deferred = new Set();
+    let scrolled = after;
+    if (!posterOnly) {
+      for (let i = 0; i < atLoad.length; i++) {
+        const a = atLoad[i];
+        if (a.error || a.raw || a.near) continue;
+        deferred.add(i);
+        if ((after[i] || {}).tag !== 'IMG') note(route, mode, `${a.container}: below the fold but swapped to <${(after[i] || {}).tag}> before it was scrolled to`);
+      }
+      if (deferred.size) {
+        for (const i of deferred) {
+          await page.evaluate((n) => document.querySelectorAll('.trail-hero-video-bg, .about-hero-video-bg, .cta-video-bg, .moab-video-bg')[n].scrollIntoView({ block: 'center' }), i);
+          await page.waitForTimeout(1500);
+        }
+        scrolled = await page.evaluate(probeAmbient);
+        await page.evaluate(() => window.scrollTo(0, 0));
+      }
+    }
+
     for (let i = 0; i < atLoad.length; i++) {
-      const a = atLoad[i], b = after[i] || {};
+      const a = atLoad[i], b = (deferred.has(i) ? scrolled[i] : after[i]) || {};
       const where = a.container;
       if (a.error) { note(route, mode, `${where}: container is empty`); continue; }
       if (a.raw) { console.log(`  ${where}: raw <iframe> — family not migrated, skipped`); continue; }
@@ -201,7 +226,7 @@ for (const route of routes) {
       if (posterOnly) {
         if (b.tag !== 'IMG') note(route, mode, `${where}: swapped to <${b.tag}> despite ${reduced ? 'prefers-reduced-motion' : 'a phone-width viewport'}`);
       } else {
-        if (b.tag !== 'IFRAME') note(route, mode, `${where}: still <${b.tag}> after ${SWAP_WAIT}ms — the swap never fired`);
+        if (b.tag !== 'IFRAME') note(route, mode, `${where}: still <${b.tag}> ${deferred.has(i) ? 'after being scrolled into view' : `after ${SWAP_WAIT}ms`} — the swap never fired`);
         if (b.tag === 'IFRAME') {
           if (b.focusable) note(route, mode, `${where}: injected player is focusable`);
           if (b.ariaHidden !== 'true') note(route, mode, `${where}: injected player is not aria-hidden`);
@@ -214,7 +239,7 @@ for (const route of routes) {
           }
         }
       }
-      console.log(`  ${where}: ${a.tag} -> ${b.tag || '?'} · covers=${a.covers} · object-fit=${a.objectFit} · filter=${a.filter}`);
+      console.log(`  ${where}: ${a.tag} -> ${b.tag || '?'}${deferred.has(i) ? ' (deferred until scrolled to)' : ''} · covers=${a.covers} · object-fit=${a.objectFit} · filter=${a.filter}`);
     }
 
     // 5. keyboard activation, facade only
@@ -313,4 +338,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log('browser-review: ✔ poster at load · swap (desktop) · poster kept (phone, reduced-motion) · no jump · keyboard · console · no premature video requests');
+console.log('browser-review: ✔ poster at load · swap (desktop, below-fold deferred until scrolled to) · poster kept (phone, reduced-motion) · no jump · keyboard · console · no premature video requests');

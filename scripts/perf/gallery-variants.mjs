@@ -1,5 +1,12 @@
-// gallery-variants.mjs — responsive widths for the homepage gallery (105 slides),
-// generated AT BUILD TIME. Nothing this produces is committed.
+// gallery-variants.mjs — responsive widths for the homepage gallery (105 slides) and for
+// the click-to-play video posters (src/lib/facade-posters.ts), generated AT BUILD TIME.
+// Nothing this produces is committed.
+//
+// TWO JOBS, ONE ENCODER. The gallery job is described below. The poster job does the same
+// for every self-hosted facade poster: 1280x720 frames drawn anywhere from 166 to 1154 CSS
+// px wide (measured 2026-12-15), so 480/640/960 copies plus the original cover every
+// placement. Outputs: public/images/posters/<name>-<w>.webp (gitignored) and
+// node_modules/.cache/gallery-variants/posters.json, read by src/lib/video-embed.ts.
 //
 // WHY. The gallery is the bulk of the homepage's weight: 105 webp slides, 53 MB, all
 // fetched eagerly on first load (measured on the live site 2026-12-14: 108 <img>, 0 lazy,
@@ -40,6 +47,10 @@ const MIN_SAVING = 0.15;
 const OUT_REL = 'public/images/gallery';
 export const MANIFEST_REL = 'node_modules/.cache/gallery-variants/manifest.json';
 
+export const POSTER_WIDTHS = [480, 640, 960];
+const POSTER_OUT_REL = 'public/images/posters';
+export const POSTER_MANIFEST_REL = 'node_modules/.cache/gallery-variants/posters.json';
+
 /** Slide image paths, parsed from GALLERY_SLIDES — the single source of truth. */
 function readSlides(root) {
   const src = readFileSync(join(root, 'src/page-content/home-gallery.ts'), 'utf8');
@@ -48,37 +59,46 @@ function readSlides(root) {
   return slides;
 }
 
+/** Every self-hosted poster path in the registry (FACADE_POSTERS + IFRAME_EMBEDS). */
+function readPosters(root) {
+  const src = readFileSync(join(root, 'src/lib/facade-posters.ts'), 'utf8');
+  const posters = [...new Set([...src.matchAll(/'(\/images\/facade-[^']+\.webp)'/g)].map((m) => m[1]))];
+  if (posters.length === 0) throw new Error('gallery-variants: no posters parsed from src/lib/facade-posters.ts');
+  return posters;
+}
+
 function readPrevious(path) {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return {}; }
 }
 
-/**
- * Generate (or reuse) every variant and write the manifest. Returns a summary.
- * @param {{ root?: string, log?: (msg: string) => void }} [opts]
- */
-export async function generateGalleryVariants({ root = process.cwd(), log = console.log } = {}) {
-  let sharp;
+async function loadSharp() {
   try {
-    sharp = (await import('sharp')).default;
+    return (await import('sharp')).default;
   } catch (err) {
     throw new Error(
-      'gallery-variants: `sharp` is not installed, so the homepage gallery variants cannot be ' +
-      'generated. It is normally present as an Astro dependency; run `npm install`. ' +
+      'gallery-variants: `sharp` is not installed, so the responsive image variants cannot be ' +
+      'generated. It is a direct dependency of this project; run `npm install`. ' +
       `(${err && err.message})`,
     );
   }
+}
 
-  const outDir = join(root, OUT_REL);
-  const manifestPath = join(root, MANIFEST_REL);
+/**
+ * One job: encode (or reuse) every variant of `sources` and write `manifestRel`.
+ * Sources are public/-relative URL paths ("/images/1a.webp").
+ */
+async function runJob(sharp, { root, label, sources, widths, outRel, manifestRel, log }) {
+  const outDir = join(root, outRel);
+  const urlBase = '/' + outRel.replace(/^public\//, '');
+  const manifestPath = join(root, manifestRel);
   mkdirSync(outDir, { recursive: true });
   mkdirSync(join(manifestPath, '..'), { recursive: true });
 
   const previous = readPrevious(manifestPath);
-  const slides = readSlides(root);
   const manifest = {};
   let encoded = 0, reused = 0;
 
-  async function processSlide(path) {
+  async function processOne(path) {
     const file = join(root, 'public', path);
     const st = statSync(file);
     const prev = previous[path];
@@ -93,7 +113,7 @@ export async function generateGalleryVariants({ root = process.cwd(), log = cons
     const meta = await sharp(file).metadata();
     const name = basename(path, extname(path));
     const variants = [];
-    for (const w of WIDTHS) {
+    for (const w of widths) {
       if (w >= meta.width) continue;
       const buf = await sharp(file)
         .resize({ width: w })
@@ -101,7 +121,7 @@ export async function generateGalleryVariants({ root = process.cwd(), log = cons
         .toBuffer();
       if (buf.length > st.size * (1 - MIN_SAVING)) continue;
       writeFileSync(join(outDir, `${name}-${w}.webp`), buf);
-      variants.push({ w, url: `/images/gallery/${name}-${w}.webp`, bytes: buf.length });
+      variants.push({ w, url: `${urlBase}/${name}-${w}.webp`, bytes: buf.length });
     }
     manifest[path] = { width: meta.width, height: meta.height, bytes: st.size, mtimeMs: st.mtimeMs, variants };
     encoded++;
@@ -109,24 +129,42 @@ export async function generateGalleryVariants({ root = process.cwd(), log = cons
 
   // A small worker pool: sharp is multithreaded per image, so a few images at a time is
   // enough to keep the machine busy without oversubscribing it.
-  const queue = [...slides];
+  const queue = [...sources];
   const workers = Math.max(1, Math.min(4, Math.floor(availableParallelism() / 2)));
   const started = Date.now();
   await Promise.all(Array.from({ length: workers }, async () => {
-    while (queue.length) await processSlide(queue.shift());
+    while (queue.length) await processOne(queue.shift());
   }));
 
-  // Key order follows slide order, so the manifest is stable run to run.
-  const ordered = Object.fromEntries(slides.map((p) => [p, manifest[p]]));
+  // Key order follows source order, so the manifest is stable run to run.
+  const ordered = Object.fromEntries(sources.map((p) => [p, manifest[p]]));
   writeFileSync(manifestPath, JSON.stringify(ordered, null, 2) + '\n');
 
   const variants = Object.values(ordered).reduce((a, m) => a + m.variants.length, 0);
-  const summary = { slides: slides.length, variants, encoded, reused, seconds: Math.round((Date.now() - started) / 1000) };
+  const summary = { images: sources.length, variants, encoded, reused, seconds: Math.round((Date.now() - started) / 1000) };
   log(
-    `gallery variants: ${summary.slides} slides, ${variants} variants ` +
+    `${label} variants: ${summary.images} images, ${variants} variants ` +
     `(${encoded} encoded, ${reused} reused from cache) in ${summary.seconds}s`,
   );
   return summary;
+}
+
+/**
+ * Generate (or reuse) every variant — gallery slides and video posters — and write both
+ * manifests. Returns { gallery, posters } summaries.
+ * @param {{ root?: string, log?: (msg: string) => void }} [opts]
+ */
+export async function generateGalleryVariants({ root = process.cwd(), log = console.log } = {}) {
+  const sharp = await loadSharp();
+  const gallery = await runJob(sharp, {
+    root, log, label: 'gallery', sources: readSlides(root),
+    widths: WIDTHS, outRel: OUT_REL, manifestRel: MANIFEST_REL,
+  });
+  const posters = await runJob(sharp, {
+    root, log, label: 'poster', sources: readPosters(root),
+    widths: POSTER_WIDTHS, outRel: POSTER_OUT_REL, manifestRel: POSTER_MANIFEST_REL,
+  });
+  return { gallery, posters };
 }
 
 /** Astro integration: generate before any page renders, on build and on dev. */
