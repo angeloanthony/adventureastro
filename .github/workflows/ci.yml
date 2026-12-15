@@ -5,7 +5,7 @@
 # ordering is load-bearing and mirrors package.json:
 #
 #   gate 4j  — source-level, no dist/ dependency, so it fails in seconds
-#   gate 4l  — source-level too: no hardcoded YouTube id outside src/lib/video-embed.ts
+#   gates 4o, 4p, 4l — source-level too, same order as package.json's gates:src
 #   check    — types
 #   build    — astro build (~4 min)
 #   dist gates — validate-site, 4f, 4h, 4i, 4g, all against rendered output
@@ -64,6 +64,16 @@ jobs:
       # after it. See the header of gate-4j-gallery-parity.mjs.
       - name: Gate 4j — gallery locale parity (source)
         run: npm run gate:4j
+
+      # AR-2 B-6: directional affordance glyphs go through the shared abstraction,
+      # so they mirror in RTL. See the header of gate-4o-affordance-arrows.mjs.
+      - name: Gate 4o — affordance arrows (source)
+        run: npm run gate:4o
+
+      # AR-2 B-3 / ADR-8 §2.1: every locale's intl tag resolves to the numeral
+      # system policy requires. See the header of gate-4p-intl-numeral.mjs.
+      - name: Gate 4p — intl numeral registry (source)
+        run: npm run gate:4p
 
       # V-1: one authority for YouTube embedding. A raw <iframe> with a video id in
       # any .ts/.astro/.mdx file boots a player before the visitor does anything and
