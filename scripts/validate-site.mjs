@@ -200,7 +200,11 @@ for (const [pageKey, html] of pages) {
 // --- 7. Every <img> carries an alt attribute. ---
 for (const [pageKey, html] of pages) {
   for (const m of html.matchAll(/<img\b[^>]*>/g)) {
-    if (!/\balt\s*=/.test(m[0])) {
+    // `alt="…"` OR a bare `alt`. Astro serialises an empty-string attribute as the bare
+    // name, so a decorative `alt=""` authored in .mdx/.astro renders as `<img … alt …>`.
+    // HTML defines a valueless attribute as the empty string: it IS an empty alt, and it
+    // is what a decorative image should carry. A missing alt still fails.
+    if (!/\salt(?:\s*=|(?=[\s/>]))/.test(m[0])) {
       errors.push(`img missing alt on ${pageKey}: ${m[0].slice(0, 80)}`);
     }
   }
