@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
+import { galleryVariants } from './scripts/perf/gallery-variants.mjs';
 
 // Adventure Tours Vernal.
 // G2 URL DECISION (owner-approved 2026-07-10): directory URLs.
@@ -31,5 +32,9 @@ export default defineConfig({
     // collection glob already expects .mdx; this completes that setup.
     mdx(),
     sitemap(),
+    // Homepage gallery: responsive webp widths, generated on build/dev before any page
+    // renders (cached by source size+mtime). Outputs are gitignored, not committed.
+    // See scripts/perf/gallery-variants.mjs.
+    galleryVariants(),
   ],
 });

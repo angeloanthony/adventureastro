@@ -42,9 +42,28 @@ const HOME_CAROUSEL_JS = `    class Carousel {
         this.autoPlayInterval = null;
         this.isTransitioning = false;
         this.rtl = getComputedStyle(this.track).direction === 'rtl';
+        this.inView = false;
         this.init();
       }
+      // Slides are loading="lazy" (home-gallery.ts). While the gallery is on screen, fetch
+      // the neighbours of the current slide ahead of time so advancing never shows an empty
+      // frame; while it is off screen, fetch nothing, so autoplay does not quietly download
+      // the whole gallery in the background.
+      preloadNeighbours() {
+        if (!this.inView) return;
+        const n = this.slides.length;
+        [this.currentIndex + 1, this.currentIndex - 1].forEach((i) => {
+          const img = this.slides[(i + n) % n].querySelector('img');
+          if (img && img.loading === 'lazy') img.loading = 'eager';
+        });
+      }
       init() {
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            this.inView = entries[0].isIntersecting;
+            this.preloadNeighbours();
+          }, { rootMargin: '300px 0px' }).observe(this.track.parentElement.parentElement);
+        }
         this.createIndicators();
         this.prevBtn.addEventListener('click', () => this.prevSlide());
         this.nextBtn.addEventListener('click', () => this.nextSlide());
@@ -73,6 +92,7 @@ const HOME_CAROUSEL_JS = `    class Carousel {
         this.track.style.transform = \`translateX(\${this.currentIndex * (this.rtl ? 100 : -100)}%)\`;
         this.slides.forEach((slide, index) => slide.classList.toggle('active', index === this.currentIndex));
         this.indicators.forEach((indicator, index) => indicator.classList.toggle('active', index === this.currentIndex));
+        this.preloadNeighbours();
         setTimeout(() => { this.isTransitioning = false; }, 500);
       }
       nextSlide() { this.currentIndex = (this.currentIndex + 1) % this.slides.length; this.updateCarousel(); }
