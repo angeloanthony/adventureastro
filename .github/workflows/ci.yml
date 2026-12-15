@@ -8,7 +8,8 @@
 #   gates 4o, 4p, 4l — source-level too, same order as package.json's gates:src
 #   check    — types
 #   build    — astro build (~4 min)
-#   dist gates — validate-site, 4f, 4h, 4i, 4g, all against rendered output
+#   dist gates — validate-site, 4m, 4k, 4n, 4f, 4h, 4i, 4g, 4q, 4s (package.json
+#                gates:dist order), all against rendered output
 #
 # EXIT CODES ARE NOT INTERCHANGEABLE. The gates distinguish two failures that CI
 # must not flatten into one red X:
@@ -87,7 +88,7 @@ jobs:
       - name: Build
         run: npx astro build
 
-      - name: Localization gates (rendered output)
+      - name: Rendered-output gates (localization + media)
         run: |
           set -uo pipefail
 
@@ -104,14 +105,20 @@ jobs:
             CODES+=("${code}")
           }
 
+          # Same gates, same order as package.json's gates:dist.
           run_gate "validate-site"                 node scripts/validate-site.mjs
+          run_gate "4m — media identity"           node scripts/gate-4m-media.mjs
+          run_gate "4k — direction integrity"      node scripts/gate-4k-direction.mjs
+          run_gate "4n — bidi isolation"           node scripts/gate-4n-isolation.mjs
           run_gate "4f — untranslated headings"    node scripts/gate-4f-headings.mjs
           run_gate "4h — rendered seams"           node scripts/gate-4h-seams.mjs
           run_gate "4i — glossary locks"           node scripts/gate-4i-glossary.mjs
           run_gate "4g — anchor audit (advisory)"  node scripts/gate-4g-anchors.mjs
+          run_gate "4q — rendered numerals"        node scripts/gate-4q-numeral-render.mjs
+          run_gate "4s — fragment identity"        node scripts/gate-4s-fragments.mjs
 
           {
-            echo "### Localization gates"
+            echo "### Rendered-output gates"
             echo
             echo "| Gate | Exit | Result |"
             echo "| --- | ---: | --- |"
