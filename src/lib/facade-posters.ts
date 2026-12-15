@@ -76,4 +76,28 @@ export const FACADE_POSTERS: Record<string, string> = {
   'm64J-ovzTf4': '/images/facade-m64J-ovzTf4.webp',
   'p05cObabbjg': '/images/facade-p05cObabbjg.webp',
   'tktE4GbS9gQ': '/images/facade-tktE4GbS9gQ.webp',
+  // /utv/ — the Doc's Beach carousel (21 slides, in slide order) and the promo frame
+  // (ugR79DX2CHE, also the last slide). Verified 2026-12-15 the same way as above: all 21
+  // returned a real 1280x720 maxresdefault (97-376 KB), converted once to webp at q78.
+  'U4RogvmCLFU': '/images/facade-U4RogvmCLFU.webp',
+  'keP0VM7arfU': '/images/facade-keP0VM7arfU.webp',
+  'zVhDfvb3W3U': '/images/facade-zVhDfvb3W3U.webp',
+  'NHmuaQLcenk': '/images/facade-NHmuaQLcenk.webp',
+  'Pld_Ud8Vg58': '/images/facade-Pld_Ud8Vg58.webp',
+  '_28bv0vq_OY': '/images/facade-_28bv0vq_OY.webp',
+  'guQRW68vlIQ': '/images/facade-guQRW68vlIQ.webp',
+  'IfIEozbAWXc': '/images/facade-IfIEozbAWXc.webp',
+  'c0Ikw96DuUk': '/images/facade-c0Ikw96DuUk.webp',
+  'Qpqn3COiM-c': '/images/facade-Qpqn3COiM-c.webp',
+  'vEX-XavayK8': '/images/facade-vEX-XavayK8.webp',
+  'LsqbwVkwrbw': '/images/facade-LsqbwVkwrbw.webp',
+  'YQVFzCTh4m4': '/images/facade-YQVFzCTh4m4.webp',
+  'BHOABkrNnnE': '/images/facade-BHOABkrNnnE.webp',
+  'tC9hDT--vNE': '/images/facade-tC9hDT--vNE.webp',
+  '_GEkyZvT1NY': '/images/facade-_GEkyZvT1NY.webp',
+  '9o5CePPqr9k': '/images/facade-9o5CePPqr9k.webp',
+  'AkBqq7C6XhM': '/images/facade-AkBqq7C6XhM.webp',
+  '0j4NYKi5rl4': '/images/facade-0j4NYKi5rl4.webp',
+  'oXR3mkEPxQc': '/images/facade-oXR3mkEPxQc.webp',
+  'ugR79DX2CHE': '/images/facade-ugR79DX2CHE.webp',
 };

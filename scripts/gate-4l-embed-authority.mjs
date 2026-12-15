@@ -10,12 +10,9 @@
 // MDX body, it renders, every other gate passes, and the page boots a player before the
 // visitor does anything. Same argument AR-2 B-2 made for declining to export `isolate()`.
 //
-// ⚠ NOT WIRED YET, AND MUST NOT BE UNTIL THE LAST FAMILY MIGRATES. `src/page-content/utv.ts`
-// still holds 192 hardcoded embeds (24 per locale x 8) because /utv/ is Phase B 4/4 — the
-// booking page, migrated last with the most evidence behind it, per §6.4. Wiring this into
-// `gates:src` before then would fail the build for a state the phasing deliberately
-// chose. Add it to package.json in the SAME commit that migrates /utv/, when it first
-// reports zero.
+// WIRED into `gates:src` (package.json) in the commit that migrated /utv/, V-1 Phase B 4/4,
+// the last family — when it first reported zero across all 9 locales. It stays: the invariant
+// is permanent, not migration-scoped.
 //
 // IT MATCHES IDENTITY, NOT A PREFIX — a refinement Phase B 2/4 forced. The delegated
 // listeners in BaseLayout.astro legitimately build player URLs by concatenation:

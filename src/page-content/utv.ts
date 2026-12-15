@@ -8,6 +8,9 @@
 // verbatim in both locales.
 import { SITE } from '../config/site';
 import { DEFAULT_LOCALE } from '../lib/i18n';
+// V-1 Phase B 4/4. set:html string export, so the facade/ambient markup comes from the
+// shared string renderers in src/lib/video-embed.ts, exactly as home.ts and about.ts do.
+import { renderAmbient, renderFacade } from '../lib/video-embed';
 
 /** Marker where src/pages/utv/index.astro inserts the ReviewsCarousel
  *  (English page only, right after the pricing section). */
@@ -50,12 +53,7 @@ export const bodyHtml = `
   <!-- HERO -->
   <div class="trail-hero">
     <div class="trail-hero-video-bg">
-  <iframe
-  src="https://www.youtube.com/embed/YQVFzCTh4m4?autoplay=1&mute=1&loop=1&playlist=YQVFzCTh4m4&controls=0&showinfo=0&rel=0&playsinline=1"
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
+  ${renderAmbient({ clip: 'utv-hero' })}
 </div>
     <div class="trail-hero-overlay"></div>
     <div class="trail-hero-content">
@@ -127,7 +125,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/U4RogvmCLFU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'U4RogvmCLFU', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -135,7 +133,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/keP0VM7arfU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'keP0VM7arfU', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -143,7 +141,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/zVhDfvb3W3U" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'zVhDfvb3W3U', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -151,7 +149,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/NHmuaQLcenk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'NHmuaQLcenk', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -159,7 +157,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Pld_Ud8Vg58" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Pld_Ud8Vg58', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -167,7 +165,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_28bv0vq_OY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_28bv0vq_OY', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -175,7 +173,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/guQRW68vlIQ" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'guQRW68vlIQ', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -183,7 +181,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/IfIEozbAWXc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'IfIEozbAWXc', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -191,7 +189,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/c0Ikw96DuUk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'c0Ikw96DuUk', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -199,7 +197,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Qpqn3COiM-c" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Qpqn3COiM-c', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -207,7 +205,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/vEX-XavayK8" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'vEX-XavayK8', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -215,7 +213,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/LsqbwVkwrbw" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'LsqbwVkwrbw', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -223,7 +221,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/YQVFzCTh4m4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'YQVFzCTh4m4', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -231,7 +229,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/BHOABkrNnnE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'BHOABkrNnnE', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -239,7 +237,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/tC9hDT--vNE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'tC9hDT--vNE', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -247,7 +245,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_GEkyZvT1NY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_GEkyZvT1NY', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -255,7 +253,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/9o5CePPqr9k" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '9o5CePPqr9k', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -263,7 +261,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/AkBqq7C6XhM" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'AkBqq7C6XhM', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -271,7 +269,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/0j4NYKi5rl4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '0j4NYKi5rl4', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -279,7 +277,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/oXR3mkEPxQc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'oXR3mkEPxQc', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -287,7 +285,7 @@ export const bodyHtml = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/ugR79DX2CHE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'en', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -384,7 +382,7 @@ export const bodyHtml = `
       <div class="promo-video-3d-wrap">
         <div class="promo-video-frame">
           <div class="promo-video-screen">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/ugR79DX2CHE?si=8geOb3H2XYk8Q-js" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'en', title: "5 Trails. 5 Adventures. 1 Extraordinary Place." })}
           </div>
         </div>
       </div>
@@ -407,12 +405,7 @@ export const bodyHtml = `
     <!-- CTA -->
     <div class="policy-cta trail-cta" style="position:relative; overflow:hidden;">
   <div class="cta-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/U4RogvmCLFU?autoplay=1&mute=1&loop=1&playlist=U4RogvmCLFU&controls=0&showinfo=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'utv-cta', priority: false })}
   </div>
   <div class="cta-video-overlay"></div>
       <span class="trail-cta-watermark">ADVENTURE AWAITS</span>
@@ -509,12 +502,7 @@ const ES = `
   <!-- HERO -->
   <div class="trail-hero">
     <div class="trail-hero-video-bg">
-  <iframe
-  src="https://www.youtube.com/embed/YQVFzCTh4m4?autoplay=1&mute=1&loop=1&playlist=YQVFzCTh4m4&controls=0&showinfo=0&rel=0&playsinline=1"
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
+  ${renderAmbient({ clip: 'utv-hero' })}
 </div>
     <div class="trail-hero-overlay"></div>
     <div class="trail-hero-content">
@@ -553,7 +541,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/U4RogvmCLFU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'U4RogvmCLFU', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -561,7 +549,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/keP0VM7arfU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'keP0VM7arfU', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -569,7 +557,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/zVhDfvb3W3U" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'zVhDfvb3W3U', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -577,7 +565,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/NHmuaQLcenk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'NHmuaQLcenk', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -585,7 +573,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Pld_Ud8Vg58" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Pld_Ud8Vg58', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -593,7 +581,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_28bv0vq_OY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_28bv0vq_OY', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -601,7 +589,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/guQRW68vlIQ" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'guQRW68vlIQ', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -609,7 +597,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/IfIEozbAWXc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'IfIEozbAWXc', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -617,7 +605,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/c0Ikw96DuUk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'c0Ikw96DuUk', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -625,7 +613,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Qpqn3COiM-c" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Qpqn3COiM-c', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -633,7 +621,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/vEX-XavayK8" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'vEX-XavayK8', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -641,7 +629,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/LsqbwVkwrbw" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'LsqbwVkwrbw', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -649,7 +637,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/YQVFzCTh4m4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'YQVFzCTh4m4', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -657,7 +645,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/BHOABkrNnnE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'BHOABkrNnnE', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -665,7 +653,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/tC9hDT--vNE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'tC9hDT--vNE', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -673,7 +661,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_GEkyZvT1NY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_GEkyZvT1NY', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -681,7 +669,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/9o5CePPqr9k" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '9o5CePPqr9k', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -689,7 +677,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/AkBqq7C6XhM" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'AkBqq7C6XhM', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -697,7 +685,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/0j4NYKi5rl4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '0j4NYKi5rl4', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -705,7 +693,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/oXR3mkEPxQc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'oXR3mkEPxQc', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -713,7 +701,7 @@ const ES = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/ugR79DX2CHE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'es', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -785,7 +773,7 @@ const ES = `
       <div class="promo-video-3d-wrap">
         <div class="promo-video-frame">
           <div class="promo-video-screen">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/ugR79DX2CHE?si=8geOb3H2XYk8Q-js" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'es', title: "5 Senderos. 5 Aventuras. 1 Lugar Extraordinario." })}
           </div>
         </div>
       </div>
@@ -808,12 +796,7 @@ const ES = `
     <!-- LLAMADA A LA ACCIÓN -->
     <div class="policy-cta trail-cta" style="position:relative; overflow:hidden;">
   <div class="cta-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/U4RogvmCLFU?autoplay=1&mute=1&loop=1&playlist=U4RogvmCLFU&controls=0&showinfo=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'utv-cta', priority: false })}
   </div>
   <div class="cta-video-overlay"></div>
       <span class="trail-cta-watermark">LA AVENTURA LO ESPERA</span>
@@ -887,12 +870,7 @@ const IT = `
   <!-- HERO -->
   <div class="trail-hero">
     <div class="trail-hero-video-bg">
-  <iframe
-  src="https://www.youtube.com/embed/YQVFzCTh4m4?autoplay=1&mute=1&loop=1&playlist=YQVFzCTh4m4&controls=0&showinfo=0&rel=0&playsinline=1"
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
+  ${renderAmbient({ clip: 'utv-hero' })}
 </div>
     <div class="trail-hero-overlay"></div>
     <div class="trail-hero-content">
@@ -931,7 +909,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/U4RogvmCLFU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'U4RogvmCLFU', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -939,7 +917,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/keP0VM7arfU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'keP0VM7arfU', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -947,7 +925,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/zVhDfvb3W3U" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'zVhDfvb3W3U', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -955,7 +933,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/NHmuaQLcenk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'NHmuaQLcenk', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -963,7 +941,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Pld_Ud8Vg58" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Pld_Ud8Vg58', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -971,7 +949,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_28bv0vq_OY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_28bv0vq_OY', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -979,7 +957,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/guQRW68vlIQ" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'guQRW68vlIQ', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -987,7 +965,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/IfIEozbAWXc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'IfIEozbAWXc', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -995,7 +973,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/c0Ikw96DuUk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'c0Ikw96DuUk', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1003,7 +981,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Qpqn3COiM-c" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Qpqn3COiM-c', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1011,7 +989,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/vEX-XavayK8" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'vEX-XavayK8', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1019,7 +997,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/LsqbwVkwrbw" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'LsqbwVkwrbw', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1027,7 +1005,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/YQVFzCTh4m4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'YQVFzCTh4m4', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1035,7 +1013,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/BHOABkrNnnE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'BHOABkrNnnE', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1043,7 +1021,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/tC9hDT--vNE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'tC9hDT--vNE', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1051,7 +1029,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_GEkyZvT1NY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_GEkyZvT1NY', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1059,7 +1037,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/9o5CePPqr9k" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '9o5CePPqr9k', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1067,7 +1045,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/AkBqq7C6XhM" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'AkBqq7C6XhM', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1075,7 +1053,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/0j4NYKi5rl4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '0j4NYKi5rl4', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1083,7 +1061,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/oXR3mkEPxQc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'oXR3mkEPxQc', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1091,7 +1069,7 @@ const IT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/ugR79DX2CHE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'it', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1163,7 +1141,7 @@ const IT = `
       <div class="promo-video-3d-wrap">
         <div class="promo-video-frame">
           <div class="promo-video-screen">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/ugR79DX2CHE?si=8geOb3H2XYk8Q-js" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'it', title: "5 Sentieri. 5 Avventure. 1 Luogo Straordinario." })}
           </div>
         </div>
       </div>
@@ -1186,12 +1164,7 @@ const IT = `
     <!-- CHIAMATA ALL'AZIONE -->
     <div class="policy-cta trail-cta" style="position:relative; overflow:hidden;">
   <div class="cta-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/U4RogvmCLFU?autoplay=1&mute=1&loop=1&playlist=U4RogvmCLFU&controls=0&showinfo=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'utv-cta', priority: false })}
   </div>
   <div class="cta-video-overlay"></div>
       <span class="trail-cta-watermark">L'AVVENTURA LA ASPETTA</span>
@@ -1266,12 +1239,7 @@ const PT = `
   <!-- HERO -->
   <div class="trail-hero">
     <div class="trail-hero-video-bg">
-  <iframe
-  src="https://www.youtube.com/embed/YQVFzCTh4m4?autoplay=1&mute=1&loop=1&playlist=YQVFzCTh4m4&controls=0&showinfo=0&rel=0&playsinline=1"
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
+  ${renderAmbient({ clip: 'utv-hero' })}
 </div>
     <div class="trail-hero-overlay"></div>
     <div class="trail-hero-content">
@@ -1310,7 +1278,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/U4RogvmCLFU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'U4RogvmCLFU', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1318,7 +1286,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/keP0VM7arfU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'keP0VM7arfU', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1326,7 +1294,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/zVhDfvb3W3U" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'zVhDfvb3W3U', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1334,7 +1302,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/NHmuaQLcenk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'NHmuaQLcenk', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1342,7 +1310,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Pld_Ud8Vg58" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Pld_Ud8Vg58', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1350,7 +1318,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_28bv0vq_OY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_28bv0vq_OY', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1358,7 +1326,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/guQRW68vlIQ" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'guQRW68vlIQ', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1366,7 +1334,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/IfIEozbAWXc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'IfIEozbAWXc', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1374,7 +1342,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/c0Ikw96DuUk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'c0Ikw96DuUk', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1382,7 +1350,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Qpqn3COiM-c" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Qpqn3COiM-c', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1390,7 +1358,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/vEX-XavayK8" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'vEX-XavayK8', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1398,7 +1366,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/LsqbwVkwrbw" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'LsqbwVkwrbw', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1406,7 +1374,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/YQVFzCTh4m4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'YQVFzCTh4m4', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1414,7 +1382,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/BHOABkrNnnE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'BHOABkrNnnE', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1422,7 +1390,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/tC9hDT--vNE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'tC9hDT--vNE', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1430,7 +1398,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_GEkyZvT1NY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_GEkyZvT1NY', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1438,7 +1406,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/9o5CePPqr9k" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '9o5CePPqr9k', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1446,7 +1414,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/AkBqq7C6XhM" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'AkBqq7C6XhM', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1454,7 +1422,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/0j4NYKi5rl4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '0j4NYKi5rl4', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1462,7 +1430,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/oXR3mkEPxQc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'oXR3mkEPxQc', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1470,7 +1438,7 @@ const PT = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/ugR79DX2CHE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'pt', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1542,7 +1510,7 @@ const PT = `
       <div class="promo-video-3d-wrap">
         <div class="promo-video-frame">
           <div class="promo-video-screen">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/ugR79DX2CHE?si=8geOb3H2XYk8Q-js" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'pt', title: "5 Trilhos. 5 Aventuras. 1 Lugar Extraordinário." })}
           </div>
         </div>
       </div>
@@ -1565,12 +1533,7 @@ const PT = `
     <!-- CHAMADA PARA AÇÃO -->
     <div class="policy-cta trail-cta" style="position:relative; overflow:hidden;">
   <div class="cta-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/U4RogvmCLFU?autoplay=1&mute=1&loop=1&playlist=U4RogvmCLFU&controls=0&showinfo=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'utv-cta', priority: false })}
   </div>
   <div class="cta-video-overlay"></div>
       <span class="trail-cta-watermark">A AVENTURA ESPERA-TE</span>
@@ -1640,12 +1603,7 @@ const FR = `
   <!-- HERO -->
   <div class="trail-hero">
     <div class="trail-hero-video-bg">
-  <iframe
-  src="https://www.youtube.com/embed/YQVFzCTh4m4?autoplay=1&mute=1&loop=1&playlist=YQVFzCTh4m4&controls=0&showinfo=0&rel=0&playsinline=1"
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
+  ${renderAmbient({ clip: 'utv-hero' })}
 </div>
     <div class="trail-hero-overlay"></div>
     <div class="trail-hero-content">
@@ -1684,7 +1642,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/U4RogvmCLFU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'U4RogvmCLFU', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1692,7 +1650,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/keP0VM7arfU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'keP0VM7arfU', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1700,7 +1658,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/zVhDfvb3W3U" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'zVhDfvb3W3U', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1708,7 +1666,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/NHmuaQLcenk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'NHmuaQLcenk', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1716,7 +1674,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Pld_Ud8Vg58" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Pld_Ud8Vg58', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1724,7 +1682,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_28bv0vq_OY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_28bv0vq_OY', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1732,7 +1690,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/guQRW68vlIQ" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'guQRW68vlIQ', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1740,7 +1698,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/IfIEozbAWXc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'IfIEozbAWXc', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1748,7 +1706,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/c0Ikw96DuUk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'c0Ikw96DuUk', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1756,7 +1714,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Qpqn3COiM-c" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Qpqn3COiM-c', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1764,7 +1722,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/vEX-XavayK8" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'vEX-XavayK8', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1772,7 +1730,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/LsqbwVkwrbw" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'LsqbwVkwrbw', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1780,7 +1738,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/YQVFzCTh4m4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'YQVFzCTh4m4', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1788,7 +1746,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/BHOABkrNnnE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'BHOABkrNnnE', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1796,7 +1754,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/tC9hDT--vNE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'tC9hDT--vNE', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1804,7 +1762,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_GEkyZvT1NY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_GEkyZvT1NY', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1812,7 +1770,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/9o5CePPqr9k" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '9o5CePPqr9k', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1820,7 +1778,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/AkBqq7C6XhM" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'AkBqq7C6XhM', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1828,7 +1786,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/0j4NYKi5rl4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '0j4NYKi5rl4', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1836,7 +1794,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/oXR3mkEPxQc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'oXR3mkEPxQc', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1844,7 +1802,7 @@ const FR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/ugR79DX2CHE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'fr', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -1916,7 +1874,7 @@ const FR = `
       <div class="promo-video-3d-wrap">
         <div class="promo-video-frame">
           <div class="promo-video-screen">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/ugR79DX2CHE?si=8geOb3H2XYk8Q-js" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'fr', title: "5 Sentiers. 5 Aventures. 1 Lieu Extraordinaire." })}
           </div>
         </div>
       </div>
@@ -1939,12 +1897,7 @@ const FR = `
     <!-- APPEL À L'ACTION -->
     <div class="policy-cta trail-cta" style="position:relative; overflow:hidden;">
   <div class="cta-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/U4RogvmCLFU?autoplay=1&mute=1&loop=1&playlist=U4RogvmCLFU&controls=0&showinfo=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'utv-cta', priority: false })}
   </div>
   <div class="cta-video-overlay"></div>
       <span class="trail-cta-watermark">L'AVENTURE VOUS ATTEND</span>
@@ -2021,12 +1974,7 @@ const DE = `
   <!-- HERO -->
   <div class="trail-hero">
     <div class="trail-hero-video-bg">
-  <iframe
-  src="https://www.youtube.com/embed/YQVFzCTh4m4?autoplay=1&mute=1&loop=1&playlist=YQVFzCTh4m4&controls=0&showinfo=0&rel=0&playsinline=1"
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
+  ${renderAmbient({ clip: 'utv-hero' })}
 </div>
     <div class="trail-hero-overlay"></div>
     <div class="trail-hero-content">
@@ -2065,7 +2013,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/U4RogvmCLFU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'U4RogvmCLFU', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2073,7 +2021,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/keP0VM7arfU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'keP0VM7arfU', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2081,7 +2029,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/zVhDfvb3W3U" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'zVhDfvb3W3U', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2089,7 +2037,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/NHmuaQLcenk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'NHmuaQLcenk', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2097,7 +2045,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Pld_Ud8Vg58" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Pld_Ud8Vg58', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2105,7 +2053,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_28bv0vq_OY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_28bv0vq_OY', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2113,7 +2061,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/guQRW68vlIQ" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'guQRW68vlIQ', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2121,7 +2069,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/IfIEozbAWXc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'IfIEozbAWXc', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2129,7 +2077,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/c0Ikw96DuUk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'c0Ikw96DuUk', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2137,7 +2085,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Qpqn3COiM-c" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Qpqn3COiM-c', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2145,7 +2093,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/vEX-XavayK8" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'vEX-XavayK8', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2153,7 +2101,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/LsqbwVkwrbw" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'LsqbwVkwrbw', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2161,7 +2109,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/YQVFzCTh4m4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'YQVFzCTh4m4', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2169,7 +2117,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/BHOABkrNnnE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'BHOABkrNnnE', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2177,7 +2125,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/tC9hDT--vNE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'tC9hDT--vNE', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2185,7 +2133,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_GEkyZvT1NY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_GEkyZvT1NY', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2193,7 +2141,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/9o5CePPqr9k" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '9o5CePPqr9k', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2201,7 +2149,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/AkBqq7C6XhM" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'AkBqq7C6XhM', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2209,7 +2157,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/0j4NYKi5rl4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '0j4NYKi5rl4', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2217,7 +2165,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/oXR3mkEPxQc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'oXR3mkEPxQc', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2225,7 +2173,7 @@ const DE = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/ugR79DX2CHE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'de', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2297,7 +2245,7 @@ const DE = `
       <div class="promo-video-3d-wrap">
         <div class="promo-video-frame">
           <div class="promo-video-screen">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/ugR79DX2CHE?si=8geOb3H2XYk8Q-js" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'de', title: "5 Pisten. 5 Abenteuer. 1 Außergewöhnlicher Ort." })}
           </div>
         </div>
       </div>
@@ -2320,12 +2268,7 @@ const DE = `
     <!-- CTA -->
     <div class="policy-cta trail-cta" style="position:relative; overflow:hidden;">
   <div class="cta-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/U4RogvmCLFU?autoplay=1&mute=1&loop=1&playlist=U4RogvmCLFU&controls=0&showinfo=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'utv-cta', priority: false })}
   </div>
   <div class="cta-video-overlay"></div>
       <span class="trail-cta-watermark">DAS ABENTEUER WARTET</span>
@@ -2395,12 +2338,7 @@ const JA = `
   <!-- ヒーロー -->
   <div class="trail-hero">
     <div class="trail-hero-video-bg">
-  <iframe
-  src="https://www.youtube.com/embed/YQVFzCTh4m4?autoplay=1&mute=1&loop=1&playlist=YQVFzCTh4m4&controls=0&showinfo=0&rel=0&playsinline=1"
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
+  ${renderAmbient({ clip: 'utv-hero' })}
 </div>
     <div class="trail-hero-overlay"></div>
     <div class="trail-hero-content">
@@ -2439,7 +2377,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/U4RogvmCLFU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'U4RogvmCLFU', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2447,7 +2385,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/keP0VM7arfU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'keP0VM7arfU', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2455,7 +2393,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/zVhDfvb3W3U" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'zVhDfvb3W3U', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2463,7 +2401,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/NHmuaQLcenk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'NHmuaQLcenk', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2471,7 +2409,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Pld_Ud8Vg58" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Pld_Ud8Vg58', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2479,7 +2417,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_28bv0vq_OY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_28bv0vq_OY', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2487,7 +2425,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/guQRW68vlIQ" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'guQRW68vlIQ', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2495,7 +2433,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/IfIEozbAWXc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'IfIEozbAWXc', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2503,7 +2441,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/c0Ikw96DuUk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'c0Ikw96DuUk', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2511,7 +2449,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Qpqn3COiM-c" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Qpqn3COiM-c', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2519,7 +2457,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/vEX-XavayK8" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'vEX-XavayK8', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2527,7 +2465,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/LsqbwVkwrbw" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'LsqbwVkwrbw', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2535,7 +2473,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/YQVFzCTh4m4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'YQVFzCTh4m4', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2543,7 +2481,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/BHOABkrNnnE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'BHOABkrNnnE', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2551,7 +2489,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/tC9hDT--vNE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'tC9hDT--vNE', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2559,7 +2497,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_GEkyZvT1NY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_GEkyZvT1NY', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2567,7 +2505,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/9o5CePPqr9k" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '9o5CePPqr9k', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2575,7 +2513,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/AkBqq7C6XhM" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'AkBqq7C6XhM', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2583,7 +2521,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/0j4NYKi5rl4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '0j4NYKi5rl4', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2591,7 +2529,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/oXR3mkEPxQc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'oXR3mkEPxQc', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2599,7 +2537,7 @@ const JA = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/ugR79DX2CHE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'ja', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2671,7 +2609,7 @@ const JA = `
       <div class="promo-video-3d-wrap">
         <div class="promo-video-frame">
           <div class="promo-video-screen">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/ugR79DX2CHE?si=8geOb3H2XYk8Q-js" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'ja', title: "5つのトレイル。5つの冒険。1つの特別な場所。" })}
           </div>
         </div>
       </div>
@@ -2694,12 +2632,7 @@ const JA = `
     <!-- CTA -->
     <div class="policy-cta trail-cta" style="position:relative; overflow:hidden;">
   <div class="cta-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/U4RogvmCLFU?autoplay=1&mute=1&loop=1&playlist=U4RogvmCLFU&controls=0&showinfo=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'utv-cta', priority: false })}
   </div>
   <div class="cta-video-overlay"></div>
       <span class="trail-cta-watermark">冒険が待っています</span>
@@ -2769,12 +2702,7 @@ const ZH = `
   <!-- HERO -->
   <div class="trail-hero">
     <div class="trail-hero-video-bg">
-  <iframe
-  src="https://www.youtube.com/embed/YQVFzCTh4m4?autoplay=1&mute=1&loop=1&playlist=YQVFzCTh4m4&controls=0&showinfo=0&rel=0&playsinline=1"
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
+  ${renderAmbient({ clip: 'utv-hero' })}
 </div>
     <div class="trail-hero-overlay"></div>
     <div class="trail-hero-content">
@@ -2813,7 +2741,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/U4RogvmCLFU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'U4RogvmCLFU', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2821,7 +2749,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/keP0VM7arfU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'keP0VM7arfU', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2829,7 +2757,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/zVhDfvb3W3U" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'zVhDfvb3W3U', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2837,7 +2765,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/NHmuaQLcenk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'NHmuaQLcenk', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2845,7 +2773,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Pld_Ud8Vg58" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Pld_Ud8Vg58', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2853,7 +2781,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_28bv0vq_OY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_28bv0vq_OY', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2861,7 +2789,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/guQRW68vlIQ" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'guQRW68vlIQ', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2869,7 +2797,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/IfIEozbAWXc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'IfIEozbAWXc', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2877,7 +2805,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/c0Ikw96DuUk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'c0Ikw96DuUk', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2885,7 +2813,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Qpqn3COiM-c" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Qpqn3COiM-c', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2893,7 +2821,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/vEX-XavayK8" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'vEX-XavayK8', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2901,7 +2829,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/LsqbwVkwrbw" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'LsqbwVkwrbw', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2909,7 +2837,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/YQVFzCTh4m4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'YQVFzCTh4m4', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2917,7 +2845,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/BHOABkrNnnE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'BHOABkrNnnE', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2925,7 +2853,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/tC9hDT--vNE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'tC9hDT--vNE', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2933,7 +2861,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_GEkyZvT1NY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_GEkyZvT1NY', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2941,7 +2869,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/9o5CePPqr9k" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '9o5CePPqr9k', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2949,7 +2877,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/AkBqq7C6XhM" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'AkBqq7C6XhM', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2957,7 +2885,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/0j4NYKi5rl4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '0j4NYKi5rl4', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2965,7 +2893,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/oXR3mkEPxQc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'oXR3mkEPxQc', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -2973,7 +2901,7 @@ const ZH = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/ugR79DX2CHE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'zh', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3045,7 +2973,7 @@ const ZH = `
       <div class="promo-video-3d-wrap">
         <div class="promo-video-frame">
           <div class="promo-video-screen">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/ugR79DX2CHE?si=8geOb3H2XYk8Q-js" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'zh', title: "5 条越野路线。5 次冒险。1 个非凡之地。" })}
           </div>
         </div>
       </div>
@@ -3068,12 +2996,7 @@ const ZH = `
     <!-- CTA -->
     <div class="policy-cta trail-cta" style="position:relative; overflow:hidden;">
   <div class="cta-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/U4RogvmCLFU?autoplay=1&mute=1&loop=1&playlist=U4RogvmCLFU&controls=0&showinfo=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'utv-cta', priority: false })}
   </div>
   <div class="cta-video-overlay"></div>
       <span class="trail-cta-watermark">冒险在等你</span>
@@ -3157,12 +3080,7 @@ const AR = `
   <!-- HERO -->
   <div class="trail-hero">
     <div class="trail-hero-video-bg">
-  <iframe
-  src="https://www.youtube.com/embed/YQVFzCTh4m4?autoplay=1&mute=1&loop=1&playlist=YQVFzCTh4m4&controls=0&showinfo=0&rel=0&playsinline=1"
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
+  ${renderAmbient({ clip: 'utv-hero' })}
 </div>
     <div class="trail-hero-overlay"></div>
     <div class="trail-hero-content">
@@ -3201,7 +3119,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/U4RogvmCLFU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'U4RogvmCLFU', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3209,7 +3127,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/keP0VM7arfU" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'keP0VM7arfU', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3217,7 +3135,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/zVhDfvb3W3U" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'zVhDfvb3W3U', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3225,7 +3143,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/NHmuaQLcenk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'NHmuaQLcenk', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3233,7 +3151,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Pld_Ud8Vg58" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Pld_Ud8Vg58', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3241,7 +3159,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_28bv0vq_OY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_28bv0vq_OY', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3249,7 +3167,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/guQRW68vlIQ" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'guQRW68vlIQ', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3257,7 +3175,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/IfIEozbAWXc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'IfIEozbAWXc', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3265,7 +3183,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/c0Ikw96DuUk" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'c0Ikw96DuUk', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3273,7 +3191,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/Qpqn3COiM-c" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'Qpqn3COiM-c', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3281,7 +3199,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/vEX-XavayK8" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'vEX-XavayK8', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3289,7 +3207,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/LsqbwVkwrbw" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'LsqbwVkwrbw', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3297,7 +3215,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/YQVFzCTh4m4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'YQVFzCTh4m4', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3305,7 +3223,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/BHOABkrNnnE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'BHOABkrNnnE', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3313,7 +3231,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/tC9hDT--vNE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'tC9hDT--vNE', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3321,7 +3239,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/_GEkyZvT1NY" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '_GEkyZvT1NY', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3329,7 +3247,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/9o5CePPqr9k" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '9o5CePPqr9k', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3337,7 +3255,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/AkBqq7C6XhM" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'AkBqq7C6XhM', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3345,7 +3263,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/0j4NYKi5rl4" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: '0j4NYKi5rl4', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3353,7 +3271,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/oXR3mkEPxQc" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'oXR3mkEPxQc', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3361,7 +3279,7 @@ const AR = `
             <div class="docs-beach-carousel-slide">
               <div class="docs-beach-portrait-frame">
                 <div class="docs-beach-portrait-screen">
-                  <iframe src="https://www.youtube.com/embed/ugR79DX2CHE" title="Doc's Beach Vernal Utah" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>
+                  ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'ar', title: "Doc's Beach Vernal Utah" })}
                 </div>
               </div>
             </div>
@@ -3433,7 +3351,7 @@ const AR = `
       <div class="promo-video-3d-wrap">
         <div class="promo-video-frame">
           <div class="promo-video-screen">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/ugR79DX2CHE?si=8geOb3H2XYk8Q-js" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            ${renderFacade({ videoId: 'ugR79DX2CHE', lang: 'ar', title: "خمسة مسارات. خمس مغامرات. مكان واحد استثنائي." })}
           </div>
         </div>
       </div>
@@ -3456,12 +3374,7 @@ const AR = `
     <!-- CTA -->
     <div class="policy-cta trail-cta" style="position:relative; overflow:hidden;">
   <div class="cta-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/U4RogvmCLFU?autoplay=1&mute=1&loop=1&playlist=U4RogvmCLFU&controls=0&showinfo=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'utv-cta', priority: false })}
   </div>
   <div class="cta-video-overlay"></div>
       <span class="trail-cta-watermark">ADVENTURE AWAITS</span>
