@@ -3,3 +3,8 @@ dist/
 .astro/
 .DS_Store
 *.log
+
+# Responsive image variants (homepage gallery, video posters): generated at build time
+# by scripts/perf/gallery-variants.mjs
+public/images/gallery/
+public/images/posters/

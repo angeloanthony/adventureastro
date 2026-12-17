@@ -138,7 +138,12 @@ const phoneHref = contactConfig && contactConfig.phoneFormat === 'plus' ? SITE.p
     <div class="footer-content">
       <div class="footer-section">
         <div class="footer-logo">
-          <img src="/images/logo.webp" alt={SITE.name} height={logoHeight}>
+          {/* Drawn 60-80px square (styles.css .footer-logo img); far below the fold. */}
+          <img src="/images/logo.webp"
+            srcset="/images/logo-160.webp 160w, /images/logo-320.webp 320w, /images/logo-640.webp 640w, /images/logo.webp 1024w"
+            sizes="(max-width: 480px) 60px, 80px"
+            loading="lazy" decoding="async"
+            alt={SITE.name} height={logoHeight}>
         </div>
         <p>{tagline}</p>
         {brandPhone && (

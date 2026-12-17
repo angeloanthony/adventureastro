@@ -4,6 +4,10 @@
 // in the Our History/Our Future story kept first-person singular, exactly
 // mirroring the English narration).
 import { DEFAULT_LOCALE } from '../lib/i18n';
+// V-1 Phase B 3/4. This file is a `set:html` string export, so an Astro component inside
+// it would render as inert text; src/lib/video-embed.ts is the single implementation and
+// the .astro components wrap the same functions. Same pattern as renderGallery.
+import { renderAmbient, renderFacade } from '../lib/video-embed';
 
 export const bodyHtml = `
 <!-- ================================================
@@ -14,12 +18,7 @@ export const bodyHtml = `
 <!-- Hero Section — H1 now keyword-relevant while keeping brand voice -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
   <div class="about-hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/LsqbwVkwrbw?autoplay=1&mute=1&loop=1&playlist=LsqbwVkwrbw&controls=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'about-hero' })}
   </div>
   <div class="about-hero-overlay"></div>
   <div class="about-hero-content">
@@ -48,13 +47,7 @@ export const bodyHtml = `
               <p>Stunning red rock canyons and pristine waters</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/tktE4GbS9gQ?si=PwYv9yMUs-yYAM4U"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'tktE4GbS9gQ', lang: 'en', title: 'Flaming Gorge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -64,13 +57,7 @@ export const bodyHtml = `
               <p>Ancient fossil beds and prehistoric landscapes</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=OYkfE56RP_uMcHoF"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'en', title: 'Dinosaur Monument' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -80,13 +67,7 @@ export const bodyHtml = `
               <p>World-class rafting and fishing destination</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/p05cObabbjg?si=gjsw6MKCJHx6s6Vq"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'p05cObabbjg', lang: 'en', title: 'Green River' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -96,13 +77,7 @@ export const bodyHtml = `
               <p>Thousands of years of indigenous history</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/fwzaXWfuFdk?si=Xt1_DCIPRzqx7QDL"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'fwzaXWfuFdk', lang: 'en', title: 'Ancient Petroglyphs' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -112,13 +87,7 @@ export const bodyHtml = `
               <p>Majestic peaks and alpine wilderness</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/AanVVzP0_oM?si=5GOFOiI5MBc5dm1D"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'AanVVzP0_oM', lang: 'en', title: 'Uintah Mountains' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -128,13 +97,7 @@ export const bodyHtml = `
               <p>Otherworldly rock formations and desert beauty</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/m64J-ovzTf4?si=FLULmmhzbq8zDzV2"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'm64J-ovzTf4', lang: 'en', title: 'Fantasy Canyon' })}
             </div>
           </div>
         </div>
@@ -159,7 +122,7 @@ export const bodyHtml = `
       <!-- Family Photo Section -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave and Trudy Wilson, owners of Adventure Tours Vernal, with their family" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave and Trudy Wilson, owners of Adventure Tours Vernal, with their family" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Meet the Wilson Family</h3>
             <p>Dave and Trudy Wilson with their four children and grandson</p>
@@ -263,12 +226,7 @@ const ES = `
 <!-- Sección Hero -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
   <div class="about-hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/LsqbwVkwrbw?autoplay=1&mute=1&loop=1&playlist=LsqbwVkwrbw&controls=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'about-hero' })}
   </div>
   <div class="about-hero-overlay"></div>
   <div class="about-hero-content">
@@ -297,13 +255,7 @@ const ES = `
               <p>Impresionantes cañones de roca roja y aguas cristalinas</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/tktE4GbS9gQ?si=PwYv9yMUs-yYAM4U"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'tktE4GbS9gQ', lang: 'es', title: 'Flaming Gorge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -313,13 +265,7 @@ const ES = `
               <p>Antiguos yacimientos fósiles y paisajes prehistóricos</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=OYkfE56RP_uMcHoF"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'es', title: 'Monumento a los Dinosaurios' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -329,13 +275,7 @@ const ES = `
               <p>Destino de rafting y pesca de clase mundial</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/p05cObabbjg?si=gjsw6MKCJHx6s6Vq"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'p05cObabbjg', lang: 'es', title: 'Green River' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -345,13 +285,7 @@ const ES = `
               <p>Miles de años de historia indígena</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/fwzaXWfuFdk?si=Xt1_DCIPRzqx7QDL"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'fwzaXWfuFdk', lang: 'es', title: 'Petroglifos Antiguos' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -361,13 +295,7 @@ const ES = `
               <p>Picos majestuosos y naturaleza alpina</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/AanVVzP0_oM?si=5GOFOiI5MBc5dm1D"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'AanVVzP0_oM', lang: 'es', title: 'Montañas Uintah' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -377,13 +305,7 @@ const ES = `
               <p>Formaciones rocosas de otro mundo y belleza del desierto</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/m64J-ovzTf4?si=FLULmmhzbq8zDzV2"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'm64J-ovzTf4', lang: 'es', title: 'Fantasy Canyon' })}
             </div>
           </div>
         </div>
@@ -408,7 +330,7 @@ const ES = `
       <!-- Sección Foto Familiar -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave y Trudy Wilson, propietarios de Adventure Tours Vernal, con su familia" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave y Trudy Wilson, propietarios de Adventure Tours Vernal, con su familia" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Conozca a la Familia Wilson</h3>
             <p>Dave y Trudy Wilson con sus cuatro hijos y su nieto</p>
@@ -512,12 +434,7 @@ const IT = `
 <!-- Sezione Hero -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
   <div class="about-hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/LsqbwVkwrbw?autoplay=1&mute=1&loop=1&playlist=LsqbwVkwrbw&controls=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'about-hero' })}
   </div>
   <div class="about-hero-overlay"></div>
   <div class="about-hero-content">
@@ -546,13 +463,7 @@ const IT = `
               <p>Splendidi canyon di roccia rossa e acque cristalline</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/tktE4GbS9gQ?si=PwYv9yMUs-yYAM4U"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'tktE4GbS9gQ', lang: 'it', title: 'Flaming Gorge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -562,13 +473,7 @@ const IT = `
               <p>Antichi giacimenti fossili e paesaggi preistorici</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=OYkfE56RP_uMcHoF"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'it', title: 'Monumento ai Dinosauri' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -578,13 +483,7 @@ const IT = `
               <p>Destinazione di rafting e pesca di livello mondiale</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/p05cObabbjg?si=gjsw6MKCJHx6s6Vq"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'p05cObabbjg', lang: 'it', title: 'Green River' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -594,13 +493,7 @@ const IT = `
               <p>Migliaia di anni di storia indigena</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/fwzaXWfuFdk?si=Xt1_DCIPRzqx7QDL"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'fwzaXWfuFdk', lang: 'it', title: 'Antichi Petroglifi' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -610,13 +503,7 @@ const IT = `
               <p>Vette maestose e natura alpina incontaminata</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/AanVVzP0_oM?si=5GOFOiI5MBc5dm1D"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'AanVVzP0_oM', lang: 'it', title: 'Montagne Uintah' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -626,13 +513,7 @@ const IT = `
               <p>Formazioni rocciose fuori dal mondo e bellezza del deserto</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/m64J-ovzTf4?si=FLULmmhzbq8zDzV2"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'm64J-ovzTf4', lang: 'it', title: 'Fantasy Canyon' })}
             </div>
           </div>
         </div>
@@ -657,7 +538,7 @@ const IT = `
       <!-- Sezione Foto di Famiglia -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave e Trudy Wilson, proprietari di Adventure Tours Vernal, con la loro famiglia" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave e Trudy Wilson, proprietari di Adventure Tours Vernal, con la loro famiglia" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Conosca la Famiglia Wilson</h3>
             <p>Dave e Trudy Wilson con i loro quattro figli e il nipote</p>
@@ -761,12 +642,7 @@ const PT = `
 <!-- Secção Hero -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
   <div class="about-hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/LsqbwVkwrbw?autoplay=1&mute=1&loop=1&playlist=LsqbwVkwrbw&controls=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'about-hero' })}
   </div>
   <div class="about-hero-overlay"></div>
   <div class="about-hero-content">
@@ -795,13 +671,7 @@ const PT = `
               <p>Canhões deslumbrantes de rocha vermelha e águas cristalinas</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/tktE4GbS9gQ?si=PwYv9yMUs-yYAM4U"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'tktE4GbS9gQ', lang: 'pt', title: 'Flaming Gorge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -811,13 +681,7 @@ const PT = `
               <p>Antigos leitos fósseis e paisagens pré-históricas</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=OYkfE56RP_uMcHoF"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'pt', title: 'Dinosaur Monument' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -827,13 +691,7 @@ const PT = `
               <p>Destino de rafting e pesca de classe mundial</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/p05cObabbjg?si=gjsw6MKCJHx6s6Vq"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'p05cObabbjg', lang: 'pt', title: 'Green River' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -843,13 +701,7 @@ const PT = `
               <p>Milhares de anos de história indígena</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/fwzaXWfuFdk?si=Xt1_DCIPRzqx7QDL"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'fwzaXWfuFdk', lang: 'pt', title: 'Petróglifos Antigos' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -859,13 +711,7 @@ const PT = `
               <p>Picos majestosos e natureza alpina selvagem</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/AanVVzP0_oM?si=5GOFOiI5MBc5dm1D"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'AanVVzP0_oM', lang: 'pt', title: 'Montanhas Uintah' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -875,13 +721,7 @@ const PT = `
               <p>Formações rochosas de outro mundo e beleza do deserto</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/m64J-ovzTf4?si=FLULmmhzbq8zDzV2"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'm64J-ovzTf4', lang: 'pt', title: 'Fantasy Canyon' })}
             </div>
           </div>
         </div>
@@ -906,7 +746,7 @@ const PT = `
       <!-- Secção da Foto de Família -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave e Trudy Wilson, proprietários da Adventure Tours Vernal, com a família" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave e Trudy Wilson, proprietários da Adventure Tours Vernal, com a família" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Conhece a Família Wilson</h3>
             <p>Dave e Trudy Wilson com os quatro filhos e o neto</p>
@@ -1010,12 +850,7 @@ const FR = `
 <!-- Section Hero -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
   <div class="about-hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/LsqbwVkwrbw?autoplay=1&mute=1&loop=1&playlist=LsqbwVkwrbw&controls=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'about-hero' })}
   </div>
   <div class="about-hero-overlay"></div>
   <div class="about-hero-content">
@@ -1044,13 +879,7 @@ const FR = `
               <p>Des canyons de roche rouge saisissants et des eaux cristallines</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/tktE4GbS9gQ?si=PwYv9yMUs-yYAM4U"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'tktE4GbS9gQ', lang: 'fr', title: 'Flaming Gorge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1060,13 +889,7 @@ const FR = `
               <p>D'anciens gisements de fossiles et des paysages préhistoriques</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=OYkfE56RP_uMcHoF"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'fr', title: 'Dinosaur Monument' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1076,13 +899,7 @@ const FR = `
               <p>Une destination de rafting et de pêche de classe mondiale</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/p05cObabbjg?si=gjsw6MKCJHx6s6Vq"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'p05cObabbjg', lang: 'fr', title: 'Green River' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1092,13 +909,7 @@ const FR = `
               <p>Des milliers d'années d'histoire autochtone</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/fwzaXWfuFdk?si=Xt1_DCIPRzqx7QDL"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'fwzaXWfuFdk', lang: 'fr', title: 'Pétroglyphes Anciens' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1108,13 +919,7 @@ const FR = `
               <p>Des sommets majestueux et une nature alpine sauvage</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/AanVVzP0_oM?si=5GOFOiI5MBc5dm1D"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'AanVVzP0_oM', lang: 'fr', title: 'Montagnes Uintah' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1124,13 +929,7 @@ const FR = `
               <p>Des formations rocheuses d'un autre monde et la beauté du désert</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/m64J-ovzTf4?si=FLULmmhzbq8zDzV2"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'm64J-ovzTf4', lang: 'fr', title: 'Fantasy Canyon' })}
             </div>
           </div>
         </div>
@@ -1155,7 +954,7 @@ const FR = `
       <!-- Section Photo de Famille -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave et Trudy Wilson, propriétaires d'Adventure Tours Vernal, avec leur famille" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave et Trudy Wilson, propriétaires d'Adventure Tours Vernal, avec leur famille" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Découvrez la Famille Wilson</h3>
             <p>Dave et Trudy Wilson avec leurs quatre enfants et leur petit-fils</p>
@@ -1259,12 +1058,7 @@ const DE = `
 <!-- Hero-Bereich -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
   <div class="about-hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/LsqbwVkwrbw?autoplay=1&mute=1&loop=1&playlist=LsqbwVkwrbw&controls=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'about-hero' })}
   </div>
   <div class="about-hero-overlay"></div>
   <div class="about-hero-content">
@@ -1293,13 +1087,7 @@ const DE = `
               <p>Atemberaubende Rotfelsen-Canyons und unberührte Gewässer</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/tktE4GbS9gQ?si=PwYv9yMUs-yYAM4U"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'tktE4GbS9gQ', lang: 'de', title: 'Flaming Gorge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1309,13 +1097,7 @@ const DE = `
               <p>Uralte Fossilienlagerstätten und prähistorische Landschaften</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=OYkfE56RP_uMcHoF"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'de', title: 'Dinosaur Monument' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1325,13 +1107,7 @@ const DE = `
               <p>Weltklasse-Ziel für Rafting und Angeln</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/p05cObabbjg?si=gjsw6MKCJHx6s6Vq"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'p05cObabbjg', lang: 'de', title: 'Green River' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1341,13 +1117,7 @@ const DE = `
               <p>Jahrtausende indigener Geschichte</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/fwzaXWfuFdk?si=Xt1_DCIPRzqx7QDL"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'fwzaXWfuFdk', lang: 'de', title: 'Alte Petroglyphen' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1357,13 +1127,7 @@ const DE = `
               <p>Majestätische Gipfel und alpine Wildnis</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/AanVVzP0_oM?si=5GOFOiI5MBc5dm1D"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'AanVVzP0_oM', lang: 'de', title: 'Uintah-Berge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1373,13 +1137,7 @@ const DE = `
               <p>Fremdartige Felsformationen und Wüstenschönheit</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/m64J-ovzTf4?si=FLULmmhzbq8zDzV2"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'm64J-ovzTf4', lang: 'de', title: 'Fantasy Canyon' })}
             </div>
           </div>
         </div>
@@ -1404,7 +1162,7 @@ const DE = `
       <!-- Familienfoto-Bereich -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave und Trudy Wilson, Inhaber von Adventure Tours Vernal, mit ihrer Familie" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave und Trudy Wilson, Inhaber von Adventure Tours Vernal, mit ihrer Familie" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Lerne die Familie Wilson kennen</h3>
             <p>Dave und Trudy Wilson mit ihren vier Kindern und ihrem Enkel</p>
@@ -1508,12 +1266,7 @@ const JA = `
 <!-- ヒーローセクション -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
   <div class="about-hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/LsqbwVkwrbw?autoplay=1&mute=1&loop=1&playlist=LsqbwVkwrbw&controls=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'about-hero' })}
   </div>
   <div class="about-hero-overlay"></div>
   <div class="about-hero-content">
@@ -1542,13 +1295,7 @@ const JA = `
               <p>息をのむような赤い岩の峡谷と、澄みきった水</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/tktE4GbS9gQ?si=PwYv9yMUs-yYAM4U"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'tktE4GbS9gQ', lang: 'ja', title: 'Flaming Gorge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1558,13 +1305,7 @@ const JA = `
               <p>太古の化石層と、先史時代の風景</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=OYkfE56RP_uMcHoF"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'ja', title: 'Dinosaur Monument' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1574,13 +1315,7 @@ const JA = `
               <p>世界有数のラフティングとフィッシングの舞台</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/p05cObabbjg?si=gjsw6MKCJHx6s6Vq"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'p05cObabbjg', lang: 'ja', title: 'Green River' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1590,13 +1325,7 @@ const JA = `
               <p>何千年にもわたる先住民の歴史</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/fwzaXWfuFdk?si=Xt1_DCIPRzqx7QDL"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'fwzaXWfuFdk', lang: 'ja', title: '古代の岩絵' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1606,13 +1335,7 @@ const JA = `
               <p>雄大な峰々と、高山の原野</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/AanVVzP0_oM?si=5GOFOiI5MBc5dm1D"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'AanVVzP0_oM', lang: 'ja', title: 'ユインタ山脈' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1622,13 +1345,7 @@ const JA = `
               <p>この世のものとは思えない岩の造形と、砂漠の美しさ</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/m64J-ovzTf4?si=FLULmmhzbq8zDzV2"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'm64J-ovzTf4', lang: 'ja', title: 'Fantasy Canyon' })}
             </div>
           </div>
         </div>
@@ -1653,7 +1370,7 @@ const JA = `
       <!-- 家族写真セクション -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Adventure Tours Vernalのオーナーである Dave Wilson と Trudy Wilson、そして家族" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Adventure Tours Vernalのオーナーである Dave Wilson と Trudy Wilson、そして家族" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>Wilson一家のご紹介</h3>
             <p>Dave WilsonとTrudy Wilson、4人の子どもたち、そして孫</p>
@@ -1757,12 +1474,7 @@ const ZH = `
 <!-- Hero Section — H1 now keyword-relevant while keeping brand voice -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
   <div class="about-hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/LsqbwVkwrbw?autoplay=1&mute=1&loop=1&playlist=LsqbwVkwrbw&controls=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'about-hero' })}
   </div>
   <div class="about-hero-overlay"></div>
   <div class="about-hero-content">
@@ -1791,13 +1503,7 @@ const ZH = `
               <p>震撼人心的红岩峡谷与澄澈的水域</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/tktE4GbS9gQ?si=PwYv9yMUs-yYAM4U"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'tktE4GbS9gQ', lang: 'zh', title: 'Flaming Gorge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1807,13 +1513,7 @@ const ZH = `
               <p>远古的化石层与史前风貌</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=OYkfE56RP_uMcHoF"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'zh', title: 'Dinosaur Monument' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1823,13 +1523,7 @@ const ZH = `
               <p>世界级的漂流与钓鱼胜地</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/p05cObabbjg?si=gjsw6MKCJHx6s6Vq"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'p05cObabbjg', lang: 'zh', title: 'Green River' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1839,13 +1533,7 @@ const ZH = `
               <p>数千年的原住民历史</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/fwzaXWfuFdk?si=Xt1_DCIPRzqx7QDL"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'fwzaXWfuFdk', lang: 'zh', title: '古老岩画' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1855,13 +1543,7 @@ const ZH = `
               <p>雄伟的山峰与高山荒野</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/AanVVzP0_oM?si=5GOFOiI5MBc5dm1D"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'AanVVzP0_oM', lang: 'zh', title: 'Uintah Mountains' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -1871,13 +1553,7 @@ const ZH = `
               <p>宛如异世界的岩石造型与沙漠之美</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/m64J-ovzTf4?si=FLULmmhzbq8zDzV2"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'm64J-ovzTf4', lang: 'zh', title: 'Fantasy Canyon' })}
             </div>
           </div>
         </div>
@@ -1902,7 +1578,7 @@ const ZH = `
       <!-- Family Photo Section -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Adventure Tours Vernal 的老板 Dave Wilson 和 Trudy Wilson 与家人的合影" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Adventure Tours Vernal 的老板 Dave Wilson 和 Trudy Wilson 与家人的合影" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>认识 Wilson 一家</h3>
             <p>Dave 和 Trudy Wilson 与他们的四个孩子和外孙</p>
@@ -2025,12 +1701,7 @@ const AR = `
 <!-- قسم الواجهة — العنوان الرئيسي وثيق الصلة بالكلمات المفتاحية مع الحفاظ على نبرة العلامة -->
 <section class="about-hero" style="position:relative; overflow:hidden;">
   <div class="about-hero-video-bg">
-    <iframe
-      src="https://www.youtube.com/embed/LsqbwVkwrbw?autoplay=1&mute=1&loop=1&playlist=LsqbwVkwrbw&controls=0&rel=0&playsinline=1"
-      frameborder="0"
-      allow="autoplay; encrypted-media"
-      allowfullscreen>
-    </iframe>
+    ${renderAmbient({ clip: 'about-hero' })}
   </div>
   <div class="about-hero-overlay"></div>
   <div class="about-hero-content">
@@ -2059,13 +1730,7 @@ const AR = `
               <p>أخاديد خلابة من الصخر الأحمر ومياه صافية</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/tktE4GbS9gQ?si=PwYv9yMUs-yYAM4U"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'tktE4GbS9gQ', lang: 'ar', title: 'Flaming Gorge' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -2075,13 +1740,7 @@ const AR = `
               <p>طبقات أحافير قديمة ومشاهد ما قبل التاريخ</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=OYkfE56RP_uMcHoF"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'ar', title: 'Dinosaur Monument' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -2091,13 +1750,7 @@ const AR = `
               <p>وجهة عالمية المستوى للتجديف والصيد</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/p05cObabbjg?si=gjsw6MKCJHx6s6Vq"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'p05cObabbjg', lang: 'ar', title: 'Green River' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -2107,13 +1760,7 @@ const AR = `
               <p>آلاف السنين من تاريخ السكان الأصليين</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/fwzaXWfuFdk?si=Xt1_DCIPRzqx7QDL"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'fwzaXWfuFdk', lang: 'ar', title: 'النقوش الصخرية القديمة' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -2123,13 +1770,7 @@ const AR = `
               <p>قمم شامخة وبرّية جبلية عالية</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/AanVVzP0_oM?si=5GOFOiI5MBc5dm1D"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'AanVVzP0_oM', lang: 'ar', title: 'جبال Uintah' })}
             </div>
           </div>
           <div class="highlight-item">
@@ -2139,13 +1780,7 @@ const AR = `
               <p>تشكيلات صخرية من عالم آخر وجمال صحراوي</p>
             </div>
             <div class="video-embed-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/m64J-ovzTf4?si=FLULmmhzbq8zDzV2"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
+              ${renderFacade({ videoId: 'm64J-ovzTf4', lang: 'ar', title: 'Fantasy Canyon' })}
             </div>
           </div>
         </div>
@@ -2170,7 +1805,7 @@ const AR = `
       <!-- قسم صورة العائلة -->
       <div class="family-section">
         <div class="family-photo-container">
-          <img src="/images/wilson-family.webp" alt="Dave and Trudy Wilson مالكا شركة Adventure Tours Vernal مع عائلتهما" class="family-photo">
+          <img src="/images/wilson-family.webp" alt="Dave and Trudy Wilson مالكا شركة Adventure Tours Vernal مع عائلتهما" class="family-photo" width="1198" height="791" loading="lazy" decoding="async">
           <div class="family-photo-caption">
             <h3>تعرّف على عائلة Wilson</h3>
             <p>Dave and Trudy Wilson مع أبنائهما الأربعة وحفيدهما</p>

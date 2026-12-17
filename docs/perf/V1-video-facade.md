@@ -154,14 +154,59 @@ the caller's — it is a content decision — but the mechanism behind each is t
 `ambient` deliberately renders **no play affordance**; a background loop that advertises
 itself as clickable is a worse defect than the bytes it saves.
 
-**Thumbnails.** `hqdefault.jpg` for `facade`, from `i.ytimg.com`. **Not `maxresdefault`** —
-it is absent for some uploads and YouTube answers with a 120×90 grey placeholder rather than
-a 404, so the failure is invisible and uncatchable client-side. `ambient` posters are
-**self-hosted**, because they are LCP candidates and an LCP element must not depend on a
-third-party host that is not preconnected.
+**Thumbnails.** ~~`hqdefault.jpg` for `facade`, from `i.ytimg.com`~~ — **REVERSED at Phase B
+3/4; both poster kinds are now self-hosted. See §2a.** The original rule and its reasoning
+are kept below because the reasoning was right and the conclusion still followed from it
+until the premise changed.
+
+> Not `maxresdefault` — it is absent for some uploads and YouTube answers with a 120×90
+> grey placeholder rather than a 404, so the failure is invisible and uncatchable
+> client-side. `ambient` posters are self-hosted, because they are LCP candidates and an
+> LCP element must not depend on a third-party host that is not preconnected.
 
 This settles the *poster image* only. It decides nothing about whether the ambient **video**
 stays on YouTube — that is §7.2, and it stays open on purpose.
+
+### 2a. Three media types, not one — a taxonomy the implementation produced
+
+The brief said "videos" throughout. Building it produced **three** things that differ in
+what the repository owns, and naming them separately makes every other rule easier to state:
+
+| # | Type | The asset | Owned by | Loaded |
+|---|---|---|---|---|
+| 1 | **Interactive video** | the upload itself | YouTube | only on activation |
+| 2 | **Ambient loop** | a decorative muted background | poster **ours**, playback YouTube's *for now* (§7.2 open) | poster immediately, player after `load` |
+| 3 | **Facade poster** | the still a click-to-play placement shows | **ours, unconditionally** | immediately |
+
+**Why type 3 reversed §2.** The `hqdefault` rule was reasoning about **hotlinking**, and it
+was correct about hotlinking: a missing `maxresdefault` degrades silently to a grey
+placeholder. That reasoning does not survive the asset being fetched **once, at author
+time** — a missing maxres is then visible immediately, to a human, before anything ships.
+The rule protected against a failure mode self-hosting removes outright.
+
+What it cost was measured on the homepage hero: `hqdefault` is 480×360 **and 4:3**, so
+`object-fit: cover` crops the letterboxing and the usable source is about 480×270 — upscaled
+~2.25× at hero size, visibly softer than the `maxresdefault` the hand-rolled facade had been
+using all along. So the trade was never "hotlink maxres vs hotlink hqdefault"; it was *keep
+depending on YouTube for static images* vs *treat them like the other 203 images in
+`public/images/`*.
+
+**The measured result: facade mode now makes zero requests to any YouTube host before the
+user activates a player** — not a player, not a thumbnail. `/` and `/about/` both report
+`0 youtube player(s), 0 poster(s)` before `load` (§6.3a).
+
+**No runtime fallback, on purpose.** `renderFacade` **throws** for an unregistered id rather
+than hotlinking, so a new placement cannot quietly reintroduce the dependency. All nine
+registered sources were verified as real 1280×720 frames (90–436 KB, not the ~2 KB
+placeholder) before being committed as webp at 56–268 KB.
+
+**And it cost a gate failure that was worth having.** Self-hosting removed the
+`i.ytimg.com/vi/<id>/` URL, which was the facade's *only* carrier of video identity — so
+gate 4m failed the build for **10 videos across 16 pages**. That is the identical hole
+`data-video-id` was added to close for the ambient form, reopened in the facade by the very
+change that removed its last YouTube dependency. The facade now declares `data-video-id`
+alongside its behavioural `data-yt-facade` hook. Nothing else in the suite would have
+noticed.
 
 **No preconnect in `<head>`.** `dns-prefetch` + `preconnect` are injected on first hover or
 focus, per the review. This is the one point where the review's advice is adopted unchanged.
@@ -221,7 +266,33 @@ blocks, verify by reverse-transform.
 **The conservation test.** Byte-identity is the wrong test — Phase B moves bytes on purpose.
 The right one: **the multiset of video IDs per rendered page must be identical to V-0, page
 for page, across all 620.** That test would have caught §1.4's defect on its own, which is
-the argument for it.
+the argument for it. (Corrected to a *set* when 4m was built — §6.1.2.)
+
+**And a browser review per family, before the next family starts — §6.3a.** Added after
+1/4, which shipped two defects that every static check passed and one of which meant the
+feature did nothing on any page. Conservation proves the corpus still names the right
+videos; it cannot prove the code ran or that the pixels landed.
+
+**Progress**
+
+| # | Family | Embeds | Status |
+|---|---|---:|---|
+| 1 | `/guides/moab-utv-tours/` | 1 | ✔ `a513bc2` + fix `845ad94` · browser review green |
+| 2 | `/` | 5 | ✔ `4cc52cf` · 1 ambient + 4 facade · browser review green |
+| 3 | `/about/` | 7 | ✔ 1 ambient + 6 facade · browser review green |
+| 4 | `/utv/` | 24 | — booking page, last, with the most evidence behind it |
+| — | gate 4l | — | ✔ written + differentially tested, **deliberately not wired** |
+
+**Hardcoded embeds remaining in `src/`: 192**, all in `src/page-content/utv.ts` across 21
+distinct videos. That is the number gate 4l drives to zero, and the commit that migrates
+`/utv/` is the one that adds 4l to `gates:src`.
+
+**A structural note the second family forced.** Phase A's `.astro` components reach **one
+family of four**: `/`, `/about/` and `/utv/` are `export const bodyHtml` strings rendered
+through `set:html`, where an Astro component is inert text. §6.4's ascending-embed order put
+the single MDX family first, so this was invisible until 2/4. `src/lib/video-embed.ts` is now
+the single implementation and the `.astro` files are thin wrappers over it — the same shape
+`renderGallery(locale)` already used for the 105-slide gallery.
 
 ---
 
@@ -423,6 +494,79 @@ window agreed at V-0, with the migration reversible if one moves the wrong way.
 
 The asymmetry is the finding: **three of these four can still be baselined, but only if V-0
 does it before Phase B ships.** After that the window has closed permanently.
+
+### 6.3a Browser review — the third layer, and it is per-family blocking
+
+Added after Phase B 1/4, because that migration shipped two defects that **`astro check`
+and all nine gates passed**, and one of them meant the feature did nothing at all:
+
+| Defect | Why every static check missed it |
+|---|---|
+| The swap-in listener never ran on any page — an `is:inline` `<head>` script queried for a `<body>` element that did not exist yet | The document was perfect. The defect was in **when code ran**. |
+| The poster rendered stretched — cover rules size the box to the viewport, and an `<img>` defaults to `object-fit: fill` where an `<iframe>` scales its own content | The markup, the geometry and the box were all correct. The **image inside the box** was wrong. |
+
+Three layers, and the distinction is the same one §6 already draws between gates, targets
+and guardrails — each verifies a property the others structurally cannot reach:
+
+| Layer | Verifies | Mechanism |
+|---|---|---|
+| **Static** | rendered HTML, headings, links, direction, isolation, media identity | `gates:src` + `gates:dist`, wired into `build` and CI |
+| **Behavioural** | does the code run, when, and does it do the thing | `scripts/perf/browser-review.mjs` |
+| **Visual** | does it land on the right pixels | same script, plus a human looking at `REVIEW_SHOTS` |
+
+**Seven checks, run per migrated family before the next one starts:**
+
+1. poster present at initial load · 2. swap occurs · 3. no visual jump — the player must land
+on the poster's exact box **and** compute the same `filter` · 4. `prefers-reduced-motion`
+keeps the poster · 5. keyboard activation reaches and fires a `facade` · 6. zero console
+errors · 7. **no video-host request before `load`**.
+
+**It is manual and is NOT wired into `build` or CI, deliberately.** It needs a browser and
+a served build; CI's whole job runs in 124s and a browser download would dominate it.
+Playwright is deliberately **not** a project dependency for the same reason — `npm ci` in
+CI must not grow a browser. It joins the manual gates 4a–4e in
+[`MULTILINGUAL_HANDOFF.md`](../../MULTILINGUAL_HANDOFF.md) §7.2.
+
+```
+npm i -D playwright && npx playwright install chromium
+npm run preview &
+node scripts/perf/browser-review.mjs /guides/moab-utv-tours/
+```
+
+**It was verified by reintroducing the defects it exists to catch**, per the standing rule
+that a check which has never failed is a hypothesis. Both were re-injected into a served
+`dist/` and the review returned exit 1 with five findings naming each one; the
+reduced-motion row correctly did *not* report "swap never fired", because there it must
+not. A green run on the repaired build follows.
+
+**Phase B 1/4 result** — `/guides/moab-utv-tours/`, all seven green:
+
+| mode | at DCL | after swap | covers | object-fit | video-host requests | before `load` | console |
+|---|---|---|---|---|---:|---:|---:|
+| desktop 1440×900 | IMG | IFRAME | yes | cover | 9–17 | **0** | 0 |
+| mobile 390×844 | IMG | IFRAME | yes | cover | 9–17 | **0** | 0 |
+| reduced-motion | IMG | **IMG** | yes | cover | **0** | 0 | 0 |
+
+The totals are a range because YouTube's player pulls a variable number of resources per
+run; **`before load` is the invariant**, and it is the one asserted.
+
+Two numbers worth reading twice. **Zero video-host requests before `load`** is the §6.2.3
+prize, measured rather than reasoned. And **reduced-motion contacts YouTube zero times at
+all** — those visitors now get the page with no third-party video connection whatsoever,
+which was never a design goal and is the better outcome.
+
+**The first check had to be moved before it could be trusted.** "Poster at initial load"
+originally probed after the `load` event and intermittently reported `IFRAME`:
+`requestIdleCallback` can fire within milliseconds of `load`, so the check was racing the
+mechanism it tests, and the same build passed or failed depending on how busy the machine
+was. It now probes at `domcontentloaded`, which is also the more honest reading of the
+contract — the poster is what the page *loads with*; the swap is licensed any time after.
+Confirmed deterministic over three consecutive runs. A criterion whose result depends on
+machine load is not a criterion.
+
+⚠ **A request count alone is not a success signal.** With the swap broken, this page also
+reported 0 requests — because the feature was dead. That is exactly why the behavioural
+check has to assert the swap *occurred*, not merely that the network was quiet.
 
 ### 6.4 Rollback
 

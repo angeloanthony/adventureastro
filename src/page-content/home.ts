@@ -15,6 +15,11 @@
 import { SITE } from "../config/site";
 import { affordanceArrow, DEFAULT_LOCALE } from "../lib/i18n";
 import { renderGallery } from "./home-gallery";
+// V-1 Phase B 2/4. Same shape as renderGallery above, and for the same reason: this file
+// is a `set:html` string export, so an Astro component inside it would render as inert
+// text. src/lib/video-embed.ts is the single implementation of both placements; the
+// .astro components in components/content/ are thin wrappers over the same functions.
+import { renderAmbient, renderFacade, renderIframeFacade } from "../lib/video-embed";
 
 // The homepage carousel, hoisted out of the eight locale blocks (B-5a).
 // Byte-identical in all eight before this change and interpolated verbatim
@@ -37,9 +42,28 @@ const HOME_CAROUSEL_JS = `    class Carousel {
         this.autoPlayInterval = null;
         this.isTransitioning = false;
         this.rtl = getComputedStyle(this.track).direction === 'rtl';
+        this.inView = false;
         this.init();
       }
+      // Slides are loading="lazy" (home-gallery.ts). While the gallery is on screen, fetch
+      // the neighbours of the current slide ahead of time so advancing never shows an empty
+      // frame; while it is off screen, fetch nothing, so autoplay does not quietly download
+      // the whole gallery in the background.
+      preloadNeighbours() {
+        if (!this.inView) return;
+        const n = this.slides.length;
+        [this.currentIndex + 1, this.currentIndex - 1].forEach((i) => {
+          const img = this.slides[(i + n) % n].querySelector('img');
+          if (img && img.loading === 'lazy') img.loading = 'eager';
+        });
+      }
       init() {
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            this.inView = entries[0].isIntersecting;
+            this.preloadNeighbours();
+          }, { rootMargin: '300px 0px' }).observe(this.track.parentElement.parentElement);
+        }
         this.createIndicators();
         this.prevBtn.addEventListener('click', () => this.prevSlide());
         this.nextBtn.addEventListener('click', () => this.nextSlide());
@@ -68,6 +92,7 @@ const HOME_CAROUSEL_JS = `    class Carousel {
         this.track.style.transform = \`translateX(\${this.currentIndex * (this.rtl ? 100 : -100)}%)\`;
         this.slides.forEach((slide, index) => slide.classList.toggle('active', index === this.currentIndex));
         this.indicators.forEach((indicator, index) => indicator.classList.toggle('active', index === this.currentIndex));
+        this.preloadNeighbours();
         setTimeout(() => { this.isTransitioning = false; }, 500);
       }
       nextSlide() { this.currentIndex = (this.currentIndex + 1) % this.slides.length; this.updateCarousel(); }
@@ -98,26 +123,14 @@ export const bodyHtml = `
   <!-- Hero Section -->
   <div class="hero">
     <div class="trail-hero-video-bg">
-  <iframe
-    src="https://www.youtube.com/embed/BHOABkrNnnE?autoplay=1&mute=1&loop=1&playlist=BHOABkrNnnE&controls=0&showinfo=0&rel=0&playsinline=1"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+  ${renderAmbient({ clip: 'home-hero' })}
 </div>
     <div class="hero-overlay"></div>
 
     <div class="hero-video-wrapper">
       <div class="video-frame-3d">
         <div class="video-frame-inner">
-          <div class="video-play-overlay" id="videoPlayOverlay" onclick="playHeroVideo()">
-            <img src="https://img.youtube.com/vi/eFfvKxkiyzU/maxresdefault.jpg" alt="Watch Adventure Tours Vernal in action — guided UTV tours in Vernal, Utah" class="video-thumbnail">
-            <div class="play-overlay-content">
-              <div class="play-icon-circle">▶</div>
-              <span class="play-overlay-text">Click to watch the video</span>
-            </div>
-          </div>
-          <div id="heroVideoContainer"></div>
+          ${renderFacade({ videoId: 'eFfvKxkiyzU', lang: 'en', title: 'Watch Adventure Tours Vernal in action — guided UTV tours in Vernal, Utah', overlayText: 'Click to watch the video' })}
         </div>
       </div>
     </div>
@@ -207,7 +220,7 @@ export const bodyHtml = `
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=CMj5hK0r2l5GeKFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'en', title: 'Dinosaur National Monument' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Dinosaur National Monument</h3>
@@ -216,7 +229,7 @@ export const bodyHtml = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'en', title: 'Evidence of Ancient Civilization' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Evidence of Ancient Civilization</h3>
@@ -225,7 +238,7 @@ export const bodyHtml = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/2fdxwBHky_Y?si=Mio585KlceDKRTHT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: '2fdxwBHky_Y', lang: 'en', title: 'Hidden Trails' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Hidden Trails</h3>
@@ -234,7 +247,7 @@ export const bodyHtml = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/hmKWG8GZBiw?si=Nq5dULfRSYvpRsAQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'hmKWG8GZBiw', lang: 'en', title: 'Scenic Arches' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Scenic Arches</h3>
@@ -424,7 +437,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/booking/'">Book Your Ride Now</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -479,11 +491,6 @@ ${HOME_CAROUSEL_JS}
     window.addEventListener('scroll', updateActiveNavLink);
     window.addEventListener('load', updateActiveNavLink);
 
-    // Hero video play
-    function playHeroVideo() {
-      document.getElementById('videoPlayOverlay').classList.add('hidden');
-      document.getElementById('heroVideoContainer').innerHTML = '<iframe src="https://www.youtube.com/embed/eFfvKxkiyzU?si=rAXO-MccKZ1-6GgK&autoplay=1" title="Adventure Tours Vernal — Guided UTV Tours in Vernal Utah" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
   </script>
 
 
@@ -553,26 +560,14 @@ const ES = `
   <!-- Sección Hero -->
   <div class="hero">
     <div class="trail-hero-video-bg">
-  <iframe
-    src="https://www.youtube.com/embed/BHOABkrNnnE?autoplay=1&mute=1&loop=1&playlist=BHOABkrNnnE&controls=0&showinfo=0&rel=0&playsinline=1"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+  ${renderAmbient({ clip: 'home-hero' })}
 </div>
     <div class="hero-overlay"></div>
 
     <div class="hero-video-wrapper">
       <div class="video-frame-3d">
         <div class="video-frame-inner">
-          <div class="video-play-overlay" id="videoPlayOverlay" onclick="playHeroVideo()">
-            <img src="https://img.youtube.com/vi/eFfvKxkiyzU/maxresdefault.jpg" alt="Vea Adventure Tours Vernal en acción — tours guiados en UTV en Vernal, Utah" class="video-thumbnail">
-            <div class="play-overlay-content">
-              <div class="play-icon-circle">▶</div>
-              <span class="play-overlay-text">Haga clic para ver el video</span>
-            </div>
-          </div>
-          <div id="heroVideoContainer"></div>
+          ${renderFacade({ videoId: 'eFfvKxkiyzU', lang: 'es', title: 'Vea Adventure Tours Vernal en acción — tours guiados en UTV en Vernal, Utah', overlayText: 'Haga clic para ver el video' })}
         </div>
       </div>
     </div>
@@ -662,7 +657,7 @@ const ES = `
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=CMj5hK0r2l5GeKFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'es', title: 'Dinosaur National Monument' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Dinosaur National Monument</h3>
@@ -671,7 +666,7 @@ const ES = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'es', title: 'Evidencia de Civilización Antigua' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Evidencia de Civilización Antigua</h3>
@@ -680,7 +675,7 @@ const ES = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/2fdxwBHky_Y?si=Mio585KlceDKRTHT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: '2fdxwBHky_Y', lang: 'es', title: 'Senderos Ocultos' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Senderos Ocultos</h3>
@@ -689,7 +684,7 @@ const ES = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/hmKWG8GZBiw?si=Nq5dULfRSYvpRsAQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'hmKWG8GZBiw', lang: 'es', title: 'Arcos Escénicos' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Arcos Escénicos</h3>
@@ -879,7 +874,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/es/booking/'">Reserve Su Recorrido Ahora</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -934,11 +928,6 @@ ${HOME_CAROUSEL_JS}
     window.addEventListener('scroll', updateActiveNavLink);
     window.addEventListener('load', updateActiveNavLink);
 
-    // Hero video play
-    function playHeroVideo() {
-      document.getElementById('videoPlayOverlay').classList.add('hidden');
-      document.getElementById('heroVideoContainer').innerHTML = '<iframe src="https://www.youtube.com/embed/eFfvKxkiyzU?si=rAXO-MccKZ1-6GgK&autoplay=1" title="Adventure Tours Vernal — Guided UTV Tours in Vernal Utah" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
   </script>
 
 
@@ -1008,26 +997,14 @@ const IT = `
   <!-- Sezione Hero -->
   <div class="hero">
     <div class="trail-hero-video-bg">
-  <iframe
-    src="https://www.youtube.com/embed/BHOABkrNnnE?autoplay=1&mute=1&loop=1&playlist=BHOABkrNnnE&controls=0&showinfo=0&rel=0&playsinline=1"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+  ${renderAmbient({ clip: 'home-hero' })}
 </div>
     <div class="hero-overlay"></div>
 
     <div class="hero-video-wrapper">
       <div class="video-frame-3d">
         <div class="video-frame-inner">
-          <div class="video-play-overlay" id="videoPlayOverlay" onclick="playHeroVideo()">
-            <img src="https://img.youtube.com/vi/eFfvKxkiyzU/maxresdefault.jpg" alt="Guardi Adventure Tours Vernal in azione — tour guidati in UTV a Vernal, Utah" class="video-thumbnail">
-            <div class="play-overlay-content">
-              <div class="play-icon-circle">▶</div>
-              <span class="play-overlay-text">Clicchi per guardare il video</span>
-            </div>
-          </div>
-          <div id="heroVideoContainer"></div>
+          ${renderFacade({ videoId: 'eFfvKxkiyzU', lang: 'it', title: 'Guardi Adventure Tours Vernal in azione — tour guidati in UTV a Vernal, Utah', overlayText: 'Clicchi per guardare il video' })}
         </div>
       </div>
     </div>
@@ -1117,7 +1094,7 @@ const IT = `
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=CMj5hK0r2l5GeKFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'it', title: 'Dinosaur National Monument' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Dinosaur National Monument</h3>
@@ -1126,7 +1103,7 @@ const IT = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'it', title: 'Testimonianze di Civiltà Antica' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Testimonianze di Civiltà Antica</h3>
@@ -1135,7 +1112,7 @@ const IT = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/2fdxwBHky_Y?si=Mio585KlceDKRTHT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: '2fdxwBHky_Y', lang: 'it', title: 'Sentieri Nascosti' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Sentieri Nascosti</h3>
@@ -1144,7 +1121,7 @@ const IT = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/hmKWG8GZBiw?si=Nq5dULfRSYvpRsAQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'hmKWG8GZBiw', lang: 'it', title: 'Archi Panoramici' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Archi Panoramici</h3>
@@ -1334,7 +1311,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/it/booking/'">Prenoti Il Suo Giro Ora</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1389,11 +1365,6 @@ ${HOME_CAROUSEL_JS}
     window.addEventListener('scroll', updateActiveNavLink);
     window.addEventListener('load', updateActiveNavLink);
 
-    // Hero video play
-    function playHeroVideo() {
-      document.getElementById('videoPlayOverlay').classList.add('hidden');
-      document.getElementById('heroVideoContainer').innerHTML = '<iframe src="https://www.youtube.com/embed/eFfvKxkiyzU?si=rAXO-MccKZ1-6GgK&autoplay=1" title="Adventure Tours Vernal — Guided UTV Tours in Vernal Utah" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
   </script>
 
 
@@ -1463,26 +1434,14 @@ const PT = `
   <!-- Secção Hero -->
   <div class="hero">
     <div class="trail-hero-video-bg">
-  <iframe
-    src="https://www.youtube.com/embed/BHOABkrNnnE?autoplay=1&mute=1&loop=1&playlist=BHOABkrNnnE&controls=0&showinfo=0&rel=0&playsinline=1"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+  ${renderAmbient({ clip: 'home-hero' })}
 </div>
     <div class="hero-overlay"></div>
 
     <div class="hero-video-wrapper">
       <div class="video-frame-3d">
         <div class="video-frame-inner">
-          <div class="video-play-overlay" id="videoPlayOverlay" onclick="playHeroVideo()">
-            <img src="https://img.youtube.com/vi/eFfvKxkiyzU/maxresdefault.jpg" alt="Vê a Adventure Tours Vernal em ação — tours guiados em UTV em Vernal, Utah" class="video-thumbnail">
-            <div class="play-overlay-content">
-              <div class="play-icon-circle">▶</div>
-              <span class="play-overlay-text">Clica para ver o vídeo</span>
-            </div>
-          </div>
-          <div id="heroVideoContainer"></div>
+          ${renderFacade({ videoId: 'eFfvKxkiyzU', lang: 'pt', title: 'Vê a Adventure Tours Vernal em ação — tours guiados em UTV em Vernal, Utah', overlayText: 'Clica para ver o vídeo' })}
         </div>
       </div>
     </div>
@@ -1572,7 +1531,7 @@ const PT = `
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=CMj5hK0r2l5GeKFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'pt', title: 'Dinosaur National Monument' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Dinosaur National Monument</h3>
@@ -1581,7 +1540,7 @@ const PT = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'pt', title: 'Vestígios de Civilização Antiga' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Vestígios de Civilização Antiga</h3>
@@ -1590,7 +1549,7 @@ const PT = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/2fdxwBHky_Y?si=Mio585KlceDKRTHT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: '2fdxwBHky_Y', lang: 'pt', title: 'Trilhas Escondidas' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Trilhas Escondidas</h3>
@@ -1599,7 +1558,7 @@ const PT = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/hmKWG8GZBiw?si=Nq5dULfRSYvpRsAQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'hmKWG8GZBiw', lang: 'pt', title: 'Arcos Cénicos' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Arcos Cénicos</h3>
@@ -1789,7 +1748,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/pt/booking/'">Reserva o Teu Passeio Agora</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1844,11 +1802,6 @@ ${HOME_CAROUSEL_JS}
     window.addEventListener('scroll', updateActiveNavLink);
     window.addEventListener('load', updateActiveNavLink);
 
-    // Hero video play
-    function playHeroVideo() {
-      document.getElementById('videoPlayOverlay').classList.add('hidden');
-      document.getElementById('heroVideoContainer').innerHTML = '<iframe src="https://www.youtube.com/embed/eFfvKxkiyzU?si=rAXO-MccKZ1-6GgK&autoplay=1" title="Adventure Tours Vernal — Guided UTV Tours in Vernal Utah" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
   </script>
 
 
@@ -1918,26 +1871,14 @@ const FR = `
   <!-- Section Hero -->
   <div class="hero">
     <div class="trail-hero-video-bg">
-  <iframe
-    src="https://www.youtube.com/embed/BHOABkrNnnE?autoplay=1&mute=1&loop=1&playlist=BHOABkrNnnE&controls=0&showinfo=0&rel=0&playsinline=1"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+  ${renderAmbient({ clip: 'home-hero' })}
 </div>
     <div class="hero-overlay"></div>
 
     <div class="hero-video-wrapper">
       <div class="video-frame-3d">
         <div class="video-frame-inner">
-          <div class="video-play-overlay" id="videoPlayOverlay" onclick="playHeroVideo()">
-            <img src="https://img.youtube.com/vi/eFfvKxkiyzU/maxresdefault.jpg" alt="Regardez Adventure Tours Vernal en action — tours guidés en UTV à Vernal, Utah" class="video-thumbnail">
-            <div class="play-overlay-content">
-              <div class="play-icon-circle">▶</div>
-              <span class="play-overlay-text">Cliquez pour regarder la vidéo</span>
-            </div>
-          </div>
-          <div id="heroVideoContainer"></div>
+          ${renderFacade({ videoId: 'eFfvKxkiyzU', lang: 'fr', title: 'Regardez Adventure Tours Vernal en action — tours guidés en UTV à Vernal, Utah', overlayText: 'Cliquez pour regarder la vidéo' })}
         </div>
       </div>
     </div>
@@ -2027,7 +1968,7 @@ const FR = `
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=CMj5hK0r2l5GeKFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'fr', title: 'Dinosaur National Monument' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Dinosaur National Monument</h3>
@@ -2036,7 +1977,7 @@ const FR = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'fr', title: 'Témoignages de Civilisation Ancienne' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Témoignages de Civilisation Ancienne</h3>
@@ -2045,7 +1986,7 @@ const FR = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/2fdxwBHky_Y?si=Mio585KlceDKRTHT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: '2fdxwBHky_Y', lang: 'fr', title: 'Pistes Cachées' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Pistes Cachées</h3>
@@ -2054,7 +1995,7 @@ const FR = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/hmKWG8GZBiw?si=Nq5dULfRSYvpRsAQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'hmKWG8GZBiw', lang: 'fr', title: 'Arches Panoramiques' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Arches Panoramiques</h3>
@@ -2244,7 +2185,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/fr/booking/'">Réservez Votre Sortie Maintenant</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -2299,11 +2239,6 @@ ${HOME_CAROUSEL_JS}
     window.addEventListener('scroll', updateActiveNavLink);
     window.addEventListener('load', updateActiveNavLink);
 
-    // Hero video play
-    function playHeroVideo() {
-      document.getElementById('videoPlayOverlay').classList.add('hidden');
-      document.getElementById('heroVideoContainer').innerHTML = '<iframe src="https://www.youtube.com/embed/eFfvKxkiyzU?si=rAXO-MccKZ1-6GgK&autoplay=1" title="Adventure Tours Vernal — Guided UTV Tours in Vernal Utah" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
   </script>
 
 
@@ -2373,26 +2308,14 @@ const DE = `
   <!-- Hero-Bereich -->
   <div class="hero">
     <div class="trail-hero-video-bg">
-  <iframe
-    src="https://www.youtube.com/embed/BHOABkrNnnE?autoplay=1&mute=1&loop=1&playlist=BHOABkrNnnE&controls=0&showinfo=0&rel=0&playsinline=1"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+  ${renderAmbient({ clip: 'home-hero' })}
 </div>
     <div class="hero-overlay"></div>
 
     <div class="hero-video-wrapper">
       <div class="video-frame-3d">
         <div class="video-frame-inner">
-          <div class="video-play-overlay" id="videoPlayOverlay" onclick="playHeroVideo()">
-            <img src="https://img.youtube.com/vi/eFfvKxkiyzU/maxresdefault.jpg" alt="Sieh dir Adventure Tours Vernal in Aktion an — geführte UTV-Touren in Vernal, Utah" class="video-thumbnail">
-            <div class="play-overlay-content">
-              <div class="play-icon-circle">▶</div>
-              <span class="play-overlay-text">Klick, um das Video anzusehen</span>
-            </div>
-          </div>
-          <div id="heroVideoContainer"></div>
+          ${renderFacade({ videoId: 'eFfvKxkiyzU', lang: 'de', title: 'Sieh dir Adventure Tours Vernal in Aktion an — geführte UTV-Touren in Vernal, Utah', overlayText: 'Klick, um das Video anzusehen' })}
         </div>
       </div>
     </div>
@@ -2482,7 +2405,7 @@ const DE = `
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=CMj5hK0r2l5GeKFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'de', title: 'Dinosaur National Monument' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Dinosaur National Monument</h3>
@@ -2491,7 +2414,7 @@ const DE = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'de', title: 'Spuren einer alten Zivilisation' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Spuren einer alten Zivilisation</h3>
@@ -2500,7 +2423,7 @@ const DE = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/2fdxwBHky_Y?si=Mio585KlceDKRTHT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: '2fdxwBHky_Y', lang: 'de', title: 'Versteckte Pisten' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Versteckte Pisten</h3>
@@ -2509,7 +2432,7 @@ const DE = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/hmKWG8GZBiw?si=Nq5dULfRSYvpRsAQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'hmKWG8GZBiw', lang: 'de', title: 'Malerische Felsbögen' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Malerische Felsbögen</h3>
@@ -2699,7 +2622,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/de/booking/'">Jetzt deine Tour buchen</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -2754,11 +2676,6 @@ ${HOME_CAROUSEL_JS}
     window.addEventListener('scroll', updateActiveNavLink);
     window.addEventListener('load', updateActiveNavLink);
 
-    // Hero video play
-    function playHeroVideo() {
-      document.getElementById('videoPlayOverlay').classList.add('hidden');
-      document.getElementById('heroVideoContainer').innerHTML = '<iframe src="https://www.youtube.com/embed/eFfvKxkiyzU?si=rAXO-MccKZ1-6GgK&autoplay=1" title="Adventure Tours Vernal — Guided UTV Tours in Vernal Utah" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
   </script>
 
 
@@ -2828,26 +2745,14 @@ const JA = `
   <!-- ヒーローセクション -->
   <div class="hero">
     <div class="trail-hero-video-bg">
-  <iframe
-    src="https://www.youtube.com/embed/BHOABkrNnnE?autoplay=1&mute=1&loop=1&playlist=BHOABkrNnnE&controls=0&showinfo=0&rel=0&playsinline=1"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+  ${renderAmbient({ clip: 'home-hero' })}
 </div>
     <div class="hero-overlay"></div>
 
     <div class="hero-video-wrapper">
       <div class="video-frame-3d">
         <div class="video-frame-inner">
-          <div class="video-play-overlay" id="videoPlayOverlay" onclick="playHeroVideo()">
-            <img src="https://img.youtube.com/vi/eFfvKxkiyzU/maxresdefault.jpg" alt="Adventure Tours Vernalの走りをご覧ください — ユタ州バーナルのガイド付きUTVツアー" class="video-thumbnail">
-            <div class="play-overlay-content">
-              <div class="play-icon-circle">▶</div>
-              <span class="play-overlay-text">クリックして動画を再生</span>
-            </div>
-          </div>
-          <div id="heroVideoContainer"></div>
+          ${renderFacade({ videoId: 'eFfvKxkiyzU', lang: 'ja', title: 'Adventure Tours Vernalの走りをご覧ください — ユタ州バーナルのガイド付きUTVツアー', overlayText: 'クリックして動画を再生' })}
         </div>
       </div>
     </div>
@@ -2937,7 +2842,7 @@ const JA = `
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=CMj5hK0r2l5GeKFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'ja', title: 'Dinosaur National Monument' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Dinosaur National Monument</h3>
@@ -2946,7 +2851,7 @@ const JA = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'ja', title: '古代文明の痕跡' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">古代文明の痕跡</h3>
@@ -2955,7 +2860,7 @@ const JA = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/2fdxwBHky_Y?si=Mio585KlceDKRTHT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: '2fdxwBHky_Y', lang: 'ja', title: '知る人ぞ知るトレイル' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">知る人ぞ知るトレイル</h3>
@@ -2964,7 +2869,7 @@ const JA = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/hmKWG8GZBiw?si=Nq5dULfRSYvpRsAQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'hmKWG8GZBiw', lang: 'ja', title: '絶景のアーチ' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">絶景のアーチ</h3>
@@ -3154,7 +3059,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/ja/booking/'">今すぐ予約する</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -3209,11 +3113,6 @@ ${HOME_CAROUSEL_JS}
     window.addEventListener('scroll', updateActiveNavLink);
     window.addEventListener('load', updateActiveNavLink);
 
-    // Hero video play
-    function playHeroVideo() {
-      document.getElementById('videoPlayOverlay').classList.add('hidden');
-      document.getElementById('heroVideoContainer').innerHTML = '<iframe src="https://www.youtube.com/embed/eFfvKxkiyzU?si=rAXO-MccKZ1-6GgK&autoplay=1" title="Adventure Tours Vernal — Guided UTV Tours in Vernal Utah" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
   </script>
 
 
@@ -3293,26 +3192,14 @@ const ZH = `
   <!-- Hero Section -->
   <div class="hero">
     <div class="trail-hero-video-bg">
-  <iframe
-    src="https://www.youtube.com/embed/BHOABkrNnnE?autoplay=1&mute=1&loop=1&playlist=BHOABkrNnnE&controls=0&showinfo=0&rel=0&playsinline=1"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+  ${renderAmbient({ clip: 'home-hero' })}
 </div>
     <div class="hero-overlay"></div>
 
     <div class="hero-video-wrapper">
       <div class="video-frame-3d">
         <div class="video-frame-inner">
-          <div class="video-play-overlay" id="videoPlayOverlay" onclick="playHeroVideo()">
-            <img src="https://img.youtube.com/vi/eFfvKxkiyzU/maxresdefault.jpg" alt="观看 Adventure Tours Vernal 的精彩瞬间 — 犹他州 Vernal 的 UTV 导览游" class="video-thumbnail">
-            <div class="play-overlay-content">
-              <div class="play-icon-circle">▶</div>
-              <span class="play-overlay-text">点击观看视频</span>
-            </div>
-          </div>
-          <div id="heroVideoContainer"></div>
+          ${renderFacade({ videoId: 'eFfvKxkiyzU', lang: 'zh', title: '观看 Adventure Tours Vernal 的精彩瞬间 — 犹他州 Vernal 的 UTV 导览游', overlayText: '点击观看视频' })}
         </div>
       </div>
     </div>
@@ -3402,7 +3289,7 @@ const ZH = `
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=CMj5hK0r2l5GeKFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'zh', title: 'Dinosaur National Monument' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Dinosaur National Monument</h3>
@@ -3411,7 +3298,7 @@ const ZH = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'zh', title: '古代文明的印记' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">古代文明的印记</h3>
@@ -3420,7 +3307,7 @@ const ZH = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/2fdxwBHky_Y?si=Mio585KlceDKRTHT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: '2fdxwBHky_Y', lang: 'zh', title: '隐秘越野路线' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">隐秘越野路线</h3>
@@ -3429,7 +3316,7 @@ const ZH = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/hmKWG8GZBiw?si=Nq5dULfRSYvpRsAQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'hmKWG8GZBiw', lang: 'zh', title: '壮丽的拱门' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">壮丽的拱门</h3>
@@ -3619,7 +3506,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/booking/'">立即预订你的行程</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -3674,11 +3560,6 @@ ${HOME_CAROUSEL_JS}
     window.addEventListener('scroll', updateActiveNavLink);
     window.addEventListener('load', updateActiveNavLink);
 
-    // Hero video play
-    function playHeroVideo() {
-      document.getElementById('videoPlayOverlay').classList.add('hidden');
-      document.getElementById('heroVideoContainer').innerHTML = '<iframe src="https://www.youtube.com/embed/eFfvKxkiyzU?si=rAXO-MccKZ1-6GgK&autoplay=1" title="Adventure Tours Vernal — Guided UTV Tours in Vernal Utah" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
   </script>
 
 
@@ -3763,26 +3644,14 @@ const AR = `
   <!-- Hero Section -->
   <div class="hero">
     <div class="trail-hero-video-bg">
-  <iframe
-    src="https://www.youtube.com/embed/BHOABkrNnnE?autoplay=1&mute=1&loop=1&playlist=BHOABkrNnnE&controls=0&showinfo=0&rel=0&playsinline=1"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
+  ${renderAmbient({ clip: 'home-hero' })}
 </div>
     <div class="hero-overlay"></div>
 
     <div class="hero-video-wrapper">
       <div class="video-frame-3d">
         <div class="video-frame-inner">
-          <div class="video-play-overlay" id="videoPlayOverlay" onclick="playHeroVideo()">
-            <img src="https://img.youtube.com/vi/eFfvKxkiyzU/maxresdefault.jpg" alt="شاهد Adventure Tours Vernal على أرض الواقع — جولات UTV مُرشَدة في Vernal بولاية يوتا" class="video-thumbnail">
-            <div class="play-overlay-content">
-              <div class="play-icon-circle">▶</div>
-              <span class="play-overlay-text">اضغط لمشاهدة الفيديو</span>
-            </div>
-          </div>
-          <div id="heroVideoContainer"></div>
+          ${renderFacade({ videoId: 'eFfvKxkiyzU', lang: 'ar', title: 'شاهد Adventure Tours Vernal على أرض الواقع — جولات UTV مُرشَدة في Vernal بولاية يوتا', overlayText: 'اضغط لمشاهدة الفيديو' })}
         </div>
       </div>
     </div>
@@ -3872,7 +3741,7 @@ const AR = `
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/PoCN4Lo9Lkk?si=CMj5hK0r2l5GeKFM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'PoCN4Lo9Lkk', lang: 'ar', title: 'Dinosaur National Monument' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">Dinosaur National Monument</h3>
@@ -3881,7 +3750,7 @@ const AR = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe title="Video Embed" src="https://www.nps.gov/media/video/embed.htm?id=CD297DBD-5955-4AA8-BC53-1798793EC221" width="480" height="306" frameborder="0" scrolling="auto" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderIframeFacade({ embed: 'nps-dino-CD297DBD', lang: 'ar', title: 'آثار حضارة قديمة' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">آثار حضارة قديمة</h3>
@@ -3890,7 +3759,7 @@ const AR = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/2fdxwBHky_Y?si=Mio585KlceDKRTHT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: '2fdxwBHky_Y', lang: 'ar', title: 'مسارات خفية' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">مسارات خفية</h3>
@@ -3899,7 +3768,7 @@ const AR = `
         </div>
         <div class="feature-card">
           <div class="feature-image" style="background:#000;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/hmKWG8GZBiw?si=Nq5dULfRSYvpRsAQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;height:100%;border:0;"></iframe>
+            ${renderFacade({ videoId: 'hmKWG8GZBiw', lang: 'ar', title: 'أقواس صخرية خلابة' })}
           </div>
           <div class="feature-content">
             <h3 class="feature-title">أقواس صخرية خلابة</h3>
@@ -4089,7 +3958,6 @@ ${REVIEWS_SLOT}
     <button onclick="location.href='/ar/booking/'">احجز جولتك الآن</button>
   </div>
 
-  <script is:inline src="https://player.vimeo.com/api/player.js"></script>
   <script is:inline>
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -4144,11 +4012,6 @@ ${HOME_CAROUSEL_JS}
     window.addEventListener('scroll', updateActiveNavLink);
     window.addEventListener('load', updateActiveNavLink);
 
-    // Hero video play
-    function playHeroVideo() {
-      document.getElementById('videoPlayOverlay').classList.add('hidden');
-      document.getElementById('heroVideoContainer').innerHTML = '<iframe src="https://www.youtube.com/embed/eFfvKxkiyzU?si=rAXO-MccKZ1-6GgK&autoplay=1" title="Adventure Tours Vernal — Guided UTV Tours in Vernal Utah" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    }
   </script>
 
 
