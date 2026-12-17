@@ -239,7 +239,11 @@ const showHreflang = available.length > 1;
         // the four families (`showinfo`, `modestbranding`, a stray `si=`); the component
         // owning the mechanism is what makes one spelling possible. `playlist=<id>` is
         // not redundant — `loop=1` is a no-op without it on a single video.
-        f.src = 'https://www.youtube.com/embed/' + id +
+        // youtube-nocookie.com (privacy-enhanced mode): this loop starts without the visitor
+        // asking for it, so it should not set YouTube's tracking cookies on page view. The
+        // click-to-play facade below keeps youtube.com: the visitor chose to play it, and
+        // GA4's YouTube video events are only documented for youtube.com embeds.
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id +
           '?autoplay=1&mute=1&loop=1&playlist=' + id +
           '&controls=0&rel=0&playsinline=1&enablejsapi=1';
         f.setAttribute('allow', 'autoplay; encrypted-media');
